@@ -1382,13 +1382,17 @@ function toAcc(d){try{let n=BigInt(d);const base=76561197960265728n;if(n>base)n-
 function parseInput(raw){
   const s=String(raw||'').trim();if(!s)return null;
   const v=s.match(/steamcommunity\.com\/id\/([^\/?#\s]+)/i);
-  if(v){try{return{name:decodeURIComponent(v[1])}}catch(e){return{name:v[1]}}}
+  if(v){try{return{name:decodeURIComponent(v[1]),vanity:true}}catch(e){return{name:v[1],vanity:true}}}
   const u=s.match(/\/(?:players|profiles|player)\/(\d+)/i);
   if(u){const id=toAcc(u[1]);return id?{id}:null}
   if(/^\d+$/.test(s)){const id=toAcc(s);return id?{id}:null}
   if(/^https?:|\.(com|ru|net|gg)\b|\//i.test(s))return null;
   return s.length>=2?{name:s}:null;
 }
+const STEAM_RESOLVER='';/* адрес Worker'а steam-resolver, напр. https://wb-steam.xxx.workers.dev */
+async function nameSearch(r){
+  if(r&&r.vanity&&STEAM_RESOLVER){try{const x=await fetch(STEAM_RESOLVER+'/?id='+encodeURIComponent(r.name)).then(q=>q.ok?q.json():null);const acc=x&&x.steamid&&toAcc(x.steamid);if(acc)return [{account_id:Number(acc),personaname:r.name,avatarfull:x.avatar||''}]}catch(e){}}
+  return j(`${API}/search?q=${encodeURIComponent(r.name)}`)}
 const parseId=raw=>{const r=parseInput(raw);return r&&r.id||null};
 
 /* ===== логика: матчи -> статистика ===== */
@@ -1637,13 +1641,13 @@ document.getElementById('f').addEventListener('submit',e=>{
   if(!r){E.textContent='Не понял ссылку. Вставь Friend ID, ссылку на профиль Steam, Dotabuff или OpenDota, или просто свой ник.';return}
   wantCard=false;
   if(r.id){ctx={id:r.id};run(selPer());return}
-  findByName(r.name);
+  findByName(r.name,r);
 });
 const PK=document.getElementById('pick');
-async function findByName(name){
+async function findByName(name,rr){
   L.classList.add('on');msg('Ищем профиль «'+name+'»…');
   try{
-    const res=(await j(`${API}/search?q=${encodeURIComponent(name)}`)).filter(p=>p.account_id).slice(0,6);
+    const res=(await nameSearch(rr||{name})).filter(p=>p.account_id).slice(0,6);
     if(!res.length){E.textContent='Не нашли профиль «'+name+'». Ник в ссылке Steam часто не совпадает с ником в Доте. Надёжнее всего вставить Friend ID: он есть в Доте под ником в профиле.';return}
     if(res.length===1&&String(res[0].personaname).toLowerCase()===name.toLowerCase()){ctx={id:String(res[0].account_id)};L.classList.remove('on');run(selPer());return}
     PK.innerHTML='<p class="small">Нашли несколько профилей. Выбери себя:</p>'+res.map(p=>`<button type="button" data-id="${esc(p.account_id)}">${p.avatarfull?`<img src="${esc(p.avatarfull)}" alt="">`:'<i></i>'}<span>${esc(p.personaname||'Без ника')}<small>ID ${esc(p.account_id)}</small></span></button>`).join('');
@@ -1658,7 +1662,7 @@ document.getElementById('cardbtn').onclick=()=>{
   if(!r){E.textContent='Сначала вставь Friend ID, ссылку на профиль или ник.';document.getElementById('pid').focus();return}
   wantCard=true;
   if(r.id){ctx={id:r.id};run(selPer());return}
-  findByName(r.name);
+  findByName(r.name,r);
 };
 
 /* ===== лендинг: контент ===== */
@@ -2087,7 +2091,7 @@ async function baseFor(id){if(!CB[id])CB[id]=loadBase(id).catch(e=>{delete CB[id
 async function resolveId(raw,who){
   const r=parseInput(raw);if(!r)throw new Error(`Не понял профиль ${who}. Вставь Friend ID или ссылку на профиль.`);
   if(r.id)return r.id;
-  const res=await j(`${API}/search?q=${encodeURIComponent(r.name)}`);
+  const res=await nameSearch(r);
   const ex=res.find(p=>String(p.personaname).toLowerCase()===r.name.toLowerCase());
   if(ex)return String(ex.account_id);
   throw new Error(`Не нашли точно профиль «${r.name}» (${who}). Вставь Friend ID: он есть в Доте под ником.`);
@@ -2539,7 +2543,7 @@ document.getElementById('an-form').addEventListener('submit',e=>{
   if(!r){E3.textContent='Вставь Friend ID, ссылку на профиль или ссылку/ID матча.';return}
   if(r.mid){document.getElementById('an-list').innerHTML='';anLoadMatch(r.mid,AN.acc);return}
   if(r.id){anLoadRecent(r.id);return}
-  (async()=>{try{L.classList.add('on');msg('Ищем профиль…');const res=await j(`${API}/search?q=${encodeURIComponent(r.name)}`);const ex=res.find(p=>String(p.personaname).toLowerCase()===r.name.toLowerCase());L.classList.remove('on');if(ex)anLoadRecent(String(ex.account_id));else E3.textContent='Не нашли профиль по нику. Вставь Friend ID.'}catch(err){L.classList.remove('on');E3.textContent='Нет связи с OpenDota.'}})();
+  (async()=>{try{L.classList.add('on');msg('Ищем профиль…');const res=await nameSearch(r);const ex=res.find(p=>String(p.personaname).toLowerCase()===r.name.toLowerCase());L.classList.remove('on');if(ex)anLoadRecent(String(ex.account_id));else E3.textContent='Не нашли профиль по нику. Вставь Friend ID.'}catch(err){L.classList.remove('on');E3.textContent='Нет связи с OpenDota.'}})();
 });
 
 /* ===== профиль игрока: #p-ID ===== */
@@ -2818,7 +2822,7 @@ document.getElementById('pf-find').addEventListener('submit',async e=>{
   const r=parseInput(document.getElementById('pf-q').value);
   if(!r){E4.textContent='Вставь Friend ID, ссылку на профиль или ник.';return}
   if(r.id){location.hash='p-'+r.id;return}
-  try{L.classList.add('on');msg('Ищем профиль…');const res=await j(`${API}/search?q=${encodeURIComponent(r.name)}`);L.classList.remove('on');
+  try{L.classList.add('on');msg('Ищем профиль…');const res=await nameSearch(r);L.classList.remove('on');
     const ex=res.find(p=>String(p.personaname).toLowerCase()===r.name.toLowerCase())||(res.length===1?res[0]:null);
     if(ex)location.hash='p-'+ex.account_id;else E4.textContent=res.length?'Нашли несколько игроков с похожим ником. Вставь Friend ID, чтобы точно попасть в свой профиль.':'Не нашли игрока с таким ником. Вставь Friend ID.';
   }catch(err){L.classList.remove('on');E4.textContent='Нет связи с OpenDota. Проверь интернет.'}
@@ -2906,7 +2910,7 @@ function renderDrawerMe(){
     box.querySelector('#dr-find').onsubmit=async e=>{e.preventDefault();const E5=box.querySelector('#dr-err');E5.textContent='';const r=parseInput(box.querySelector('#dr-q').value);
       if(!r){E5.textContent='Не понял. Вставь Friend ID или ссылку.';return}
       let id=r.id;
-      if(!id){try{const res=await j(`${API}/search?q=${encodeURIComponent(r.name)}`);const ex=res.find(p=>String(p.personaname).toLowerCase()===r.name.toLowerCase())||(res.length===1?res[0]:null);if(ex)id=String(ex.account_id)}catch(err){}}
+      if(!id){try{const res=await nameSearch(r);const ex=res.find(p=>String(p.personaname).toLowerCase()===r.name.toLowerCase())||(res.length===1?res[0]:null);if(ex)id=String(ex.account_id)}catch(err){}}
       if(!id){E5.textContent='Не нашли по нику. Вставь Friend ID.';return}
       try{const pr=await j(`${API}/players/${id}`);setMe(id,pr&&pr.profile||{})}catch(err){setMe(id,{})}
       closeDrawer();location.hash='p-'+id};
