@@ -1700,6 +1700,13 @@ if(!still)requestAnimationFrame(tick);
 /* ===== карточка 1080x1920 ===== */
 const proxied=u=>'https://wsrv.nl/?output=png&url='+encodeURIComponent(u.replace(/^https?:\/\//,''));
 const loadOne=src=>new Promise(res=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+function tgPill(x,cx,cy,txt){
+  x.save();x.font='600 30px "Manrope"';const tw=x.measureText(txt).width,ic=44,pad=22,w=pad+ic+14+tw+pad,h=64,L=cx-w/2,Tp=cy-h/2;
+  x.beginPath();x.roundRect?x.roundRect(L,Tp,w,h,32):x.rect(L,Tp,w,h);x.fillStyle='rgba(34,158,217,.16)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(34,158,217,.65)';x.stroke();
+  const icx=L+pad+ic/2;x.beginPath();x.arc(icx,cy,ic/2,0,Math.PI*2);x.fillStyle='#229ED9';x.fill();
+  x.translate(icx-12.5,cy-11);x.scale(1.04,1.04);x.fillStyle='#fff';
+  x.fill(new Path2D('M9.8 15.6l-.4 4.1c.6 0 .8-.2 1.1-.5l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9l3.6-16.8c.3-1.5-.6-2.1-1.6-1.7L1.5 9.5C.1 10-.1 10.9 1.2 11.3l5.4 1.7L19 5.3c.6-.4 1.1-.2.7.2z'));
+  x.restore();x.save();x.font='600 30px "Manrope"';x.fillStyle='#cfeeff';x.textAlign='left';x.textBaseline='middle';x.fillText(txt,L+pad+ic+14,cy+1);x.restore()}
 async function loadImg(u){if(!u)return null;return (await loadOne(u))||(await loadOne(proxied(u)))}
 async function card(){
   const btn=document.getElementById('dl');btn.textContent='Рисуем…';btn.disabled=true;
@@ -1739,7 +1746,7 @@ async function card(){
   if(s.nemesis){const X=730,Y=1415;box(X,Y,260,150,10);if(nemPt){cover(nemPt,X+8,Y+8,244,98);x.fillStyle='rgba(247,37,133,.25)';x.fillRect(X+8,Y+8,244,98)}T(s.nemesis.name,fit(s.nemesis.name,240,24,'Manrope'),X+130,Y+136,'#f72585','Manrope','center')}
   box(90,1610,900,190,16);T('ТИП ДОТЕРА',28,540,1665,'#bfa9f2','Forum','center');
   const ar=s.arch[0].toUpperCase();T(ar,fit(ar,840,78,'Forum'),540,1760,'#f72585','Forum','center');
-  T('Узнай свои итоги · witchblade.space',30,540,1855,'#8f98b3','Manrope','center');
+  tgPill(x,540,1846,'t.me/witchbladespace  ·  witchblade.space');
   const a=document.createElement('a');a.download='dota-itogi-'+per+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
   }catch(e){console.error(e);const m=document.createElement('p');m.className='small';m.style.color='#ffb3d4';m.textContent='Не получилось нарисовать карточку. Попробуй ещё раз.';btn.after(m);setTimeout(()=>m.remove(),4000)}
   finally{btn.textContent='Скачать карточку для сторис';btn.disabled=false}
@@ -2062,7 +2069,7 @@ async function futPNG(s,pr,label,fname){
   r.at.forEach(([l,v],i)=>{const col=i<3?0:1,row=i%3,bx=px0+(col?pw/2+28:40),by=py0+52+row*52;T(String(v),44,bx,by,C.acc);T(l,fit(l,150,27,'Manrope'),bx+64,by-4,'#c1c8de','Manrope')});
   x.fillStyle=C.acc;x.globalAlpha=.35;x.fillRect(px0+pw/2,py0+20,2,ph-40);x.globalAlpha=1;
   T(`${t0.name} · ${label}`,26,X+W/2,Y+1000,'#8f98b3','Manrope','center');
-  T('witchblade.space · карточка игрока',30,540,1320,'#8f98b3','Manrope','center');
+  tgPill(x,540,1308,'t.me/witchbladespace  ·  witchblade.space');
   const a=document.createElement('a');a.download=fname;a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
 }
 document.getElementById('cv-close').onclick=closeCard;
