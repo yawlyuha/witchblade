@@ -957,6 +957,11 @@ html[data-theme=light] .dr-back{background:#1b263b55}
 .car-rec span{font-size:12px;color:#c5cbe0}
 .car-ins{margin:0;padding-left:20px;display:grid;gap:8px;color:#dfe4f5}
 .car-ins li::marker{color:#9d4edd}
+.me-ask{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:12px 14px;border-radius:14px;background:#1f2b47;border:1px solid #f7258588;color:#fff;box-shadow:0 12px 34px #0009;font-size:14px;animation:meIn .25s ease}
+.me-ask img{width:34px;height:34px;border-radius:50%;border:2px solid #bfa9f2}
+.me-ask .b{display:flex;gap:8px}.me-ask button{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.me-ask .y{background:#f72585;color:#fff}.me-ask .n{background:#ffffff14;color:#dfe4f5}
+@keyframes meIn{from{opacity:0;transform:translate(-50%,10px)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;padding:12px 18px;border-radius:12px;background:#1f2b47;border:1px solid #f7258588;color:#fff;box-shadow:0 10px 30px #000a}
 html[data-theme=light] .career{background:#fff}
 html[data-theme=light] .car-life,html[data-theme=light] .car-rec>div{background:#f3f4fb}
@@ -1603,7 +1608,7 @@ async function run(p){
       c.base=base;c.per[per]=pd;
     }
     build({...c.base,...c.per[per]},false);
-    if(!meId())setMe(c.id,c.base.profile);renderMeLink();
+    if(!meId())meAsk(c.id,c.base.profile);renderMeLink();
     if(wantCard){wantCard=false;document.getElementById('app').classList.remove('on');openCard()}
     if(!c.refreshing){c.refreshing=true;bgRefresh(c)}
   }catch(err){
@@ -2561,6 +2566,16 @@ function pfStats(p){
   return compute(pfMatches(p),D.heroes,[],[],R.from,R.to,3);
 }
 
+function meAsk(id,pr){
+  let no=[];try{no=JSON.parse(sessionStorage.getItem('dw_me_no')||'[]')}catch(e){}
+  if(meId()||no.includes(String(id))||document.querySelector('.me-ask'))return;
+  const nm=(pr&&pr.personaname)||'этот профиль',ava=pr&&pr.avatarfull;
+  const E=document.createElement('div');E.className='me-ask';E.setAttribute('role','dialog');
+  E.innerHTML=(ava?'<img alt="" src="'+ava+'">':'')+'<span>Это ты, <b></b>? Сохраним как «Мой профиль»</span><span class="b"><button class="y" type="button">Да, это я</button><button class="n" type="button">Нет</button></span>';
+  E.querySelector('b').textContent=nm;
+  E.querySelector('.y').onclick=()=>{setMe(id,pr||{});E.remove();alert2('Сохранено. Твой профиль теперь в меню ☰')};
+  E.querySelector('.n').onclick=()=>{no.push(String(id));try{sessionStorage.setItem('dw_me_no',JSON.stringify(no))}catch(e){}E.remove()};
+  document.body.appendChild(E);setTimeout(()=>E.isConnected&&E.remove(),15000)}
 const alert2=t=>{const E=document.createElement('div');E.className='toast';E.textContent=t;document.body.appendChild(E);setTimeout(()=>E.remove(),3500)};
 function careerHTML(st){
   const D=PF.data,ms=[...(PF.all||[])].sort((a,b)=>a.start_time-b.start_time);if(!ms.length)return '';
