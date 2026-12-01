@@ -1504,7 +1504,30 @@ const msg=t=>{const e=document.getElementById('lmsg');if(e)e.textContent=t};
 const PROXY='';/* сюда адрес Worker'а, напр. https://witchblade-api.xxx.workers.dev/api */
 function viaProxy(url){return PROXY&&url.startsWith(API)?PROXY+url.slice(API.length):null}
 async function apiFetch(url,opt){const p=viaProxy(url);if(p){try{const r=await fetch(p,opt);if(r.ok)return r}catch(e){}}return fetch(url,opt)}
-async function j(url){const r=await apiFetch(url);if(r.status===429)throw new Error('OpenDota просит подождать минуту (лимит запросов). Попробуй чуть позже.');if(!r.ok)throw new Error('OpenDota ответила ошибкой '+r.status);return r.json()}
+/* запасная копия ответов по игрокам: выручает, когда OpenDota сбоит */
+const RC='dw_rc_';
+function rcKey(url){return RC+url.replace(API,'')}
+function rcPut(url,data){if(!/\/players\/\d+/.test(url))return;const v=JSON.stringify({t:Date.now(),d:data});if(v.length>1500000)return;
+  for(let i=0;i<6;i++){try{localStorage.setItem(rcKey(url),v);return}catch(e){const ks=Object.keys(localStorage).filter(k=>k.startsWith(RC));if(!ks.length)return;let old=ks[0],ot=Infinity;ks.forEach(k=>{try{const t=JSON.parse(localStorage.getItem(k)).t;if(t<ot){ot=t;old=k}}catch(_){old=k;ot=0}});localStorage.removeItem(old)}}}
+function rcGet(url){try{return JSON.parse(localStorage.getItem(rcKey(url))||'null')}catch(e){return null}}
+let staleNoted=false;
+function noteStale(t){if(staleNoted)return;staleNoted=true;const d=new Date(t);setTimeout(()=>{try{alert2('OpenDota сейчас сбоит, показываем сохранённые данные от '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}catch(e){}},400);setTimeout(()=>staleNoted=false,60000)}
+const ODOWN='У OpenDota сейчас сбой: она не отдаёт матчи (ошибка {c}). Это не у тебя и не у нас, обычно чинят за час-другой. Попробуй позже.';
+async function j(url){
+  let r=null,err=null;
+  for(let a=0;a<2;a++){
+    try{r=await apiFetch(url);err=null}catch(e){r=null;err=e}
+    if(r&&r.ok){const d=await r.json();rcPut(url,d);return d}
+    if(r&&r.status===429)break;
+    if(r&&r.status<500)break;
+    if(a===0)await new Promise(res=>setTimeout(res,1500));
+  }
+  const c=rcGet(url);if(c&&(!r||r.status>=500||r.status===429)){noteStale(c.t);return c.d}
+  if(r&&r.status===429)throw new Error('OpenDota просит подождать минуту (лимит запросов). Попробуй чуть позже.');
+  if(r&&r.status>=500)throw new Error(ODOWN.replace('{c}',r.status));
+  if(r)throw new Error('OpenDota ответила ошибкой '+r.status);
+  throw err||new Error('Нет связи с OpenDota. Проверь интернет.');
+}
 const PROJ=['hero_id','start_time','duration','player_slot','radiant_win','kills','deaths','assists','lane_role','game_mode','gold_per_min','hero_damage'].map(p=>'project='+p).join('&');
 /* матчи грузим один раз сразу на весь год (минимум 31 день), периоды режем у себя */
 const allDays=()=>Math.max(range('year').apiDays,31);
