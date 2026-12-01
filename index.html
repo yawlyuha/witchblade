@@ -827,7 +827,10 @@ html[data-theme=light] .hm i.h4,html[data-theme=light] .hm-lg i.h4{background:#e
 html[data-theme=light] .pf-arch{color:#4a5370}
 html[data-theme=light] .pf-bg{opacity:.22}
 @media(max-width:700px){.pf-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.melink{margin-left:auto}.melink+.thm{margin-left:0}
+.melink{margin-left:auto}
+.nav .logo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:440px){.nav .logo i{display:none}.nav .wrap{gap:8px}}
+.melink+.thm{margin-left:0}
 
 /* сегодня в доте */
 .tdgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
