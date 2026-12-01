@@ -2580,8 +2580,8 @@ function meAsk(id,pr){
   if(meId()||no.includes(String(id))||document.querySelector('.me-ask'))return;
   const nm=(pr&&pr.personaname)||'этот профиль',ava=pr&&pr.avatarfull;
   const E=document.createElement('div');E.className='me-ask';E.setAttribute('role','dialog');
-  E.innerHTML=(ava?'<img alt="" src="'+ava+'">':'')+'<span>Это ты, <b></b>? Сохраним как «Мой профиль»</span><span class="b"><button class="y" type="button">Да, это я</button><button class="n" type="button">Нет</button></span>';
-  E.querySelector('b').textContent=nm;
+  E.innerHTML='<span>Это ты, <b></b>? Сохраним как «Мой профиль»</span><span class="b"><button class="y" type="button">Да, это я</button><button class="n" type="button">Нет</button></span>';
+  E.querySelector('b').textContent=nm;if(ava&&/^https:\/\//.test(ava)){const im=document.createElement('img');im.alt='';im.src=ava;E.prepend(im)}
   E.querySelector('.y').onclick=()=>{setMe(id,pr||{});E.remove();alert2('Сохранено. Твой профиль теперь в меню ☰')};
   E.querySelector('.n').onclick=()=>{no.push(String(id));try{sessionStorage.setItem('dw_me_no',JSON.stringify(no))}catch(e){}E.remove()};
   document.body.appendChild(E);setTimeout(()=>E.isConnected&&E.remove(),15000)}
