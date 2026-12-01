@@ -1389,9 +1389,9 @@ function parseInput(raw){
   if(/^https?:|\.(com|ru|net|gg)\b|\//i.test(s))return null;
   return s.length>=2?{name:s}:null;
 }
-const STEAM_RESOLVER='';/* адрес Worker'а steam-resolver, напр. https://wb-steam.xxx.workers.dev */
+const STEAM_RESOLVER='https://wb-steam.bubushny.workers.dev';/* адрес Worker'а steam-resolver, напр. https://wb-steam.xxx.workers.dev */
 async function nameSearch(r){
-  if(r&&r.vanity&&STEAM_RESOLVER){try{const x=await fetch(STEAM_RESOLVER+'/?id='+encodeURIComponent(r.name)).then(q=>q.ok?q.json():null);const acc=x&&x.steamid&&toAcc(x.steamid);if(acc)return [{account_id:Number(acc),personaname:r.name,avatarfull:x.avatar||''}]}catch(e){}}
+  if(r&&r.vanity&&STEAM_RESOLVER){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3000);const x=await fetch(STEAM_RESOLVER+'/?id='+encodeURIComponent(r.name),{signal:ac.signal}).then(q=>q.ok?q.json():null).finally(()=>clearTimeout(tm));const acc=x&&x.steamid&&toAcc(x.steamid);if(acc)return [{account_id:Number(acc),personaname:r.name,avatarfull:x.avatar||''}]}catch(e){}}
   return j(`${API}/search?q=${encodeURIComponent(r.name)}`)}
 const parseId=raw=>{const r=parseInput(raw);return r&&r.id||null};
 
