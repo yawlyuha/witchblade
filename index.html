@@ -2890,5 +2890,13 @@ window.__rb=h=>makeBuild(h);window.__rk=()=>RK;
 window.__test={compute,parseId,parseInput,demo,range};
 }
 </script>
+<script>
+/* GoatCounter: считаем заходы и вкладки (#draft, #roulette...). Профили сводим в один путь, ID игроков не отправляем. */
+window.goatcounter={no_onload:true};
+(function(){function path(){var h=(location.hash||'').replace('#','');if(/^p-/.test(h))h='profile';return '/'+(h||'home')}
+var last='';function hit(){var p=path();if(p===last)return;last=p;try{window.goatcounter.count&&window.goatcounter.count({path:p,title:p})}catch(e){}}
+window.addEventListener('hashchange',hit);
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://witchblade.goatcounter.com/count';s.onload=hit;document.head.appendChild(s)})();
+</script>
 </body>
 </html>
