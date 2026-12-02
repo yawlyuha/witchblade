@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "20261203-dreamleague-30-start",
+    "created": "2026-12-02T19:34:24+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>DreamLeague 30 стартовала — Spirit и Yandex начали с чистых побед 🏆</b>\nСо 2 по 13 декабря 24 команды бьются онлайн за $750 000.\nФормат: швейцарка из 6 раундов, все матчи Bo3, в плей-офф проходят 8 лучших, гранд-финал — Bo5.\nВ первом туре Team Spirit обыграла Inner Circle 2:0, Team Yandex так же всухую разобралась с Huligani.\nВ турнире также PARIVISION, NAVI, 1win, Liquid, OG и другие 👀\nКто, по-вашему, доберётся до гранд-финала?",
+    "src": "https://cyber.sports.ru/dota2/1117455054-raspisanie-dreamleague-30.html",
+    "srcname": "Кибер (Sports.ru)",
+    "preview": false
+  },
+  {
+    "id": "20261203-dark-carnival-act1-dec20",
+    "created": "2026-12-02T19:34:24+00:00",
+    "topic": "Valve",
+    "text": "<b>Первый акт «Тёмного карнавала» продлится до 20 декабря? 🎪</b>\nАкт должен был закончиться в ночь на 30 ноября, но в файлах игры заглушку поменяли — теперь там значится 20 декабря.\nОфициального анонса от Valve пока нет, а про дату второго акта по-прежнему тишина 🤷\nЕщё есть время добить награды — или вы уже всё закрыли?",
+    "src": "https://cyber.sports.ru/dota2/1117453419-valve-pomenyala-zaglushku-pervogo-akta-temnogo-karnavala-ivent-zaversh.html",
+    "srcname": "Кибер (Sports.ru)",
+    "preview": false
+  }
+]
