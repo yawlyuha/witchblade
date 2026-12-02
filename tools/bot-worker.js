@@ -52,6 +52,7 @@ async function ensureSchema(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, first_seen INTEGER, last_seen INTEGER, opens INTEGER DEFAULT 0, starts INTEGER DEFAULT 0, member INTEGER, lang TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS daily (day TEXT, id INTEGER, opens INTEGER DEFAULT 0, PRIMARY KEY (day, id))')
   ]);
+  for (const col of ['username TEXT', 'first_name TEXT']) { try { await env.DB.prepare('ALTER TABLE users ADD COLUMN ' + col).run(); } catch (e) {} }
   schemaReady = true;
 }
 const dayKey = (ms = Date.now()) => new Date(ms + 5 * 3600e3).toISOString().slice(0, 10); // день по Алматы (UTC+5)
@@ -62,7 +63,7 @@ async function track(env, user, kind, member) {
     const now = Math.floor(Date.now() / 1000), o = kind === 'open' ? 1 : 0, st = kind === 'start' ? 1 : 0;
     const m = member === undefined || member === null ? null : (member ? 1 : 0);
     await env.DB.batch([
-      env.DB.prepare('INSERT INTO users (id, first_seen, last_seen, opens, starts, member, lang) VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(id) DO UPDATE SET last_seen = ?2, opens = opens + ?3, starts = starts + ?4, member = COALESCE(?5, member), lang = COALESCE(?6, lang)').bind(user.id, now, o, st, m, user.language_code || null),
+      env.DB.prepare('INSERT INTO users (id, first_seen, last_seen, opens, starts, member, lang, username, first_name) VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT(id) DO UPDATE SET last_seen = ?2, opens = opens + ?3, starts = starts + ?4, member = COALESCE(?5, member), lang = COALESCE(?6, lang), username = ?7, first_name = COALESCE(?8, first_name)').bind(user.id, now, o, st, m, user.language_code || null, user.username || null, (user.first_name || '').slice(0, 64) || null),
       env.DB.prepare('INSERT INTO daily (day, id, opens) VALUES (?1, ?2, ?3) ON CONFLICT(day, id) DO UPDATE SET opens = opens + ?3').bind(dayKey(), user.id, o)
     ]);
   } catch (e) {}
@@ -95,6 +96,25 @@ async function statsText(env) {
   L.push('', '<i>Один человек = один Telegram-аккаунт, с любых устройств. День — по времени Алматы.</i>');
   return L.join('\n');
 }
+
+async function usersText(env, n = 30) {
+  if (!env.DB) return 'База статистики не подключена.';
+  await ensureSchema(env);
+  const rows = (await env.DB.prepare('SELECT id, username, first_name, last_seen, first_seen, opens, member FROM users ORDER BY last_seen DESC, rowid DESC LIMIT ?1').bind(n).all()).results || [];
+  if (!rows.length) return 'Пока никого нет.';
+  const h = s => String(s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const t = ts => { const d = new Date(ts * 1000 + 5 * 3600e3); return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+  const now = Date.now() / 1000;
+  const L = [`<b>👥 Последние ${rows.length} пользователей</b>`, ''];
+  rows.forEach((r, i) => {
+    const who = r.username ? '@' + h(r.username) : `<a href="tg://user?id=${r.id}">${h(r.first_name) || 'без имени'}</a>`;
+    const nm = r.username && r.first_name ? ' · ' + h(r.first_name) : '';
+    const isNew = now - r.first_seen < 86400 ? ' 🆕' : '';
+    L.push(`${i + 1}. ${who}${nm}${isNew}\n    ${t(r.last_seen)} · ${r.opens || 0} откр. · ${r.member === 1 ? '✅ подписан' : r.member === 0 ? '❌ не подписан' : '—'}`);
+  });
+  L.push('', '<i>/users 100 — показать больше (до 100)</i>');
+  return L.join('\n');
+}
 const isAdmin = (env, id) => String(env.ADMIN_IDS || '').split(/[\s,]+/).filter(Boolean).includes(String(id));
 
 async function onUpdate(env, u) {
@@ -102,6 +122,15 @@ async function onUpdate(env, u) {
   const t = (m.text || '').trim();
   const c = cfg(env);
   if (t === '/myid') { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Твой Telegram ID: <code>' + m.from.id + '</code>', parse_mode: 'HTML' }); return; }
+  if (t === '/users' || t.startsWith('/users ')) {
+    if (!isAdmin(env, m.from.id)) { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Эта команда только для админов бота.' }); return; }
+    const n = Math.min(100, Math.max(1, parseInt(t.split(' ')[1], 10) || 30));
+    const txt = await usersText(env, n);
+    let chunk = '';
+    for (const line of txt.split('\n')) { if ((chunk + line).length > 3800) { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: chunk, parse_mode: 'HTML', disable_web_page_preview: true }); chunk = ''; } chunk += line + '\n'; }
+    if (chunk.trim()) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: chunk, parse_mode: 'HTML', disable_web_page_preview: true });
+    return;
+  }
   if (t === '/stats') {
     if (!isAdmin(env, m.from.id)) { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Эта команда только для админов бота.' }); return; }
     await tg(env, 'sendMessage', { chat_id: m.chat.id, text: await statsText(env), parse_mode: 'HTML' }); return;
