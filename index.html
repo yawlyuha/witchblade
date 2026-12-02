@@ -285,10 +285,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .al .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
 .slot{position:relative;aspect-ratio:16/10;border-radius:6px;border:1px dashed #bfa9f255;background:#080d1a;overflow:hidden;display:grid;place-items:center;color:#bfa9f266;font-size:22px}
 .slot.f{border:1px solid #bfa9f299;cursor:pointer;padding:0}
+.slot.e{cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}.slot.e:hover{border-color:#bfa9f2aa;color:#bfa9f2}
+.slot.act{outline:2px solid #ffd166;outline-offset:2px;border-color:#ffd166!important;animation:slp 1.2s ease-in-out infinite}
+.slot.e.act{color:#ffd166;background:#ffd16614;font-size:12px;font-weight:700;text-align:center;line-height:1.1;padding:2px}
+@keyframes slp{50%{outline-color:#ffd16655}}
+.slot .x{position:absolute;top:2px;right:2px;width:22px;height:22px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:15px;line-height:22px;padding:0;cursor:pointer;z-index:2}
+.slot .x:hover{background:var(--dire)}
+.dhint{font-size:13px;color:var(--mute);margin:-4px 0 0}.dhint b{color:#ffd166;font-weight:700}
 .slot.f img{width:100%;height:100%;object-fit:cover}
 .slot.f span{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#fff;background:linear-gradient(transparent,#000c);padding:6px 3px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slot.f::after{content:"×";position:absolute;top:2px;right:4px;font-size:16px;color:#fff;text-shadow:0 0 4px #000;opacity:0;transition:opacity .2s}
-.slot.f:hover::after,.slot.f:focus-visible::after{opacity:1}
 .en .slot.f{border-color:var(--dire)}.al .slot.f{border-color:var(--rad)}
 .opts{display:grid;gap:10px}
 .seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1243,6 +1248,7 @@ html[data-theme=light] .hm i[data-d]:hover{box-shadow:0 0 0 2px #1b263b}
       <div class="teams">
         <div class="team en"><h3>Враги <span id="cnt-en">0/5</span></h3><div class="slots" id="sl-en"></div></div>
         <div class="team al"><h3>Твоя команда <span id="cnt-al">0/4</span></h3><div class="slots" id="sl-al"></div></div>
+        <p class="dhint" id="dhint">Нажми на ячейку, чтобы выбрать, куда поставить героя. Можно заполнять в любом порядке.</p>
         <div class="opts">
           <span class="f" id="lb-side">Кликом по герою добавляю в</span>
           <div class="seg s2" role="radiogroup" aria-labelledby="lb-side"><label><input type="radio" name="side" value="en" checked>Врагов</label><label><input type="radio" name="side" value="al">Свою команду</label></div>
@@ -1856,7 +1862,13 @@ const POS={
 const MID=POS.mid;
 const inAnyPos=sh=>Object.values(POS).some(x=>x.has(sh));
 const NEEDS={Initiator:'инициатора',Disabler:'контроля',Durable:'танка',Carry:'кора, который будет тащить',Support:'саппорта'};
-const D={en:[],al:[],heroes:null,stats:null,mu:{},token:0};
+const D={en:[],al:[],s:{en:Array(5).fill(null),al:Array(4).fill(null)},act:null,heroes:null,stats:null,mu:{},token:0};
+const DMAX={en:5,al:4};
+const dsync=()=>{D.en=D.s.en.filter(x=>x!=null);D.al=D.s.al.filter(x=>x!=null)};
+const dfree=t=>D.s[t].indexOf(null);
+function dput(t,i,id){for(const k of ['en','al'])D.s[k]=D.s[k].map(x=>x===id?null:x);D.s[t][i]=id;dsync()}
+function drm(id){for(const k of ['en','al'])D.s[k]=D.s[k].map(x=>x===id?null:x);dsync()}
+const setSide=t=>{const r=document.querySelector(`input[name=side][value=${t}]`);if(r)r.checked=true};
 const rv=n=>document.querySelector(`input[name=${n}]:checked`).value;
 async function heroStatsRef(){
   try{const c=JSON.parse(localStorage.getItem('dw_hstats_v1')||'null');if(c&&Date.now()-c.t<864e5)return c.s}catch(e){}
@@ -1884,9 +1896,11 @@ function renderGrid(){
 }
 function renderSlots(){
   for(const [t,max] of [['en',5],['al',4]]){
-    const arr=D[t];document.getElementById('cnt-'+t).textContent=arr.length+'/'+max;
-    document.getElementById('sl-'+t).innerHTML=Array.from({length:max},(_,i)=>{const id=arr[i];if(id==null)return '<div class="slot">+</div>';const h=D.heroes[id];
-      return `<button type="button" class="slot f" data-rm="${t}:${id}" aria-label="Убрать ${esc(h.name)}"><img src="${portrait(esc(h.short))}" alt=""><span>${esc(h.name)}</span></button>`}).join('');
+    document.getElementById('cnt-'+t).textContent=D[t].length+'/'+max;
+    document.getElementById('sl-'+t).innerHTML=D.s[t].map((id,i)=>{const a=D.act&&D.act.t===t&&D.act.i===i?' act':'';
+      if(id==null)return `<button type="button" class="slot e${a}" data-sel="${t}:${i}" aria-label="Выбрать ячейку ${i+1}">${a?'Выбери героя':'+'}</button>`;
+      const h=D.heroes[id];
+      return `<div class="slot f${a}" data-sel="${t}:${i}" role="button" tabindex="0" title="Нажми, чтобы заменить героя" aria-label="Заменить ${esc(h.name)}"><img src="${portrait(esc(h.short))}" alt=""><span>${esc(h.name)}</span><button type="button" class="x" data-rm="${id}" aria-label="Убрать ${esc(h.name)}">×</button></div>`}).join('');
   }
 }
 function renderEmpty(){
@@ -1952,19 +1966,29 @@ function renderItems(){
 }
 document.getElementById('hgrid').addEventListener('click',e=>{
   const b=e.target.closest('[data-h]');if(!b)return;const id=+b.dataset.h;
-  if(D.en.includes(id)||D.al.includes(id)){D.en=D.en.filter(x=>x!==id);D.al=D.al.filter(x=>x!==id);update();return}
-  const side=rv('side'),max=side==='en'?5:4;
-  if(D[side].length>=max){const other=side==='en'?'al':'en';if(D[other].length<(other==='en'?5:4)){document.querySelector(`input[name=side][value=${other}]`).checked=true;D[other].push(id)}else return}
-  else D[side].push(id);
-  if(side==='en'&&D.en.length===5&&D.al.length<4)document.querySelector('input[name=side][value=al]').checked=true;
+  if(D.act){const {t,i}=D.act;if(D.s[t][i]===id){D.act=null;update();return}
+    dput(t,i,id);const n=dfree(t);D.act=n>=0?{t,i:n}:null}
+  else if(D.en.includes(id)||D.al.includes(id)){drm(id);update();return}
+  else{let side=rv('side');if(dfree(side)<0){const o=side==='en'?'al':'en';if(dfree(o)<0)return;side=o;setSide(o)}
+    dput(side,dfree(side),id);
+    if(side==='en'&&dfree('en')<0&&dfree('al')>=0)setSide('al')}
   const q=document.getElementById('hsearch');if(q.value){q.value=''}
   update();
 });
-document.querySelector('.teams').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const [t,id]=b.dataset.rm.split(':');D[t]=D[t].filter(x=>x!==+id);update()});
+document.querySelector('.teams').addEventListener('click',e=>{
+  const x=e.target.closest('[data-rm]');if(x){const id=+x.dataset.rm;drm(id);update();return}
+  const s=e.target.closest('[data-sel]');if(!s)return;const [t,i]=s.dataset.sel.split(':');
+  if(D.act&&D.act.t===t&&D.act.i===+i)D.act=null;else{D.act={t,i:+i};setSide(t);
+    if(innerWidth<=900){const p=document.querySelector('.pool');if(p&&p.getBoundingClientRect().top>innerHeight*.6)p.scrollIntoView({behavior:'smooth',block:'start'})}}
+  renderSlots();
+});
+document.querySelector('.teams').addEventListener('keydown',e=>{const s=e.target.closest('div[data-sel]');if(s&&(e.key==='Enter'||e.key===' ')&&e.target===s){e.preventDefault();s.click()}});
+document.querySelectorAll('input[name=side]').forEach(r=>r.addEventListener('change',()=>{if(D.act){D.act=null;renderSlots()}}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.act){D.act=null;renderSlots()}});
 document.getElementById('hsearch').addEventListener('input',renderGrid);
 document.getElementById('hsearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=document.querySelector('#hgrid [data-h]:not(.en):not(.al)');if(f)f.click()}});
 document.querySelectorAll('input[name=myrole]').forEach(r=>r.addEventListener('change',()=>{if(D.heroes)update()}));
-document.getElementById('dreset').onclick=()=>{D.en=[];D.al=[];document.querySelector('input[name=side][value=en]').checked=true;update()};
+document.getElementById('dreset').onclick=()=>{D.s={en:Array(5).fill(null),al:Array(4).fill(null)};D.act=null;dsync();document.querySelector('input[name=side][value=en]').checked=true;update()};
 
 /* ===== вкладки ===== */
 const PAGES={profile:'Профиль',home:'Главная',wrapped:'Итоги года',draft:'Драфтер',compare:'Сравнение',analysis:'Разбор игры',roulette:'Рулетка'};
@@ -2903,7 +2927,7 @@ function renderToday(){
     G.innerHTML=card(best,'c1','Сильнейший сейчас','Самый высокий винрейт среди часто играемых героев. Если он доступен — подумай о пике или бане.')
       +card(pop,'c2','Все его пикают',pop.wr>=50?'Самый популярный герой, и он ещё и выигрывает. Будь готов встретить его почти в каждой катке.':'Самый популярный герой, но винрейт ниже 50%: его берут чаще, чем он того стоит.')
       +card(gem,'c3','Недооценённый','Берут редко, а выигрывает часто. Хороший сюрприз для врагов, если умеешь на нём играть.');
-    G.querySelectorAll('[data-ctr]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.ctr;location.hash='draft';await initDraft();if(D.heroes&&!D.en.includes(id)&&!D.al.includes(id)&&D.en.length<5){D.en.push(id);update()}});
+    G.querySelectorAll('[data-ctr]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.ctr;location.hash='draft';await initDraft();if(D.heroes&&!D.en.includes(id)&&!D.al.includes(id)&&dfree('en')>=0){dput('en',dfree('en'),id);update()}});
   }).catch(()=>{G.innerHTML='<div class="empty" style="grid-column:1/-1">Не удалось загрузить свежую мету с OpenDota. Загляни чуть позже.</div>'});
 }
 renderToday();
