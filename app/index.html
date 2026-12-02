@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.opendota.com https://*.workers.dev https://witchblade.goatcounter.com; base-uri 'self'; object-src 'none'">
+<title>Witchblade — бот</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121a2c;--bg2:#1B263B;--card:#1f2b47;--line:#ffffff14;--tx:#eef1ff;--mut:#9aa3bd;--pink:#F72585;--pink2:#ff6fb5;--lav:#bfa9f2;--win:#4ade80;--loss:#ff5d7a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:500 15px/1.4 Manrope,system-ui,sans-serif}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 20px}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Russo One';font-size:20px;letter-spacing:.02em;margin:2px 0 14px}
+.brand b{color:var(--pink)}.brand i{font-style:normal;color:var(--lav);font-size:13px;align-self:flex-end;margin-bottom:3px}
+h2{font-family:'Russo One';font-weight:400;font-size:19px;margin:18px 0 10px;letter-spacing:.02em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;padding:13px 14px;font:800 15px Manrope;cursor:pointer;color:#fff;background:linear-gradient(90deg,#F72585,#c3177f)}
+.btn.alt{background:#ffffff12;color:var(--tx)}.btn.sm{padding:9px 12px;font-size:14px;width:auto}
+.row{display:flex;gap:8px}.row>*{flex:1}
+input{width:100%;border:1px solid #ffffff22;background:#0e1526;color:var(--tx);border-radius:12px;padding:13px 14px;font:600 15px Manrope;outline:none}
+input:focus{border-color:var(--pink)}
+.mut{color:var(--mut)}.small{font-size:13px}.err{color:var(--loss);font-size:14px;margin-top:8px;min-height:1em}
+.ph{display:flex;gap:12px;align-items:center}
+.ava{width:62px;height:62px;border-radius:50%;border:2px solid var(--lav);object-fit:cover;background:#0e1526;flex:none}
+.nm{font-family:'Russo One';font-size:20px;line-height:1.15;word-break:break-word}
+.rk{display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:800;color:#ffd77a;font-size:14px}
+.medal{position:relative;width:34px;height:34px;flex:none}.medal img{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.st{background:#0e1526;border-radius:12px;padding:9px 6px;text-align:center}.st b{display:block;font-family:'Russo One';font-weight:400;font-size:18px}.st span{font-size:11px;color:var(--mut)}
+.ml{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.m{display:flex;align-items:center;gap:10px;background:#0e1526;border-radius:12px;padding:7px 10px;border-left:3px solid var(--loss)}
+.m.w{border-left-color:var(--win)}.m img{width:52px;height:29px;border-radius:6px;object-fit:cover;flex:none;background:#1f2b47}
+.m .h{flex:1;min-width:0}.m .h b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m .h span{font-size:12px;color:var(--mut)}
+.m .k{font-weight:800;font-size:14px;text-align:right}.m .k small{display:block;font-size:11px;font-weight:700}
+.w .k small{color:var(--win)}.m:not(.w) .k small{color:var(--loss)}
+.pl{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#0e1526;cursor:pointer;margin-bottom:6px}
+.pl img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#1f2b47;flex:none}.pl b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl small{color:var(--mut)}
+.star{background:none;border:0;color:#ffd77a;font-size:22px;cursor:pointer;padding:0 4px}
+.hero{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#0e1526;margin-bottom:6px}
+.hero img{width:56px;height:32px;border-radius:6px;object-fit:cover}.hero b{flex:1}.hero .wr{font-family:'Russo One';color:var(--win)}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0e1526f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.tabs button{flex:1;background:none;border:0;color:var(--mut);font:700 11px Manrope;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.tabs button i{font-style:normal;font-size:20px;line-height:1}.tabs button.on{color:var(--pink2)}
+.gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 20%,#3a1b4f,#121a2c 65%);display:flex;align-items:center;justify-content:center;padding:24px}
+.gate .card{max-width:420px;text-align:center}.gate .big{font-size:52px;margin-bottom:6px}
+.load{display:flex;align-items:center;justify-content:center;gap:10px;padding:30px 0;color:var(--mut)}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid #ffffff22;border-top-color:var(--pink);animation:sp 0.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;background:#ffffff10;color:var(--lav)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a3658;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:60;box-shadow:0 10px 30px #0008}
+</style></head>
+<body>
+<div class="gate" id="gate"><div class="card" id="gatebox"><div class="load"><div class="spin"></div>Проверяем подписку…</div></div></div>
+
+<div class="wrap">
+  <div class="brand">🔮 WITCH<b>BLADE</b><i>.space</i></div>
+  <section id="t-me"></section>
+  <section id="t-search" hidden>
+    <h2>Поиск игрока</h2>
+    <form id="sf" class="row"><input id="sq" placeholder="Ник, Friend ID или ссылка" autocomplete="off"><button class="btn sm" style="flex:none">Найти</button></form>
+    <div class="err" id="serr"></div><div id="sres"></div>
+  </section>
+  <section id="t-fav" hidden></section>
+  <section id="t-meta" hidden></section>
+  <section id="t-player" hidden></section>
+</div>
+<nav class="tabs" id="tabs">
+  <button data-t="me" class="on"><i>👤</i>Профиль</button>
+  <button data-t="search"><i>🔎</i>Поиск</button>
+  <button data-t="fav"><i>⭐</i>Игроки</button>
+  <button data-t="meta"><i>📈</i>Мета</button>
+</nav>
+
+<script>
+const BOT_API='https://wb-bot.bubushny.workers.dev';
+const STEAM_RESOLVER='https://wb-steam.bubushny.workers.dev';
+const CHANNEL='witchbladespace';
+const SITE='https://witchblade.space/';
+const API='https://api.opendota.com/api';
+const CDN='https://cdn.cloudflare.steamstatic.com/apps/dota2';
+const RANK_ICO='https://www.opendota.com/assets/images/dota2/rank_icons/';
+const RANKS=['','Рекрут','Страж','Рыцарь','Герой','Легенда','Властелин','Божество','Титан'];
+const TG=window.Telegram&&window.Telegram.WebApp;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function haptic(k){try{TG&&TG.HapticFeedback&&TG.HapticFeedback.impactOccurred(k||'light')}catch(e){}}
+function openSite(path){const u=SITE+(path||'');if(TG&&TG.openLink)TG.openLink(u);else window.open(u,'_blank')}
+
+/* ---------- хранилище: облако Telegram, запасной вариант localStorage ---------- */
+const CS=TG&&TG.CloudStorage&&TG.isVersionAtLeast&&TG.isVersionAtLeast('6.9')?TG.CloudStorage:null;
+const store={
+  get:k=>new Promise(res=>{if(CS){CS.getItem(k,(e,v)=>res(e?null:(v||null)))}else{try{res(localStorage.getItem('wbapp_'+k))}catch(e){res(null)}}}),
+  set:(k,v)=>new Promise(res=>{if(CS){CS.setItem(k,v,()=>res())}else{try{localStorage.setItem('wbapp_'+k,v)}catch(e){}res()}})
+};
+async function getJ(k,d){try{const v=await store.get(k);return v?JSON.parse(v):d}catch(e){return d}}
+const setJ=(k,v)=>store.set(k,JSON.stringify(v));
+let ME=null,FAV=[],HIST=[];
+const slim=p=>({id:String(p.id),n:String(p.n||'').slice(0,40),a:safeUrl(p.a).slice(0,160)});
+async function addHist(p){HIST=[slim(p),...HIST.filter(x=>x.id!==String(p.id))].slice(0,12);await setJ('hist',HIST)}
+async function toggleFav(p){const id=String(p.id);if(FAV.some(x=>x.id===id)){FAV=FAV.filter(x=>x.id!==id);toast('Убрали из избранного')}else{FAV=[slim(p),...FAV].slice(0,20);toast('Добавили в избранное ⭐')}haptic('medium');await setJ('fav',FAV)}
+
+/* ---------- OpenDota ---------- */
+async function j(url,tries=2){let r=null;for(let a=0;a<tries;a++){try{r=await fetch(url)}catch(e){r=null}if(r&&r.ok)return r.json();if(r&&r.status<500&&r.status!==429)break;if(a<tries-1)await new Promise(s=>setTimeout(s,1200))}
+  if(r&&r.status===429)throw new Error('OpenDota просит подождать минуту. Попробуй чуть позже.');
+  if(r&&r.status>=500)throw new Error('У OpenDota сейчас сбой (ошибка '+r.status+'). Это не у тебя, попробуй позже.');
+  if(r)throw new Error('OpenDota ответила ошибкой '+r.status);throw new Error('Нет связи с OpenDota. Проверь интернет.')}
+function cached(key,ttl,fn){try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<ttl)return Promise.resolve(c.d)}catch(e){}
+  return fn().then(d=>{try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d}))}catch(e){}return d})}
+let HEROES=null;
+async function heroes(){if(HEROES)return HEROES;const raw=await cached('wbapp_heroes',2*864e5,()=>j(API+'/constants/heroes'));HEROES={};Object.values(raw).forEach(h=>{HEROES[h.id]={name:h.localized_name,short:String(h.name||'').replace('npc_dota_hero_','')}});return HEROES}
+const heroImg=s=>`${CDN}/images/dota_react/heroes/${s}.png`;
+function toAcc(d){try{let n=BigInt(d);const b=76561197960265728n;if(n>b)n-=b;return n>0n&&n<4294967296n?String(n):null}catch(e){return null}}
+function parseInput(raw){const s=String(raw||'').trim();if(!s)return null;
+  const v=s.match(/steamcommunity\.com\/id\/([^\/?#\s]+)/i);if(v){try{return{name:decodeURIComponent(v[1]),vanity:true}}catch(e){return{name:v[1],vanity:true}}}
+  const u=s.match(/\/(?:players|profiles|player)\/(\d+)/i);if(u){const id=toAcc(u[1]);return id?{id}:null}
+  if(/^\d+$/.test(s)){const id=toAcc(s);return id?{id}:null}
+  if(/^https?:|\.(com|ru|net|gg)\b|\//i.test(s))return null;return s.length>=2?{name:s}:null}
+async function resolveVanity(name){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3000);const x=await fetch(STEAM_RESOLVER+'/?id='+encodeURIComponent(name),{signal:ac.signal}).then(r=>r.ok?r.json():null).finally(()=>clearTimeout(tm));return x&&x.steamid?toAcc(x.steamid):null}catch(e){return null}}
+function rankInfo(pr){const t=pr&&pr.rank_tier;if(!t)return null;const m=Math.floor(t/10),st=t%10;if(m<1||m>8)return null;const lb=pr.leaderboard_rank;
+  return{txt:m===8?(lb?`Титан #${lb}`:'Титан'):`${RANKS[m]} ${Math.min(st,5)}`,ico:`${RANK_ICO}rank_icon_${m}.png`,star:m<8&&st?`${RANK_ICO}rank_star_${Math.min(st,5)}.png`:''}}
+const ago=ts=>{const d=Date.now()/1000-ts;if(d<3600)return Math.max(1,Math.round(d/60))+' мин назад';if(d<86400)return Math.round(d/3600)+' ч назад';const n=Math.round(d/86400);return n+(n===1?' день':n<5?' дня':' дней')+' назад'};
+const dur=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+
+/* ---------- карточка игрока ---------- */
+async function playerHTML(id,{isMe}={}){
+  const [pr,rm,H]=await Promise.all([j(`${API}/players/${id}`),j(`${API}/players/${id}/recentMatches`),heroes()]);
+  if(!pr||!pr.profile)throw new Error('Профиль не найден или скрыт. В Доте включи «Общедоступная история матчей».');
+  const p=pr.profile,rk=rankInfo(pr),ms=(rm||[]).slice(0,20);
+  const win=m=>(m.player_slot<128)===m.radiant_win;
+  const w=ms.filter(win).length,n=ms.length;
+  const avg=k=>n?ms.reduce((a,m)=>a+(m[k]||0),0)/n:0;
+  const kda=n?((avg('kills')+avg('assists'))/Math.max(1,avg('deaths'))).toFixed(1):'—';
+  const hc={};ms.forEach(m=>hc[m.hero_id]=(hc[m.hero_id]||0)+1);
+  const top=Object.entries(hc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([h,c])=>`${esc(H[h]?.name||'?')} ×${c}`);
+  const info={id:String(id),n:p.personaname||'Игрок',a:p.avatarfull||''};
+  const fav=FAV.some(x=>x.id===String(id));
+  const html=`<div class="card">
+    <div class="ph"><img class="ava" src="${esc(safeUrl(p.avatarfull))}" alt="">
+      <div style="flex:1;min-width:0"><div class="nm">${esc(info.n)}</div>
+      ${rk?`<div class="rk"><span class="medal"><img src="${rk.ico}" alt="">${rk.star?`<img src="${rk.star}" alt="">`:''}</span>${esc(rk.txt)}</div>`:'<div class="rk mut">Ранг скрыт</div>'}
+      <div class="small mut">ID ${esc(id)}</div></div>
+      ${isMe?'':`<button class="star" data-act="fav" title="В избранное">${fav?'★':'☆'}</button>`}</div>
+    ${n?`<div class="stats"><div class="st"><b>${Math.round(w/n*100)}%</b><span>винрейт</span></div><div class="st"><b>${w}–${n-w}</b><span>W–L</span></div><div class="st"><b>${kda}</b><span>KDA</span></div><div class="st"><b>${Math.round(avg('gold_per_min'))}</b><span>GPM</span></div></div>
+    <div class="small mut" style="margin-top:8px">По последним ${n} ${plural(n,'игре','играм','играм')}</div>
+    ${top.length?`<div class="chips">${top.map(t=>`<span class="chip">${t}</span>`).join('')}</div>`:''}`:'<p class="mut">Нет недавних игр. Проверь, что в Доте включена «Общедоступная история матчей».</p>'}
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="site">Итоги и карточка ↗</button>${isMe?'':'<button class="btn alt" data-act="setme">Это я</button>'}</div>
+  </div>
+  ${n?`<h2>Последние игры</h2><div class="ml">${ms.slice(0,10).map(m=>{const h=H[m.hero_id]||{name:'?',short:''};const W=win(m);
+    return `<div class="m ${W?'w':''}"><img src="${h.short?heroImg(h.short):''}" alt=""><div class="h"><b>${esc(h.name)}</b><span>${ago(m.start_time)} · ${dur(m.duration)}</span></div><div class="k">${m.kills}/${m.deaths}/${m.assists}<small>${W?'Победа':'Поражение'}</small></div></div>`}).join('')}</div>`:''}`;
+  return {html,info};
+}
+function bindPlayer(root,info,isMe){
+  root.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const a=b.dataset.act;
+    if(a==='site')openSite('#p-'+info.id);
+    if(a==='fav'){await toggleFav(info);b.textContent=FAV.some(x=>x.id===info.id)?'★':'☆'}
+    if(a==='setme'){ME=info.id;await store.set('me',ME);haptic('medium');toast('Сохранили как твой профиль');show('me')}
+    if(a==='change'){ME=null;await store.set('me','');show('me')}});
+}
+const loading=t=>`<div class="load"><div class="spin"></div>${esc(t||'Загружаем…')}</div>`;
+
+/* ---------- вкладки ---------- */
+let cur='me',prev='me';
+function show(t){
+  ['me','search','fav','meta','player'].forEach(x=>$('#t-'+x).hidden=x!==t);
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(t==='player'&&b.dataset.t===prev)));
+  if(t!=='player')prev=t;cur=t;
+  if(TG&&TG.BackButton){t==='player'?TG.BackButton.show():TG.BackButton.hide()}
+  window.scrollTo(0,0);
+  if(t==='me')renderMe();if(t==='fav')renderFav();if(t==='meta')renderMeta();
+  try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'/app/'+t,title:'app '+t})}catch(e){}
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{haptic();show(b.dataset.t)});
+if(TG&&TG.BackButton)TG.BackButton.onClick(()=>show(prev));
+
+async function renderMe(){
+  const box=$('#t-me');
+  if(!ME){box.innerHTML=`<h2>Мой профиль</h2><div class="card"><p style="margin-top:0">Вставь свой <b>Friend ID</b> или ссылку на профиль Steam / Dotabuff / OpenDota — и твой профиль всегда будет здесь.</p>
+    <form id="mf"><input id="mq" placeholder="Friend ID или ссылка" autocomplete="off"><button class="btn" style="margin-top:10px">Сохранить</button></form><div class="err" id="merr"></div>
+    <p class="small mut" style="margin-bottom:0">Friend ID — цифры под ником в профиле Доты. В настройках Доты должна быть включена «Общедоступная история матчей».</p></div>`;
+    $('#mf').onsubmit=async e=>{e.preventDefault();$('#merr').textContent='';const r=parseInput($('#mq').value);let id=r&&r.id;
+      if(!id&&r&&r.vanity)id=await resolveVanity(r.name);
+      if(!id){$('#merr').textContent=r&&r.name?'По нику профиль сохранить нельзя — ник не уникален. Вставь Friend ID или ссылку.':'Не понял. Вставь Friend ID или ссылку на профиль.';return}
+      ME=id;await store.set('me',ME);haptic('medium');renderMe()};return}
+  box.innerHTML='<h2>Мой профиль</h2>'+loading();
+  try{const {html,info}=await playerHTML(ME,{isMe:true});if(cur!=='me')return;box.innerHTML='<h2>Мой профиль</h2>'+html+'<button class="btn alt" data-act="change" style="margin-top:14px">Сменить профиль</button>';bindPlayer(box,info,true)}
+  catch(e){box.innerHTML=`<h2>Мой профиль</h2><div class="card"><div class="err">${esc(e.message)}</div><div class="row" style="margin-top:10px"><button class="btn" id="retry">Повторить</button><button class="btn alt" data-act="change">Сменить профиль</button></div></div>`;$('#retry').onclick=renderMe;bindPlayer(box,{id:ME},true)}
+}
+async function openPlayer(id,hint){
+  show('player');const box=$('#t-player');box.innerHTML=loading();
+  try{const {html,info}=await playerHTML(id);if(cur!=='player')return;box.innerHTML=html;bindPlayer(box,info,false);await addHist(info)}
+  catch(e){box.innerHTML=`<div class="card"><div class="err">${esc(e.message)}</div></div>`}
+}
+const plRow=(p,star)=>`<div class="pl" data-id="${esc(p.id)}"><img src="${esc(safeUrl(p.a))}" alt=""><b>${esc(p.n||'Игрок')}</b><small>${esc(p.id)}</small>${star?'<span style="color:#ffd77a">★</span>':''}</div>`;
+function bindRows(root){root.querySelectorAll('.pl').forEach(r=>r.onclick=()=>{haptic();openPlayer(r.dataset.id)})}
+$('#sf').onsubmit=async e=>{e.preventDefault();const E=$('#serr'),R=$('#sres');E.textContent='';R.innerHTML='';const r=parseInput($('#sq').value);
+  if(!r){E.textContent='Вставь ник, Friend ID или ссылку на профиль.';return}
+  $('#sq').blur();
+  if(r.id)return openPlayer(r.id);
+  R.innerHTML=loading('Ищем…');
+  if(r.vanity){const id=await resolveVanity(r.name);if(id){R.innerHTML='';return openPlayer(id)}}
+  try{const res=(await j(`${API}/search?q=${encodeURIComponent(r.name)}`)).filter(p=>p.account_id).slice(0,10);
+    if(!res.length){R.innerHTML='';E.textContent='Никого не нашли. Ник в Доте и в ссылке Steam часто разный — надёжнее Friend ID.';return}
+    R.innerHTML='<p class="small mut">Выбери игрока:</p>'+res.map(p=>plRow({id:p.account_id,n:p.personaname,a:p.avatarfull})).join('');bindRows(R)}
+  catch(err){R.innerHTML='';E.textContent=err.message}};
+function renderFav(){const box=$('#t-fav');
+  box.innerHTML=`<h2>Избранное</h2>${FAV.length?FAV.map(p=>plRow(p,true)).join(''):'<p class="mut">Пока пусто. Открой игрока и нажми ☆, чтобы он был под рукой.</p>'}
+  <h2>Недавно смотрел</h2>${HIST.length?HIST.map(p=>plRow(p)).join(''):'<p class="mut">Здесь появятся игроки, которых ты искал.</p>'}`;bindRows(box)}
+async function renderMeta(){const box=$('#t-meta');box.innerHTML='<h2>Мета сегодня</h2>'+loading();
+  try{const hs=await cached('wbapp_hstats',6*36e5,()=>j(API+'/heroStats'));const tot=hs.reduce((a,h)=>a+(h.pub_pick||0),0)/10||1;
+    const rows=hs.filter(h=>h.pub_pick>0).map(h=>({n:h.localized_name,s:String(h.name).replace('npc_dota_hero_',''),wr:h.pub_win/h.pub_pick*100,pr:h.pub_pick/tot*100}));
+    const strong=rows.filter(r=>r.pr>=4).sort((a,b)=>b.wr-a.wr).slice(0,7),pop=rows.sort((a,b)=>b.pr-a.pr).slice(0,5);
+    const row=(r,v)=>`<div class="hero"><img src="${heroImg(r.s)}" alt=""><b>${esc(r.n)}</b><span class="wr">${v}</span></div>`;
+    if(cur!=='meta')return;
+    box.innerHTML=`<h2>Сильнейшие сейчас</h2><p class="small mut" style="margin-top:-4px">Винрейт среди часто играемых героев, свежие публичные матчи</p>${strong.map(r=>row(r,r.wr.toFixed(1)+'%')).join('')}
+      <h2>Все их пикают</h2>${pop.map(r=>row(r,r.pr.toFixed(1)+'% игр')).join('')}
+      <button class="btn alt" style="margin-top:12px" onclick="openSite('#draft')">Контрпики в драфтере ↗</button>`}
+  catch(e){box.innerHTML=`<h2>Мета сегодня</h2><div class="card"><div class="err">${esc(e.message)}</div></div>`}}
+
+/* ---------- проверка подписки ---------- */
+function gate(html){$('#gatebox').innerHTML=html;$('#gate').hidden=false}
+async function checkSub(){
+  if(!TG||!TG.initData){gate(`<div class="big">🔮</div><h2>Открой через Telegram</h2><p class="mut">Это приложение работает внутри нашего Telegram-бота. Полная версия — на сайте.</p><a class="btn" href="${SITE}">Открыть witchblade.space</a>`);return false}
+  gate(loading('Проверяем подписку…'));
+  let res=null;try{const r=await fetch(BOT_API+'/api/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData})});res=r.ok?await r.json():{error:r.status}}catch(e){res=null}
+  if(res&&res.member===true){$('#gate').hidden=true;return true}
+  if(res&&res.member===false){
+    gate(`<div class="big">📣</div><h2>Подпишись на канал</h2><p class="mut">Бот бесплатный — нужна только подписка на <b>@${CHANNEL}</b>. Там мета, советы и абсурдные билды.</p>
+      <button class="btn" id="g-sub">Подписаться</button><button class="btn alt" id="g-chk" style="margin-top:8px">Я подписался — проверить</button><div class="err" id="g-err"></div>`);
+    $('#g-sub').onclick=()=>{haptic();TG.openTelegramLink('https://t.me/'+CHANNEL)};
+    $('#g-chk').onclick=async()=>{haptic();const ok=await checkSub();if(ok)start();else{const e=$('#g-err');if(e)e.textContent='Пока не видим подписку. Подпишись и нажми ещё раз.'}};
+    return false}
+  // сервер проверки недоступен — не блокируем человека из-за нашего сбоя
+  $('#gate').hidden=true;return true;
+}
+let started=false;
+async function start(){if(started)return;started=true;
+  [ME,FAV,HIST]=await Promise.all([store.get('me'),getJ('fav',[]),getJ('hist',[])]);if(ME==='')ME=null;
+  show('me')}
+(async()=>{
+  if(TG){try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#121a2c');TG.setBackgroundColor&&TG.setBackgroundColor('#121a2c')}catch(e){}}
+  if(await checkSub())start();
+  window.goatcounter={no_onload:true};const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://witchblade.goatcounter.com/count';s.onload=()=>{try{window.goatcounter.count({path:'/app/open',title:'app open'})}catch(e){}};document.head.appendChild(s);
+})();
+</script>
+</body></html>
