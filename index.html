@@ -598,6 +598,11 @@ html[data-theme=light] .em-blade{filter:drop-shadow(0 0 10px #c9a2ff) drop-shado
 @media(max-width:860px){.rgrid{grid-template-columns:1fr}}
 .ropts{display:grid;gap:10px;align-content:center}.ropts h2{margin:10px 0 6px}.ropts .sub{margin:0 0 14px}
 .rbig{min-height:62px;font-size:22px;margin-top:8px}
+.rspinrow{display:flex;gap:10px;align-items:stretch}.rspinrow .rbig{flex:1}
+.rsnd{margin-top:8px;width:62px;flex:none;border:1px solid #bfa9f255;border-radius:10px;background:#080d1a;color:var(--bone);cursor:pointer;display:grid;place-items:center}
+.rsnd svg{width:24px;height:24px}.rsnd:hover{border-color:var(--rad)}
+.rsnd .off,.rsnd[aria-pressed=false] .on{display:none}.rsnd[aria-pressed=false] .off{display:inline}.rsnd[aria-pressed=false]{color:var(--mute)}
+html[data-theme=light] .rsnd{background:#fff;color:#1b263b;border-color:#6a4fc455}
 .wheelbox{display:grid;place-items:center}
 .wheel{position:relative;width:min(440px,88vw);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px #111a2e,0 0 0 8px #bfa9f266,0 30px 60px #000a,0 0 60px #9d4edd44}
 .wrot{position:absolute;inset:0;border-radius:50%;overflow:hidden}
@@ -1282,7 +1287,7 @@ html[data-theme=light] .hm i[data-d]:hover{box-shadow:0 0 0 2px #1b263b}
         <div class="tag l">РУЛЕТКА</div>
     <h2>Не знаешь, что пикнуть?</h2>
     <p class="sub">Крути колесо: выпадет случайный герой и такой же случайный билд. Может, получится имба, а может, три Харта на Кристал Мейден.</p>
-        <button class="btn rbig" type="button" id="rspin">Крутить!</button>
+        <div class="rspinrow"><button class="btn rbig" type="button" id="rspin">Крутить!</button><button class="rsnd" type="button" id="rsnd" aria-pressed="true" title="Звук колеса" aria-label="Звук колеса"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
         <p class="ronote">Один клик: может выпасть любой герой Доты, каждый с равным шансом, плюс случайные предметы от старта до шести слотов. Что выпало, то и играешь 😈</p>
       </div>
       <div class="wheelbox">
@@ -2292,6 +2297,18 @@ function fillWheel(){
   R2.list=pickN(R2.heroes,Math.min(12,R2.heroes.length));
   const W=document.getElementById('wheel');W.querySelector('.wrot').innerHTML=wheelSVG(R2.list);
 }
+/* звук колеса: тихие щелчки на каждом секторе, синхронно с реальным вращением */
+const RS={ctx:null,on:(()=>{try{return localStorage.getItem('dw_rsnd')!=='0'}catch(e){return true}})()};
+function rsCtx(){if(!RS.on)return null;try{RS.ctx=RS.ctx||new (window.AudioContext||window.webkitAudioContext)();if(RS.ctx.state==='suspended')RS.ctx.resume();return RS.ctx}catch(e){return null}}
+function rsTick(v){const c=RS.ctx;if(!c||!RS.on)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+  o.type='triangle';o.frequency.setValueAtTime(1500+Math.random()*120,t);o.frequency.exponentialRampToValueAtTime(700,t+.03);
+  f.type='highpass';f.frequency.value=500;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05*v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.045);
+  o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.06)}
+function rsDing(){const c=RS.ctx;if(!c||!RS.on)return;const t=c.currentTime;[[880,0],[1320,.07]].forEach(([fr,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.045,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.5);o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+.55)})}
+function rsAngle(el){const m=getComputedStyle(el).transform;if(!m||m==='none')return 0;const v=m.match(/matrix\(([^)]+)\)/);if(!v)return 0;const [a,b]=v[1].split(',').map(Number);return (Math.atan2(b,a)*180/Math.PI+360)%360}
+function rsFollow(el,step,until){let prev=rsAngle(el),acc=0,last=0;
+  const f=now=>{if(now>until)return;const a=rsAngle(el);let d=a-prev;if(d<0)d+=360;prev=a;acc+=d;
+    if(acc>=step){acc%=step;if(now-last>28){last=now;rsTick(Math.max(.45,Math.min(1,d/6)))}}requestAnimationFrame(f)};requestAnimationFrame(f)}
 function spin(){
   if(R2.spinning||!R2.list||!R2.list.length)return;
   /* победитель — любой герой из всех, с равным шансом; на колесо — он и 11 случайных */
@@ -2307,7 +2324,8 @@ function spin(){
   const rotEl=document.querySelector('#wheel .wrot'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   rotEl.style.transition=reduce?'none':'transform 5s cubic-bezier(.12,.62,.08,1)';
   rotEl.style.transform=`rotate(${R2.rot}deg)`;
-  const done=()=>{R2.spinning=false;btn.disabled=false;btn.textContent='Крутить ещё';showPick(R2.list[k])};
+  const done=()=>{R2.spinning=false;btn.disabled=false;btn.textContent='Крутить ещё';rsDing();showPick(R2.list[k])};
+  if(rsCtx()&&!reduce)rsFollow(rotEl,step,performance.now()+5050);
   if(reduce)done();else setTimeout(done,5100);
 }
 function itemRow(label,time,arr,slots){
@@ -2334,6 +2352,7 @@ function showPick(h){
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 document.getElementById('rspin').onclick=spin;
+{const sb=document.getElementById('rsnd');sb.setAttribute('aria-pressed',RS.on);sb.onclick=()=>{RS.on=!RS.on;sb.setAttribute('aria-pressed',RS.on);try{localStorage.setItem('dw_rsnd',RS.on?'1':'0')}catch(e){}if(RS.on){rsCtx();rsTick(.8)}}}
 
 /* ===== разбор игры (автотренер) ===== */
 const AN={acc:null,match:null};
