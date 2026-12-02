@@ -2,6 +2,8 @@
 // Вставить целиком в Cloudflare Worker «wb-bot» и нажать Deploy.
 // Секреты (Settings → Variables and Secrets): BOT_TOKEN (Secret) — токен от @BotFather.
 // Необязательно (Text): CHANNEL = @witchbladespace, APP_URL = https://witchblade.space/app/
+// Черновики новостей: Cron Trigger «*/15 * * * *» — бот читает очередь из ветки drafts на GitHub и присылает админам с кнопками.
+// Необязательно (Text): DRAFTS_URL — адрес queue.json (по умолчанию ветка drafts репозитория yawlyuha/witchblade).
 // Статистика: привязка D1-базы с именем переменной DB (Bindings → D1) и ADMIN_IDS (Text) — Telegram ID через запятую, кому доступна /stats.
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
@@ -115,9 +117,69 @@ async function usersText(env, n = 30) {
   L.push('', '<i>/users 100 — показать больше (до 100)</i>');
   return L.join('\n');
 }
+
+/* ---------- черновики новостей ---------- */
+const DRAFTS_URL = env => env.DRAFTS_URL || 'https://raw.githubusercontent.com/yawlyuha/witchblade/drafts/drafts/queue.json';
+async function ensureDrafts(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS drafts (id TEXT PRIMARY KEY, text TEXT, src TEXT, srcname TEXT, status TEXT, created INTEGER)').run();
+}
+function draftButtons(id) { return { inline_keyboard: [[{ text: '✅ Опубликовать', callback_data: 'pub:' + id }, { text: '❌ Пропустить', callback_data: 'skip:' + id }]] }; }
+function channelText(d) {
+  let t = d.text.trim();
+  if (d.src && d.credit !== false) t += `\n\n<i>Источник: <a href="${d.src.replace(/"/g, '&quot;')}">${(d.srcname || 'ссылка').replace(/[<>&]/g, '')}</a></i>`;
+  return t + '\n\n🔮 <b>@' + 'witchbladespace' + '</b>';
+}
+async function pollDrafts(env) {
+  if (!env.DB) return { error: 'no DB' };
+  const admins = String(env.ADMIN_IDS || '').split(/[\s,]+/).filter(Boolean);
+  if (!admins.length) return { error: 'no ADMIN_IDS' };
+  await ensureDrafts(env);
+  const r = await fetch(DRAFTS_URL(env) + '?t=' + Date.now(), { headers: { 'Cache-Control': 'no-cache' } });
+  if (!r.ok) return { error: 'queue ' + r.status };
+  let q = []; try { q = await r.json(); } catch (e) { return { error: 'bad json' }; }
+  let sent = 0;
+  for (const d of (Array.isArray(q) ? q : []).slice(-30)) {
+    if (!d || !d.id || !d.text) continue;
+    const id = String(d.id).slice(0, 40);
+    const ex = await env.DB.prepare('SELECT id FROM drafts WHERE id = ?1').bind(id).first();
+    if (ex) continue;
+    const full = { ...d, id };
+    await env.DB.prepare('INSERT INTO drafts (id, text, src, srcname, status, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(id, JSON.stringify(full), d.src || null, d.srcname || null, 'new', Math.floor(Date.now() / 1000)).run();
+    const head = `📝 <b>Черновик</b>${d.topic ? ' · ' + String(d.topic).replace(/[<>&]/g, '') : ''}${d.src ? `\n<a href="${String(d.src).replace(/"/g, '&quot;')}">источник</a>` : ''}\n━━━━━━━━━━\n`;
+    for (const a of admins) {
+      await tg(env, 'sendMessage', { chat_id: a, text: head + channelText(full), parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: draftButtons(id) });
+    }
+    sent++;
+  }
+  return { sent };
+}
+async function onCallback(env, cq) {
+  const [act, id] = String(cq.data || '').split(':');
+  const ans = t => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: t });
+  if (!isAdmin(env, cq.from.id)) return ans('Только для админов');
+  if (!env.DB) return ans('Нет базы');
+  await ensureDrafts(env);
+  const row = await env.DB.prepare('SELECT text, status FROM drafts WHERE id = ?1').bind(id).first();
+  if (!row) return ans('Черновик не найден');
+  const done = lbl => tg(env, 'editMessageReplyMarkup', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [[{ text: lbl, callback_data: 'noop:' + id }]] } });
+  if (row.status !== 'new') { await done(row.status === 'published' ? '✅ Уже опубликовано' : '❌ Пропущено'); return ans('Уже обработан'); }
+  if (act === 'skip') {
+    await env.DB.prepare("UPDATE drafts SET status = 'skipped' WHERE id = ?1").bind(id).run();
+    await done('❌ Пропущено'); return ans('Пропустили');
+  }
+  if (act === 'pub') {
+    const d = JSON.parse(row.text);
+    const res = await tg(env, 'sendMessage', { chat_id: cfg(env).channel, text: channelText(d), parse_mode: 'HTML', disable_web_page_preview: !d.preview });
+    if (!res.ok) return ans('Ошибка: ' + (res.description || 'не удалось').slice(0, 150));
+    await env.DB.prepare("UPDATE drafts SET status = 'published' WHERE id = ?1").bind(id).run();
+    await done('✅ Опубликовано'); return ans('Опубликовано в канал');
+  }
+  return ans('');
+}
 const isAdmin = (env, id) => String(env.ADMIN_IDS || '').split(/[\s,]+/).filter(Boolean).includes(String(id));
 
 async function onUpdate(env, u) {
+  if (u.callback_query) return onCallback(env, u.callback_query);
   const m = u.message; if (!m || !m.chat || m.chat.type !== 'private') return;
   const t = (m.text || '').trim();
   const c = cfg(env);
@@ -130,6 +192,11 @@ async function onUpdate(env, u) {
     for (const line of txt.split('\n')) { if ((chunk + line).length > 3800) { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: chunk, parse_mode: 'HTML', disable_web_page_preview: true }); chunk = ''; } chunk += line + '\n'; }
     if (chunk.trim()) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: chunk, parse_mode: 'HTML', disable_web_page_preview: true });
     return;
+  }
+  if (t === '/drafts') {
+    if (!isAdmin(env, m.from.id)) { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Эта команда только для админов бота.' }); return; }
+    const r = await pollDrafts(env);
+    await tg(env, 'sendMessage', { chat_id: m.chat.id, text: r.error ? 'Не получилось: ' + r.error : (r.sent ? 'Новых черновиков: ' + r.sent : 'Новых черновиков нет') }); return;
   }
   if (t === '/stats') {
     if (!isAdmin(env, m.from.id)) { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Эта команда только для админов бота.' }); return; }
@@ -149,6 +216,7 @@ async function onUpdate(env, u) {
 }
 
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(pollDrafts(env).catch(() => {})); },
   async fetch(req, env, ctx) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const u = new URL(req.url);
@@ -174,7 +242,7 @@ export default {
     if (u.pathname === '/setup') {
       const c = cfg(env);
       const out = {};
-      out.webhook = await tg(env, 'setWebhook', { url: u.origin + '/tg', secret_token: await webhookSecret(env), allowed_updates: ['message'], drop_pending_updates: true });
+      out.webhook = await tg(env, 'setWebhook', { url: u.origin + '/tg', secret_token: await webhookSecret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true });
       out.commands = await tg(env, 'setMyCommands', { commands: [{ command: 'start', description: 'Открыть Witchblade' }, { command: 'help', description: 'Помощь' }] });
       out.menu = await tg(env, 'setChatMenuButton', { menu_button: { type: 'web_app', text: 'Witchblade', web_app: { url: c.app } } });
       out.description = await tg(env, 'setMyDescription', { description: 'Твоя Дота в один тап: профиль, ранг, последние игры, поиск игроков и мета. Подробные итоги года — на witchblade.space' });
@@ -183,6 +251,7 @@ export default {
       out.bot = me.ok ? '@' + me.result.username : me;
       const adm = me.ok ? await tg(env, 'getChatMember', { chat_id: c.channel, user_id: me.result.id }) : null;
       out.channel_admin = adm && adm.ok ? adm.result.status === 'administrator' : ('нет доступа к каналу: ' + (adm && adm.description));
+      out.can_post = !!(adm && adm.ok && adm.result.can_post_messages);
       out.stats_db = env.DB ? 'подключена' : 'не подключена (необязательно): привяжи D1 с именем DB';
       out.admins = String(env.ADMIN_IDS || '').split(/[\s,]+/).filter(Boolean).length;
       const ok = out.webhook.ok && out.menu.ok;
