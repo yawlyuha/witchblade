@@ -2,6 +2,7 @@
 // Вставить целиком в Cloudflare Worker «wb-bot» и нажать Deploy.
 // Секреты (Settings → Variables and Secrets): BOT_TOKEN (Secret) — токен от @BotFather.
 // Необязательно (Text): CHANNEL = @witchbladespace, APP_URL = https://witchblade.space/app/
+// Статистика: привязка D1-базы с именем переменной DB (Bindings → D1) и ADMIN_IDS (Text) — Telegram ID через запятую, кому доступна /stats.
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS } });
@@ -42,12 +43,72 @@ function startKeyboard(env) {
   return { inline_keyboard: [[{ text: '🔮 Открыть Witchblade', web_app: { url: c.app } }], [{ text: '📣 Канал', url: 'https://t.me/' + c.channel.replace('@', '') }, { text: '🌐 Сайт', url: c.site }]] };
 }
 
+
+/* ---------- статистика (Cloudflare D1, переменная DB) ---------- */
+let schemaReady = false;
+async function ensureSchema(env) {
+  if (schemaReady || !env.DB) return;
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, first_seen INTEGER, last_seen INTEGER, opens INTEGER DEFAULT 0, starts INTEGER DEFAULT 0, member INTEGER, lang TEXT)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS daily (day TEXT, id INTEGER, opens INTEGER DEFAULT 0, PRIMARY KEY (day, id))')
+  ]);
+  schemaReady = true;
+}
+const dayKey = (ms = Date.now()) => new Date(ms + 5 * 3600e3).toISOString().slice(0, 10); // день по Алматы (UTC+5)
+async function track(env, user, kind, member) {
+  if (!env.DB || !user || !user.id) return;
+  try {
+    await ensureSchema(env);
+    const now = Math.floor(Date.now() / 1000), o = kind === 'open' ? 1 : 0, st = kind === 'start' ? 1 : 0;
+    const m = member === undefined || member === null ? null : (member ? 1 : 0);
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO users (id, first_seen, last_seen, opens, starts, member, lang) VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(id) DO UPDATE SET last_seen = ?2, opens = opens + ?3, starts = starts + ?4, member = COALESCE(?5, member), lang = COALESCE(?6, lang)').bind(user.id, now, o, st, m, user.language_code || null),
+      env.DB.prepare('INSERT INTO daily (day, id, opens) VALUES (?1, ?2, ?3) ON CONFLICT(day, id) DO UPDATE SET opens = opens + ?3').bind(dayKey(), user.id, o)
+    ]);
+  } catch (e) {}
+}
+async function statsText(env) {
+  if (!env.DB) return 'База статистики не подключена: привяжи D1-базу к Worker с именем переменной DB.';
+  await ensureSchema(env);
+  const now = Math.floor(Date.now() / 1000), d = 86400, today = dayKey();
+  const days = n => dayKey(Date.now() - (n - 1) * 864e5);
+  const one = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).first()) || {};
+  const tot = await one('SELECT COUNT(*) c, SUM(member) m, SUM(member IS NOT NULL) k, SUM(opens) o FROM users');
+  const nw = await one('SELECT SUM(first_seen >= ?1) d1, SUM(first_seen >= ?2) d7, SUM(first_seen >= ?3) d30 FROM users', now - d, now - 7 * d, now - 30 * d);
+  const act = await one('SELECT COUNT(DISTINCT CASE WHEN day = ?1 THEN id END) a1, COUNT(DISTINCT CASE WHEN day >= ?2 THEN id END) a7, COUNT(DISTINCT id) a30, SUM(CASE WHEN day = ?1 THEN opens ELSE 0 END) o1, SUM(CASE WHEN day >= ?2 THEN opens ELSE 0 END) o7 FROM daily WHERE day >= ?3', today, days(7), days(30));
+  const hist = (await env.DB.prepare('SELECT day, COUNT(*) u, SUM(opens) o FROM daily WHERE day >= ?1 GROUP BY day ORDER BY day DESC').bind(days(14)).all()).results || [];
+  const newBy = {}; ((await env.DB.prepare("SELECT strftime('%Y-%m-%d', first_seen + 18000, 'unixepoch') day, COUNT(*) n FROM users WHERE first_seen >= ?1 GROUP BY day").bind(now - 15 * d).all()).results || []).forEach(r => newBy[r.day] = r.n);
+  const max = Math.max(1, ...hist.map(h => h.u));
+  const bar = n => '▇'.repeat(Math.max(1, Math.round(n / max * 10)));
+  const pct = tot.k ? Math.round((tot.m || 0) / tot.k * 100) : 0;
+  const L = [
+    '<b>📊 Статистика Witchblade-бота</b>', '',
+    `👥 Всего пользователей: <b>${tot.c || 0}</b>`,
+    `🆕 Новых: сегодня <b>${nw.d1 || 0}</b> · 7 дн. <b>${nw.d7 || 0}</b> · 30 дн. <b>${nw.d30 || 0}</b>`,
+    `🔥 Активных: сегодня <b>${act.a1 || 0}</b> · 7 дн. <b>${act.a7 || 0}</b> · 30 дн. <b>${act.a30 || 0}</b>`,
+    `▶️ Открытий приложения: сегодня <b>${act.o1 || 0}</b> · 7 дн. <b>${act.o7 || 0}</b> · всего <b>${tot.o || 0}</b>`,
+    `📣 Подписаны на канал: <b>${pct}%</b>`, '',
+    '<b>По дням</b> (активные · новые):',
+    ...hist.map(h => `<code>${h.day.slice(8, 10)}.${h.day.slice(5, 7)}</code> ${bar(h.u)} ${h.u} · +${newBy[h.day] || 0}`)
+  ];
+  if (!hist.length) L.push('пока нет данных');
+  L.push('', '<i>Один человек = один Telegram-аккаунт, с любых устройств. День — по времени Алматы.</i>');
+  return L.join('\n');
+}
+const isAdmin = (env, id) => String(env.ADMIN_IDS || '').split(/[\s,]+/).filter(Boolean).includes(String(id));
+
 async function onUpdate(env, u) {
   const m = u.message; if (!m || !m.chat || m.chat.type !== 'private') return;
   const t = (m.text || '').trim();
   const c = cfg(env);
+  if (t === '/myid') { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Твой Telegram ID: <code>' + m.from.id + '</code>', parse_mode: 'HTML' }); return; }
+  if (t === '/stats') {
+    if (!isAdmin(env, m.from.id)) { await tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Эта команда только для админов бота.' }); return; }
+    await tg(env, 'sendMessage', { chat_id: m.chat.id, text: await statsText(env), parse_mode: 'HTML' }); return;
+  }
   if (t.startsWith('/start') || t === '/app') {
     const sub = await isMember(env, m.from.id);
+    await track(env, m.from, 'start', sub.ok ? sub.member : null);
     const head = 'Привет! Это <b>Witchblade</b> — твоя Дота в один тап.\n\n• Твой профиль: ранг, винрейт и последние игры\n• Поиск игроков и избранное\n• Мета прямо сейчас';
     const tail = sub.ok && !sub.member ? `\n\nЧтобы пользоваться ботом, подпишись на канал ${c.channel} — там мета, советы и абсурдные билды.` : '';
     await tg(env, 'sendMessage', { chat_id: m.chat.id, text: head + tail, parse_mode: 'HTML', reply_markup: startKeyboard(env), disable_web_page_preview: true });
@@ -76,6 +137,7 @@ export default {
       const user = await checkInitData(env, body.initData);
       if (!user) return J({ error: 'bad initData' }, 401);
       const s = await isMember(env, user.id);
+      ctx.waitUntil(track(env, user, 'open', s.ok ? s.member : null));
       if (!s.ok) return J({ error: s.error }, 502);
       return J({ member: s.member, channel: cfg(env).channel });
     }
@@ -92,6 +154,8 @@ export default {
       out.bot = me.ok ? '@' + me.result.username : me;
       const adm = me.ok ? await tg(env, 'getChatMember', { chat_id: c.channel, user_id: me.result.id }) : null;
       out.channel_admin = adm && adm.ok ? adm.result.status === 'administrator' : ('нет доступа к каналу: ' + (adm && adm.description));
+      out.stats_db = env.DB ? 'подключена' : 'не подключена (необязательно): привяжи D1 с именем DB';
+      out.admins = String(env.ADMIN_IDS || '').split(/[\s,]+/).filter(Boolean).length;
       const ok = out.webhook.ok && out.menu.ok;
       return J({ ok, hint: out.channel_admin === true ? 'Всё готово' : 'Добавь бота администратором канала ' + c.channel + ' и открой /setup ещё раз', ...out });
     }
