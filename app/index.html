@@ -65,6 +65,7 @@ input:focus{border-color:var(--pink)}
   </section>
   <section id="t-fav" hidden></section>
   <section id="t-meta" hidden></section>
+  <section id="t-event" hidden></section>
   <section id="t-player" hidden></section>
 </div>
 <nav class="tabs" id="tabs">
@@ -72,8 +73,10 @@ input:focus{border-color:var(--pink)}
   <button data-t="search"><i>🔎</i>Поиск</button>
   <button data-t="fav"><i>⭐</i>Игроки</button>
   <button data-t="meta"><i>📈</i>Мета</button>
+  <button data-t="event"><i>🎪</i>Балаган</button>
 </nav>
 
+<script src="balagan.js"></script>
 <script>
 const BOT_API='https://wb-bot.bubushny.workers.dev';
 const STEAM_RESOLVER='https://wb-steam.bubushny.workers.dev';
@@ -167,12 +170,12 @@ const loading=t=>`<div class="load"><div class="spin"></div>${esc(t||'Загру
 /* ---------- вкладки ---------- */
 let cur='me',prev='me';
 function show(t){
-  ['me','search','fav','meta','player'].forEach(x=>$('#t-'+x).hidden=x!==t);
+  ['me','search','fav','meta','event','player'].forEach(x=>$('#t-'+x).hidden=x!==t);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(t==='player'&&b.dataset.t===prev)));
   if(t!=='player')prev=t;cur=t;
   if(TG&&TG.BackButton){t==='player'?TG.BackButton.show():TG.BackButton.hide()}
   window.scrollTo(0,0);
-  if(t==='me')renderMe();if(t==='fav')renderFav();if(t==='meta')renderMeta();
+  if(t==='me')renderMe();if(t==='fav')renderFav();if(t==='meta')renderMeta();if(t==='event'&&window.renderEvent)window.renderEvent();
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'/app/'+t,title:'app '+t})}catch(e){}
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{haptic();show(b.dataset.t)});
