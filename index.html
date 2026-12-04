@@ -2270,7 +2270,7 @@ const NEWI={crozier:"Crella's Crozier",distiller:'Essence Distiller',wraps:'Cons
 const RK={};let RIT=null;
 const rk=x=>x&&x[0]==='@'?RK[x.slice(1)]:x;
 const iname=k=>(RIT&&RIT[k]&&RIT[k].n)||IN[k]||k;
-const okItem=k=>!!k&&(!RIT||!!RIT[k]);
+const okItem=k=>!!k&&(!RIT||(!!RIT[k]&&!OLDN.has(String(RIT[k].n).toLowerCase())));
 let liveP=null;
 /* живой список предметов OpenDota: удалённые выпадают, новые находятся по названию */
 function liveItems(){
@@ -2288,12 +2288,14 @@ const EXTRA={early:['@bloodsl'],mid:['@crozier','@distiller','@wraps','@hydra','
 /* все предметы лавки из живого списка OpenDota, разложенные по стадиям по цене */
 const NOSHOP=/^(recipe_|ward_|river_painter|courier|flying_courier|tpscroll|cheese|aegis|refresher_shard|famango|royal_jelly|ultimate_scepter_roshan|aghanims_shard_roshan|smoke_of_deceit|dust|bottle|clarity|enchanted_mango|faerie_fire|tango|flask|blood_grenade|travel_boots_2|.*_[2-5]$)/;
 const OLD=new Set(['iron_talon','poor_mans_shield','ring_of_aquila','tome_of_knowledge','helm_of_the_dominator_2','bloodstone_2','ancient_janggo','mystic_staff']);
+/* удалённые из игры предметы, которые ещё висят в списке OpenDota — по названию */
+const OLDN=new Set(['block of cheese','trident']);
 let LIVEPOOL=null;
 function livePool(){
   if(LIVEPOOL||!RIT)return LIVEPOOL;
   const P={start:[],early:[],mid:[],late:[]},Q=new Set(['component','secret_shop','common','rare','epic','artifact','consumable']);
   for(const [k,v] of Object.entries(RIT)){
-    if(!v.c||v.nt||NOSHOP.test(k)||OLD.has(k)||(v.q&&!Q.has(v.q))||isB(k))continue;
+    if(!v.c||v.nt||NOSHOP.test(k)||OLD.has(k)||OLDN.has(String(v.n).toLowerCase())||(v.q&&!Q.has(v.q))||isB(k))continue;
     if(!v.cp){if(v.c<=550)P.start.push(k);else if(v.c<=1800)P.early.push(k);continue}
     if(v.c<=2200)P.early.push(k);
     if(v.c>=1800&&v.c<=5200)P.mid.push(k);
