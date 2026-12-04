@@ -116,6 +116,7 @@ const PRESETS={ // порядок веток, в котором берём уз�
 function autoPlan(name,budget){const p=[0,0,0,0,0,0,0,0];let left=budget;
   const take=r=>{if(p[r]>=8)return false;const c=TREE[r][1][p[r]][2];if(c>left)return false;p[r]++;left-=c;return true};
   PRESETS[name].forEach(take);let more=true;while(more&&left>0){more=false;for(let r=0;r<8;r++)if(take(r))more=true}return p}
+const SOON=new Set(['Invoker','Ursa','Dazzle','Spirit Breaker','Arc Warden','Oracle','Keeper of the Light','Windranger','Mars']);
 const cost=(r,n)=>TREE[r][1].slice(0,n).reduce((a,x)=>a+x[2],0);
 const cogs=n=>20*n+n*(n-1);
 const TIERS=['S','A','B','C'],TLBL={S:'Лучшие',A:'Сильные',B:'Хорошие',C:'Мало данных'};
@@ -150,7 +151,7 @@ const css=`.bal h2{display:flex;align-items:center;gap:8px}
 
 function tierHTML(){
   const by={};H.forEach(h=>{const t=mode==='solo'?h[6]:h[7];(by[t]=by[t]||[]).push(h)});
-  return TIERS.filter(t=>by[t]).map(t=>`<div class="tier"><i style="background:${{S:'linear-gradient(135deg,#ffd77a,#d9a441);color:#3a2a05',A:'#8b5cf6',B:'#3b4a7a',C:'#2a3350;color:#9aa3bd'}[t]}">${t}</i><div class="tg">${by[t].map(h=>`<div class="hc" data-h="${esc(h[0])}"><img src="${heroImg(h[1])}" alt="" loading="lazy">${h[3]?'':'<em>🔒100</em>'}<span>${esc(h[0])}</span></div>`).join('')}</div></div>`).join('');
+  return TIERS.filter(t=>by[t]).map(t=>`<div class="tier"><i style="background:${{S:'linear-gradient(135deg,#ffd77a,#d9a441);color:#3a2a05',A:'#8b5cf6',B:'#3b4a7a',C:'#2a3350;color:#9aa3bd'}[t]}">${t}</i><div class="tg">${by[t].map(h=>`<div class="hc" data-h="${esc(h[0])}"><img src="${heroImg(h[1])}" alt="" loading="lazy">${SOON.has(h[0])?'<em style="color:#9aa3bd">скоро</em>':h[3]?'':'<em>🔒100</em>'}<span>${esc(h[0])}</span></div>`).join('')}</div></div>`).join('');
 }
 function treeHTML(){
   const p=plan||autoPlan(preset,budget);
@@ -169,7 +170,7 @@ function render(){
   <div class="chips">${[['b-tier','Тир-лист'],['b-gst','Закулисье'],['b-tree','Улучшения'],['b-side','Бонус-раунды'],['b-econ','Экономика'],['b-boss','Боссы']].map(x=>`<span class="chip" data-go="${x[0]}" style="cursor:pointer">${x[1]}</span>`).join('')}</div>
   <h2 id="b-tier">🏆 Тир-лист героев</h2>
   <div class="seg2"><button data-m="solo" class="${mode==='solo'?'on':''}">Соло</button><button data-m="party" class="${mode==='party'?'on':''}">Пати</button></div>
-  <p class="note" style="margin:0 0 10px">Ранняя оценка редакции по гайдам и первым забегам — будем обновлять. 🔒 — открывается за 100 шестерёнок. Нажми на героя.</p>
+  <p class="note" style="margin:0 0 10px">Ранняя оценка редакции по гайдам и первым забегам — будем обновлять. 🔒 — открывается за 100 шестерёнок, «скоро» — герой пока закрыт в игре. Нажми на героя.</p>
   <div id="tiers">${tierHTML()}</div>
   <h2 id="b-gst">🎭 Закулисье</h2><p class="note" style="margin:-4px 0 8px">Гости между раундами: что дают и стоит ли брать.</p>
   ${GUESTS.map(g=>`<div class="gst"><div class="t"><div><b>${esc(g[0])}</b><div class="w">${esc(g[1])}${g[2]&&g[2]!=='—'?' · '+esc(g[2]):''}</div></div><span class="v" style="background:${VERD[g[5]][1]}22;color:${VERD[g[5]][1]}">${VERD[g[5]][0]}</span></div><p>${esc(g[3])}</p><div class="tip">${esc(g[4])}</div></div>`).join('')}
@@ -203,7 +204,7 @@ function openHero(name){
   const s=document.createElement('div');s.className='sheet';
   s.innerHTML=`<div><img class="hp" src="${heroImg(h[1])}" alt="">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><div style="font-family:'Russo One';font-size:22px">${esc(h[0])}</div><button class="pbtn" data-x>✕</button></div>
-  <div class="chips"><span class="chip">${ATTR[h[2]]}</span><span class="chip">${esc(h[4])}</span><span class="chip">${h[3]?'Бесплатно':'100 шестерёнок'}</span><span class="chip">Соло: ${h[6]} · Пати: ${h[7]}</span></div>
+  <div class="chips"><span class="chip">${ATTR[h[2]]}</span><span class="chip">${esc(h[4])}</span><span class="chip">${SOON.has(h[0])?'Пока закрыт — откроется позже':h[3]?'Бесплатно':'100 шестерёнок'}</span><span class="chip">Соло: ${h[6]} · Пати: ${h[7]}</span></div>
   <p style="margin:12px 0">${esc(h[5])}</p>
   ${sv.length?`<h2 style="margin-top:6px">Личные сувениры</h2>${sv.map(x=>`<div class="sv"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}<p class="note">Помятыш на старте предлагает 1 личный сувенир из 3. Бери тот, что усиливает твою главную способность.</p>`:'<p class="note">Личные сувениры этого героя добавим, как только соберём данные.</p>'}
   </div>`;
