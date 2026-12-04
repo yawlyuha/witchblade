@@ -2285,7 +2285,23 @@ const BOOT_UP={phase_boots:['phase_boots','travel_boots','@sabatons'],power_trea
 const UP={maelstrom:['mjollnir'],lesser_crit:['greater_crit'],dragon_lance:['hurricane_pike'],invis_sword:['silver_edge'],orchid:['bloodthorn'],yasha:['sange_and_yasha','yasha_and_kaya','manta'],sange:['sange_and_yasha','kaya_and_sange','@skypiercer'],kaya:['kaya_and_sange','yasha_and_kaya'],blink:['overwhelming_blink','swift_blink','arcane_blink'],vladmir:['@ristul'],force_staff:['hurricane_pike','@caduceus'],ghost:['ethereal_blade','@crozier'],heavens_halberd:['@skypiercer'],meteor_hammer:['@starforge'],basher:['abyssal_blade'],armlet:['@sabatons'],urn_of_shadows:['spirit_vessel']};
 const SELL=new Set(['hand_of_midas','magic_wand','bracer','wraith_band','null_talisman','falcon_blade','soul_ring','orb_of_corrosion','urn_of_shadows']);
 const EXTRA={early:['@bloodsl'],mid:['@crozier','@distiller','@wraps','@hydra','@array','@ristul'],late:['@caduceus','@skypiercer','@starforge']};
-const uni=k=>[...new Set(Object.values(RB[k]).flat().concat(EXTRA[k]||[]))].map(rk).filter(okItem);
+/* все предметы лавки из живого списка OpenDota, разложенные по стадиям по цене */
+const NOSHOP=/^(recipe_|ward_|river_painter|courier|flying_courier|tpscroll|cheese|aegis|refresher_shard|famango|royal_jelly|ultimate_scepter_roshan|aghanims_shard_roshan|smoke_of_deceit|dust|bottle|clarity|enchanted_mango|faerie_fire|tango|flask|blood_grenade|travel_boots_2|.*_[2-5]$)/;
+const OLD=new Set(['iron_talon','poor_mans_shield','ring_of_aquila','tome_of_knowledge','helm_of_the_dominator_2','bloodstone_2','ancient_janggo','mystic_staff']);
+let LIVEPOOL=null;
+function livePool(){
+  if(LIVEPOOL||!RIT)return LIVEPOOL;
+  const P={start:[],early:[],mid:[],late:[]},Q=new Set(['component','secret_shop','common','rare','epic','artifact','consumable']);
+  for(const [k,v] of Object.entries(RIT)){
+    if(!v.c||v.nt||NOSHOP.test(k)||OLD.has(k)||(v.q&&!Q.has(v.q))||isB(k))continue;
+    if(!v.cp){if(v.c<=550)P.start.push(k);else if(v.c<=1800)P.early.push(k);continue}
+    if(v.c<=2200)P.early.push(k);
+    if(v.c>=1800&&v.c<=5200)P.mid.push(k);
+    if(v.c>=2600)P.late.push(k);
+  }
+  return LIVEPOOL=P;
+}
+const uni=k=>{const lp=livePool();return [...new Set(Object.values(RB[k]).flat().concat(EXTRA[k]||[]).map(rk).concat(lp?lp[k]:[]))].filter(okItem)};
 const isB=x=>/boots|treads|greaves/.test(x)||x===RK.sabatons;
 function makeBuild(h){
   const start=pickN(uni('start'),4);
@@ -2458,10 +2474,10 @@ const AN={acc:null,match:null};
 const mmss=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const ago=ts=>{const d=Date.now()/1000-ts;if(d<3600)return Math.max(1,Math.round(d/60))+' мин назад';if(d<86400)return Math.round(d/3600)+' ч назад';const n=Math.round(d/86400);return n+' '+plural(n,'день','дня','дней')+' назад'};
 async function itemsRef(){
-  try{const c=JSON.parse(localStorage.getItem('dw_items_v2')||'null');if(c&&Date.now()-c.t<7*864e5)return c.m}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem('dw_items_v3')||'null');if(c&&Date.now()-c.t<7*864e5)return c.m}catch(e){}
   const raw=await j(`${API}/constants/items`),m={};
-  for(const [k,v] of Object.entries(raw))m[k]={n:v.dname||k,c:v.cost||0,id:v.id};
-  try{localStorage.setItem('dw_items_v2',JSON.stringify({t:Date.now(),m}))}catch(e){}
+  for(const [k,v] of Object.entries(raw))m[k]={n:v.dname||k,c:v.cost||0,id:v.id,q:v.qual||'',cp:!!(v.components&&v.components.length),nt:v.tier?1:0};
+  try{localStorage.setItem('dw_items_v3',JSON.stringify({t:Date.now(),m}))}catch(e){}
   return m;
 }
 function parseMatchInput(raw){
