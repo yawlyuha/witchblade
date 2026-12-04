@@ -647,6 +647,22 @@ html[data-theme=light] .ronote{color:#6a6283}
 .ri span{font-size:10px;line-height:1.15;color:#c5cbe0}
 .ri.empty{width:60px;height:44px;border:1px dashed #bfa9f244;border-radius:6px}
 .ract{margin-top:14px}
+.rsk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.rsk>span{font:400 15px "Russo One";color:var(--bone)}
+.rskseg{display:inline-flex;padding:4px;border-radius:12px;background:#0e1526;border:1px solid #bfa9f233}
+.rskseg button{border:0;background:none;color:#c5cbe0;font:700 13px Manrope;padding:8px 12px;border-radius:9px;cursor:pointer}.rskseg button.on{background:linear-gradient(90deg,#F72585,#c3177f);color:#fff}
+.sk{padding:12px 0 4px;border-top:1px solid #bfa9f222}
+.sk h4{margin:0 0 4px;font:400 15px "Russo One";color:var(--bone)}.sk .skm{font-size:12px;color:var(--mute);margin-bottom:10px}
+.skrow{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.skc{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid #bfa9f244;background:#111a2e}
+.skc img{width:100%;height:100%;object-fit:cover;display:block}
+.skc i{position:absolute;left:2px;top:1px;font:800 10px Manrope;font-style:normal;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.skc.t{display:grid;place-items:center;background:linear-gradient(160deg,#3a2a05,#1b1408);border-color:#ffd77a77;color:#ffd77a;font:400 12px "Russo One"}
+.skc.e{border-style:dashed;background:none}
+.skmax{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#c5cbe0}.skmax b{color:var(--bone)}
+.skmax img{width:26px;height:26px;border-radius:6px;vertical-align:middle;border:1px solid #bfa9f244}
+html[data-theme=light] .rskseg{background:#fff;border-color:#d9c6ef}html[data-theme=light] .rskseg button{color:#6a6283}html[data-theme=light] .rskseg button.on{color:#fff}
+html[data-theme=light] .skc{background:#f5edf5}html[data-theme=light] .skmax{color:#6a6283}
+@media(max-width:560px){.skrow{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:560px){.rrow{grid-template-columns:1fr}.ri{width:62px}.ri img{width:54px;height:40px}}
 html[data-theme=light] .rcard{background:#fff;border-color:#a88bd944}
 html[data-theme=light] .rmeta span,html[data-theme=light] .ri span{color:#6a6283}
@@ -1306,8 +1322,9 @@ html[data-theme=light] .wptr{border-top-color:#e0559a;filter:drop-shadow(0 2px 6
       <div class="ropts">
         <div class="tag l">РУЛЕТКА</div>
     <h2>Не знаешь, что пикнуть?</h2>
-    <p class="sub">Крути колесо: выпадет случайный герой и такой же случайный билд. Может, получится имба, а может, три Харта на Кристал Мейден.</p>
+    <p class="sub">Крути колесо: выпадет случайный герой, случайный билд и, если хочешь, скилл-билд. Может, получится имба, а может, три Харта на Кристал Мейден.</p>
         <div class="rspinrow"><button class="btn rbig" type="button" id="rspin">Крутить!</button><button class="rsnd" type="button" id="rsnd" aria-pressed="true" title="Звук колеса" aria-label="Звук колеса"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="rsk"><span>Скилл-билд</span><div class="rskseg" id="rskseg"><button type="button" data-v="off">Выкл</button><button type="button" data-v="pro">Как у профи</button><button type="button" data-v="rnd">Рандом</button></div></div>
         <p class="ronote">Один клик: может выпасть любой герой Доты, каждый с равным шансом, плюс случайные предметы от старта до шести слотов. Что выпало, то и играешь 😈</p>
       </div>
       <div class="wheelbox">
@@ -2353,6 +2370,66 @@ function itemRow(label,time,arr,slots){
   while(slots&&cells.length<slots)cells.push('<div class="ri empty"></div>');
   return `<div class="rrow"><div class="rlab"><b>${label}</b><span>${time}</span></div><div class="rcells">${cells.join('')}</div></div>`;
 }
+/* ---------- скилл-билд в рулетке ---------- */
+const RSK={mode:(()=>{try{return localStorage.getItem('dw_rskill')||'pro'}catch(e){return 'pro'}})(),ab:null,ids:null,pro:{}};
+async function abRef(){
+  if(RSK.ab)return;
+  try{const c=JSON.parse(localStorage.getItem('dw_abil_v1')||'null');if(c&&Date.now()-c.t<5*864e5){RSK.ab=c.ab;RSK.ids=c.ids;return}}catch(e){}
+  const [ids,raw]=await Promise.all([j(`${API}/constants/ability_ids`),j(`${API}/constants/abilities`)]);
+  const ab={};for(const [k,v] of Object.entries(raw)){if(!v)continue;ab[k]=[v.dname||'',v.img||''];if(k.startsWith('special_bonus'))ab[k]=[String(v.dname||'Талант').replace(/\{[^}]*\}/g,'').replace(/\s+/g,' ').trim(),''] }
+  RSK.ab=ab;RSK.ids=ids;
+  try{localStorage.setItem('dw_abil_v1',JSON.stringify({t:Date.now(),ab,ids}))}catch(e){}
+}
+async function proSkill(hid){
+  if(RSK.pro[hid]!==undefined)return RSK.pro[hid];
+  const ms=(await j(`${API}/heroes/${hid}/matches`)||[]).slice(0,5);
+  for(const x of ms){
+    try{const m=await j(`${API}/matches/${x.match_id}`);const p=(m.players||[]).find(q=>q.hero_id===hid);
+      if(p&&Array.isArray(p.ability_upgrades_arr)&&p.ability_upgrades_arr.length>=12){
+        const r={arr:p.ability_upgrades_arr.slice(0,18),mid:x.match_id,league:x.league_name||(m.league&&m.league.name)||'',pro:p.name||p.personaname||''};RSK.pro[hid]=r;return r}}catch(e){}
+  }
+  RSK.pro[hid]=null;return null;
+}
+const abName=id=>RSK.ids&&RSK.ids[id]||'';
+const isTal=id=>abName(id).startsWith('special_bonus');
+function rndSkill(arr){
+  // те же очки по способностям, ульта и таланты на своих уровнях, остальное — случайно, но по правилам уровней
+  const ult=arr[5],fixed=arr.map((id,i)=>isTal(id)||id===ult);
+  const left={};arr.forEach((id,i)=>{if(!fixed[i])left[id]=(left[id]||0)+1});
+  const lvl={},out=arr.slice();
+  for(let i=0;i<arr.length;i++){if(fixed[i])continue;
+    const L=i+1,ok=Object.keys(left).filter(a=>left[a]>0&&(lvl[a]||0)<Math.ceil(L/2));
+    const pool=ok.length?ok:Object.keys(left).filter(a=>left[a]>0);const a=pool[Math.floor(Math.random()*pool.length)];
+    out[i]=+a;left[a]--;lvl[a]=(lvl[a]||0)+1}
+  return out;
+}
+function skillHTML(arr,meta){
+  const img=n=>{const a=RSK.ab[n];return a&&a[1]?(a[1].startsWith('http')?a[1]:'https://cdn.cloudflare.steamstatic.com'+a[1]):''};
+  const cells=arr.map((id,i)=>{const n=abName(id),a=RSK.ab[n]||['',''];
+    if(isTal(id))return `<div class="skc t" title="${esc(a[0]||'Талант')}"><i>${i+1}</i>Т</div>`;
+    const u=img(n);return `<div class="skc" title="${esc(a[0]||n)}">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<i>${i+1}</i></div>`});
+  while(cells.length<18)cells.push('<div class="skc e"></div>');
+  // порядок максимума: способности (не ульта и не таланты) по моменту последнего очка
+  const ult=arr[5],last={},cnt={};arr.forEach((id,i)=>{if(isTal(id)||id===ult)return;last[id]=i;cnt[id]=(cnt[id]||0)+1});
+  const order=Object.keys(last).sort((a,b)=>(cnt[b]===4)-(cnt[a]===4)||last[a]-last[b]);
+  const tals=arr.map((id,i)=>isTal(id)?`${i+1} ур: ${esc((RSK.ab[abName(id)]||['Талант'])[0]||'Талант')}`:null).filter(Boolean);
+  return `<div class="sk"><h4>Скилл-билд</h4><div class="skm">${meta}</div><div class="skrow">${cells.join('')}</div>
+   <div class="skmax"><b>Качай в макс:</b>${order.map(id=>{const n=abName(id),u=img(n);return `${u?`<img src="${esc(u)}" alt="">`:''}${esc((RSK.ab[n]||[n])[0])}`}).join(' → ')}${ult?` · <b>Ульту</b> — как только доступна`:''}</div>
+   ${tals.length?`<div class="skmax" style="margin-top:6px"><b>Таланты:</b> ${tals.join(' · ')}</div>`:''}</div>`;
+}
+async function loadSkill(h){
+  const box=document.getElementById('rskill');if(!box)return;
+  if(RSK.mode==='off'){box.innerHTML='';return}
+  box.innerHTML='<div class="sk"><h4>Скилл-билд</h4><div class="skm">Ищем свежий про-матч на этом герое…</div></div>';
+  try{await abRef();const r=await proSkill(h.id);if(R2.last!==h)return;
+    if(!r){box.innerHTML='<div class="sk"><h4>Скилл-билд</h4><div class="skm">Свежих про-матчей на этом герое не нашли — качай по ситуации.</div></div>';return}
+    const rnd=RSK.mode==='rnd';const arr=rnd?rndSkill(r.arr):r.arr;
+    const meta=rnd?'Полный рандом: те же скиллы, что у профи, но в случайном порядке. Ульта и таланты на своих местах.':`Из свежего про-матча${r.pro?' · '+esc(r.pro):''}${r.league?' · '+esc(r.league):''} · <a href="https://www.opendota.com/matches/${r.mid}" target="_blank" rel="noopener">матч ↗</a>`;
+    box.innerHTML=skillHTML(arr,meta)}
+  catch(e){if(R2.last===h)box.innerHTML='<div class="sk"><h4>Скилл-билд</h4><div class="skm">Не получилось загрузить скилл-билд — OpenDota не ответила. Попробуй ещё раз позже.</div></div>'}
+}
+{const sg=document.getElementById('rskseg');const upd=()=>sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===RSK.mode));upd();
+ sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;RSK.mode=b.dataset.v;try{localStorage.setItem('dw_rskill',RSK.mode)}catch(x){};upd();if(R2.last)loadSkill(R2.last)}}
 function showPick(h){
   const b=makeBuild(h);R2.last=h;
   const out=document.getElementById('rres');
@@ -2366,9 +2443,11 @@ function showPick(h){
       ${itemRow('Ранняя игра','5–12 мин',b.early)}
       ${itemRow('Середина','15–25 мин',b.mid)}
       ${itemRow('Поздняя игра','30+ мин · 6 слотов',b.late,6)}
+      <div id="rskill"></div>
       <div class="ract"><button class="btn alt" type="button" id="rreb">Перекинуть только предметы</button></div>
     </div></div>`;
   out.querySelector('#rreb').onclick=()=>showPick(h);
+  loadSkill(h);
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 document.getElementById('rspin').onclick=spin;
