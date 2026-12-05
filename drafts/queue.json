@@ -115,5 +115,14 @@
     "src": "https://www.cybersport.ru/tags/dota-2/parivision-protiv-1w-team-i-team-yandex-protiv-navi-opredelilis-pary-chetvertogo",
     "srcname": "Cybersport.ru",
     "preview": false
+  },
+  {
+    "id": "20261205-balagan-marci-buff",
+    "created": "2026-12-05T07:32:50+00:00",
+    "topic": "Valve",
+    "text": "<b>Марси в «Балагане безумия» теперь бьёт как грузовик 🚚💥</b>\nТихий патч от 5 декабря подкрутил баланс PvE-режима. Главное — Special Delivery у Марси: урон вырос с 40 до 100 (+25 за уровень вместо +5), каст быстрее (0.2 с), а бонус к усилению урона теперь 100/200/300/400%.\nЕщё убрали NPC Рубика из спавна, у Quickening Charm и Spell Prism при прокачке растут и снижение маны, и снижение кулдауна, а мины от Explosive Boots стали кучнее.\nИзменения нашли в файлах игры, официального патчноута нет.\nКто уже идёт фармить шестерёнки на Марси? 😏",
+    "src": "https://dota2.ru/updates/70683-v-dote-vnesli-balansnye-pravki-dla-balagana-bezumia/",
+    "srcname": "dota2.ru",
+    "preview": false
   }
 ]
