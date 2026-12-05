@@ -2,36 +2,36 @@
    Данные собраны из открытых гайдов по файлам игры (battlepass.ru, teamsmurf.com, cybersport.ru, cyber.sports.ru)
    и из игры; тексты наши. Тир-лист — ранняя оценка редакции, будет обновляться. */
 (function(){
-const H=[ // [имя, short для картинки, атрибут, бесплатно?, роль, заметка, тир соло, тир пати]
- ['Crystal Maiden','crystal_maiden','int',1,'Урон + мана','Много урона по площади и мана всей команде. С сувениром Arctic Coat ульта качается с 1-го уровня.','S','S'],
- ['Gyrocopter','gyrocopter','agi',1,'Урон, зачистка','Самый надёжный старт: чистит волны и не боится боссов. Wingman’s Badge даёт Call Down с 1-го уровня.','S','S'],
- ['Dark Seer','dark_seer','int',1,'Поддержка, зачистка','Ion Shell и Surge ускоряют всю команду. Pocket Mirror открывает ульту с иллюзиями с 1-го уровня.','A','S'],
- ['Kunkka','kunkka','str',1,'Танк, зачистка','Живучий, чистит волны Tidebringer’ом. Captain’s Wheel даёт корабль с 1-го уровня.','A','A'],
- ['Lina','lina','int',1,'Урон по боссам','Слабее на волнах, зато разбирает боссов. Splintered Bolt — Laguna Blade с 1-го уровня.','A','A'],
- ['Legion Commander','legion_commander','str',1,'Танк, боссы','Сильна в комнатах с боссами, слабее против толп. Commander’s Warhorn — ульта с 1-го уровня.','A','A'],
- ['Timbersaw','shredder','str',1,'Танк, зачистка','Крепкий фронт, хорошо режет крипов. Lifeline Chain вешает барьер на союзника.','A','B'],
- ['Hoodwink','hoodwink','agi',1,'Урон по капитанам','Разгоняется к середине забега. Squirrel Scope — Sharpshooter с 1-го уровня.','B','B'],
- ['Axe','axe','str',0,'Танк, зачистка','Агрит толпу и рубит её Counter Helix. Отличный первый «платный» герой для соло.','S','A'],
- ['Largo','largo','str',0,'Поддержка, танк','Баффает команду и держит удар. Часто советуют в «идеальную» пати к Гиро и Кункке.','B','S'],
- ['Venomancer','venomancer','uni',0,'Зачистка, поддержка','Яд и варды чистят волны сами. Хорош в пати как второй саппорт.','B','A'],
- ['Sniper','sniper','agi',0,'Урон с дистанции','Стабильный урон из-за спин. Drum Magazine и Flak Bombs делают его машиной по волнам.','A','A'],
- ['Mars','mars','str',0,'Танк, контроль','Арена и копьё отлично держат толпы. Colosseum строит двойную арену.','B','B'],
- ['Muerta','muerta','int',0,'Урон','Хороший дамагер в пати. Deadeye Flintlocks — рикошеты от каждого выстрела.','B','B'],
- ['Snapfire','snapfire','uni',0,'Урон по площади','Мортиры по толпам. Autocannon сам стреляет Scatterblast во время ульты.','B','B'],
- ['Techies','techies','uni',0,'Урон по площади','Мины и бомбы для комнат с волнами. Cluster Charge — бомба на три.','B','B'],
- ['Invoker','invoker','int',0,'Урон','Больше всего изменённых способностей в режиме — сложный, но гибкий.','B','B'],
- ['Keeper of the Light','keeper_of_the_light','int',0,'Поддержка, мана','Illuminate чистит волны, держит ману команде.','C','B'],
- ['Oracle','oracle','int',0,'Поддержка, хил','Спасает пати от смертей. Fatespinner’s Threads отражает отменённый урон.','C','B'],
- ['Dazzle','dazzle','uni',0,'Поддержка, хил','Shadow Wave и Shallow Grave держат команду живой.','C','B'],
- ['Arc Warden','arc_warden','uni',0,'Урон','Attunement Core убирает штрафы у двойника — урон вдвое.','B','B'],
- ['Kez','kez','agi',0,'Ближний урон','Самый большой пул примочек в режиме. Adept’s Talon даёт вампиризм с парирований.','C','C'],
- ['Marci','marci','uni',0,'Ближний урон','Простая и живучая. Мало данных — оценка ранняя.','C','C'],
- ['Mirana','mirana','agi',0,'Урон, контроль','Стрелы и звёзды по толпе. Мало данных — оценка ранняя.','C','C'],
- ['Spirit Breaker','spirit_breaker','str',0,'Инициатор, боссы','Frenzied Whistle делает из Charge цепочку рывков.','C','C'],
- ['Troll Warlord','troll_warlord','agi',0,'Урон','Berserker’s Kit усиливает топоры. Мало данных — оценка ранняя.','C','C'],
- ['Ursa','ursa','agi',0,'Урон по боссам','Fury Swipes разбирает боссов. Bear Scout’s Sash призывает медведей.','C','C'],
- ['Void Spirit','void_spirit','uni',0,'Мобильный урон','Dimensional Blade — Astral Step с 1-го уровня и длинный клив.','C','C'],
- ['Windranger','windrunner','uni',0,'Урон','Все способности изменены. Behemoth’s Sinew вечно растит Powershot.','C','C']
+const H=[ // [имя, short, атрибут, бесплатно?, роль, заметка, тир соло, тир пати, винрейт %, забегов, главный скилл билда]
+ ['Largo','largo','str',0,'Поддержка, танк','Лучший винрейт режима с большим отрывом и меньше всех смертей за забег. Держит пати живой — первая покупка за шестерёнки.','S','S',60.6,2367,'Croak of Genius'],
+ ['Legion Commander','legion_commander','str',1,'Танк, боссы','Лучшая из бесплатных: лечит союзников, ульта в режиме усиливает всю команду. Сильнее всего на сложных уровнях.','S','S',52.5,13748,'Gladiators, Unite!'],
+ ['Venomancer','venomancer','uni',0,'Зачистка, поддержка','Яд и варды сами чистят волны, мало умирает. Один из самых недооценённых героев режима.','S','S',51.8,4227,'Noxious Plague'],
+ ['Muerta','muerta','int',0,'Урон','Самый частый совет на первые 100 шестерёнок. Стабильный урон с руки, хорошо масштабируется.','S','A',50.1,6747,'Gunslinger'],
+ ['Timbersaw','shredder','str',1,'Танк, зачистка','Крепкий фронт и меньше всех смертей среди бесплатных. Главное — хватило бы маны: бери примочки на Chakram.','A','A',50.1,10340,'Chakram'],
+ ['Gyrocopter','gyrocopter','agi',1,'Урон, зачистка','Самый популярный герой режима. Flak Cannon чистит любые пачки, но сам по себе хрупкий — нужен танк рядом.','A','A',49.4,18098,'Flak Cannon'],
+ ['Sniper','sniper','agi',0,'Урон с дистанции','Самый пикаемый платный герой. Стреляет из-за спин, к концу забега машина урона.','A','A',48.5,13257,'Take Aim'],
+ ['Hoodwink','hoodwink','agi',1,'Урон по капитанам','Мало умирает и наносит много урона при хороших сувенирах. Сильна на дистанции.','A','A',47.8,7978,'Acorn Shot'],
+ ['Dark Seer','dark_seer','int',1,'Поддержка, танк','Собирает крипов в кучу и баффает команду. В пати полезнее, чем в соло.','B','A',47.7,8442,'Ion Shell'],
+ ['Lina','lina','int',1,'Урон по боссам','Второй по популярности герой. Хороший урон, но хрупкая — играй от Fiery Soul.','A','A',47.3,16235,'Fiery Soul'],
+ ['Kunkka','kunkka','str',1,'Танк, зачистка','Контроль толпы через Torrent и Ghostship, неплохо держит урон.','A','B',46.3,11713,'Ghostship'],
+ ['Mirana','mirana','agi',0,'Урон, контроль','Неплохой винрейт, но мало данных. Играют через Solar Flare.','B','B',48.5,1615,'Solar Flare'],
+ ['Axe','axe','str',0,'Танк','Агрит толпу, но урона мало — по статистике ниже среднего. Фокус на выживаемость.','B','B',46.3,8282,'Counter Helix'],
+ ['Troll Warlord','troll_warlord','agi',0,'Урон, танк','Керри с запасом живучести. Сувенир на продление ульты за убийства — главная сила.','B','B',46.3,4817,'Fervor'],
+ ['Marci','marci','uni',0,'Ближний урон','Хороший урон по одиночным целям, с толпами хуже.','B','B',45.3,1602,'Unleash'],
+ ['Snapfire','snapfire','uni',0,'Урон по площади','Ниже среднего по статистике. Если брать — через Lil’ Shredder.','B','B',44.4,1900,'Lil’ Shredder'],
+ ['Crystal Maiden','crystal_maiden','int',1,'Мана, урон','Ранние гайды её хвалили, но по реальной статистике — самая слабая из бесплатных. В пати ещё полезна маной.','C','B',43.0,8573,'Freezing Field'],
+ ['Kez','kez','agi',0,'Ближний урон','Сложный, винрейт ниже среднего. Не лучшая трата шестерёнок.','C','C',42.5,2385,'Falcon Rush'],
+ ['Techies','techies','uni',0,'Урон по площади','Один из худших по винрейту. Только если очень хочется.','C','C',40.9,1769,'Proximity Mines'],
+ ['Void Spirit','void_spirit','uni',0,'Мобильный урон','Худший винрейт режима. Шестерёнки лучше потратить на другого.','C','C',39.8,2431,'Astral Step'],
+ ['Invoker','invoker','int',0,'Урон','Пока закрыт в игре.','?','?',0,0,''],
+ ['Ursa','ursa','agi',0,'Урон по боссам','Пока закрыт в игре.','?','?',0,0,''],
+ ['Dazzle','dazzle','uni',0,'Поддержка, хил','Пока закрыт в игре.','?','?',0,0,''],
+ ['Spirit Breaker','spirit_breaker','str',0,'Инициатор','Пока закрыт в игре.','?','?',0,0,''],
+ ['Arc Warden','arc_warden','uni',0,'Урон','Пока закрыт в игре.','?','?',0,0,''],
+ ['Oracle','oracle','int',0,'Поддержка, хил','Пока закрыт в игре.','?','?',0,0,''],
+ ['Keeper of the Light','keeper_of_the_light','int',0,'Поддержка, мана','Пока закрыт в игре.','?','?',0,0,''],
+ ['Windranger','windrunner','uni',0,'Урон','Пока закрыт в игре.','?','?',0,0,''],
+ ['Mars','mars','str',0,'Танк, контроль','Пока закрыт в игре.','?','?',0,0,'']
 ];
 const SOUV={ // личные сувениры героя: [название, что делает]
  'Crystal Maiden':[['Arctic Coat','Freezing Field с 1-го уровня, +1 уровень, поле можно двигать'],['Frosty Locket','Crystal Nova на всю карту, союзники внутри получают барьер'],['Chilling Cane','Режим: заклинания дороже по мане, но бьют сильнее']],
@@ -108,10 +108,10 @@ const TREE=[ // ветка, [название, эффект, цена]×8
  ['Везение',[['Удача','Больше удачи',1],['Удача','Больше удачи',1],['Удача','Больше удачи',1],['Легендарки','×2 шанс легендарной примочки',3],['Удача','Ещё больше удачи',2],['Удача','Ещё больше удачи',2],['Удача','Ещё больше удачи',2],['Доп. примочки','+1 предмет с примочкой при замене',6]]]
 ];
 // пресеты: сколько узлов взять в каждой ветке (по порядку веток) — наша логика: сначала жизни, потом экономика, потом урон
-const PRESETS={ // порядок веток, в котором берём узлы (0 Мощь,1 Ресурсы,2 Атака,3 Заклинания,4 Выживание,5 Лавка,6 Скидки,7 Везение)
- 'Новичок':  [1,1,1,1,5,5,5,6,6,6,6,4,4,4,0,0,0,1,1,1,1,5,5,5,5,5,4,4,4,4,4,0,0,0,0,0,6,6,6,6,3,3,3,2,2,2,7,7,7],
- 'Кастер':   [1,1,1,1,3,3,3,3,5,5,5,0,0,0,6,6,6,6,3,3,3,3,1,1,1,1,0,0,0,0,0,5,5,5,5,5,4,4,4,7,7,7],
- 'Атакующий':[1,1,1,1,2,2,2,2,5,5,5,0,0,0,6,6,6,6,2,2,2,2,1,1,1,1,0,0,0,0,0,5,5,5,5,5,4,4,4,7,7,7]
+const PRESETS={ // порядок веток (0 Мощь,1 Ресурсы,2 Атака,3 Заклинания,4 Выживание,5 Лавка,6 Скидки,7 Везение) — по раскладкам игроков: сначала жизни, потом атрибуты, потом урон
+ 'Атакующий':[1,1,1,1,0,0,0,0,2,2,2,2,2,1,1,1,1,0,0,2,2,2,0,0,4,4,4,4,6,6,6,6,5,5,5,5,4,4,4,4,6,6,6,6,5,5,5,5,7,7,7],
+ 'Кастер':   [1,1,1,1,0,0,0,0,3,3,3,3,3,1,1,1,1,0,0,3,3,3,0,0,4,4,4,4,6,6,6,6,5,5,5,5,4,4,4,4,6,6,6,6,5,5,5,5,7,7,7],
+ 'Выживание':[1,1,1,1,0,0,0,0,4,4,4,4,1,1,1,1,4,4,4,4,0,0,6,6,6,6,0,0,2,2,2,3,3,3,5,5,5,5,6,6,6,6,7,7,7]
 };
 function autoPlan(name,budget){const p=[0,0,0,0,0,0,0,0];let left=budget;
   const take=r=>{if(p[r]>=8)return false;const c=TREE[r][1][p[r]][2];if(c>left)return false;p[r]++;left-=c;return true};
@@ -119,10 +119,10 @@ function autoPlan(name,budget){const p=[0,0,0,0,0,0,0,0];let left=budget;
 const SOON=new Set(['Invoker','Ursa','Dazzle','Spirit Breaker','Arc Warden','Oracle','Keeper of the Light','Windranger','Mars']);
 const cost=(r,n)=>TREE[r][1].slice(0,n).reduce((a,x)=>a+x[2],0);
 const cogs=n=>20*n+n*(n-1);
-const TIERS=['S','A','B','C'],TLBL={S:'Лучшие',A:'Сильные',B:'Хорошие',C:'Мало данных'};
+const TIERS=['S','A','B','C','?'],TLBL={S:'Лучшие',A:'Сильные',B:'Средние',C:'Слабые','?':'Скоро'};
 const VERD={take:['БЕРИ','#3ee08a'],maybe:['ПО СИТУАЦИИ','#ffc857'],skip:['МИМО','#ff5d7a']};
 const ATTR={str:'Сила',agi:'Ловкость',int:'Интеллект',uni:'Универсал'};
-let mode='party',plan=null,budget=24,preset='Новичок';
+let mode='party',plan=null,budget=24,preset='Атакующий';
 try{mode=localStorage.getItem('wb_bal_mode')||'party'}catch(e){}
 
 const css=`.bal h2{display:flex;align-items:center;gap:8px}
@@ -151,7 +151,7 @@ const css=`.bal h2{display:flex;align-items:center;gap:8px}
 
 function tierHTML(){
   const by={};H.forEach(h=>{const t=mode==='solo'?h[6]:h[7];(by[t]=by[t]||[]).push(h)});
-  return TIERS.filter(t=>by[t]).map(t=>`<div class="tier"><i style="background:${{S:'linear-gradient(135deg,#ffd77a,#d9a441);color:#3a2a05',A:'#8b5cf6',B:'#3b4a7a',C:'#2a3350;color:#9aa3bd'}[t]}">${t}</i><div class="tg">${by[t].map(h=>`<div class="hc" data-h="${esc(h[0])}"><img src="${heroImg(h[1])}" alt="" loading="lazy">${SOON.has(h[0])?'<em style="color:#9aa3bd">скоро</em>':h[3]?'':'<em>🔒100</em>'}<span>${esc(h[0])}</span></div>`).join('')}</div></div>`).join('');
+  return TIERS.filter(t=>by[t]).map(t=>`<div class="tier"><i style="background:${{S:'linear-gradient(135deg,#ffd77a,#d9a441);color:#3a2a05',A:'#8b5cf6',B:'#3b4a7a',C:'#2a3350;color:#9aa3bd','?':'#1a2035;color:#6f789a'}[t]}">${t}</i><div class="tg">${by[t].map(h=>`<div class="hc" data-h="${esc(h[0])}"><img src="${heroImg(h[1])}" alt="" loading="lazy">${SOON.has(h[0])?'':h[8]?`<em>${String(h[8]).replace('.',',')}%</em>`:''}<span>${esc(h[0])}</span></div>`).join('')}</div></div>`).join('');
 }
 function treeHTML(){
   const p=plan||autoPlan(preset,budget);
@@ -161,16 +161,24 @@ function treeHTML(){
   <div class="tbar"><span class="pts${used>budget?' over':''}">${used}/${budget}</span><span class="small mut">очков${used>budget?' — больше бюджета':''} · ${used} очк. стоят ${cogs(used).toLocaleString('ru-RU')} шестерёнок</span></div>
   <div class="tbar">${[6,12,24,40,80].map(b=>`<button class="pbtn${b===budget?' on':''}" data-b="${b}">${b}</button>`).join('')}</div>
   <div class="tbar">${Object.keys(PRESETS).map(k=>`<button class="pbtn${k===preset&&!plan?' on':''}" data-p="${k}">${k}</button>`).join('')}<button class="pbtn" data-clr="1">Сброс</button></div>
-  <p class="note">Пресеты — наш совет: сначала жизни и экономика, урон — когда дойдёшь до Арлекина. Перераспределить очки в игре можно в любой момент.</p>`;
+  <p class="note">Пресеты — по раскладкам сильных игроков: сначала Ресурсы до доп. жизни, потом Мощь, потом Атака или Заклинания под твоего героя. Перераспределить очки в игре можно в любой момент.</p>`;
 }
 function render(){
   const box=document.getElementById('t-event');if(!box)return;
   box.innerHTML=`<style>${css}</style><div class="bal">
   <div class="hero-hd"><span>ТЁМНЫЙ КАРНАВАЛ · АКТ II</span><b>Балаган безумия</b><span style="color:var(--mut);font-weight:600">Кооп на 4 · 15 раундов · финал — Кольяччи</span></div>
   <div class="chips">${[['b-tier','Тир-лист'],['b-gst','Закулисье'],['b-tree','Улучшения'],['b-side','Бонус-раунды'],['b-econ','Экономика'],['b-boss','Боссы']].map(x=>`<span class="chip" data-go="${x[0]}" style="cursor:pointer">${x[1]}</span>`).join('')}</div>
+  <h2>📊 Мета сейчас</h2>
+  <ul class="lst">
+   <li><b>Самые сильные</b>Largo (60,6% побед), Legion Commander (52,5%), Venomancer (51,8%). У Ларго ещё и меньше всех смертей за забег.</li>
+   <li><b>Самые популярные — не самые сильные</b>Gyrocopter и Lina берут чаще всех, но их винрейт около среднего (49% и 47%).</li>
+   <li><b>Лучше не брать</b>Void Spirit (39,8%), Techies (40,9%), Kez (42,5%). Из бесплатных слабее всех Crystal Maiden (43%).</li>
+   <li><b>На что тратить шестерёнки</b>Первые 100 — на Largo или Muerta. Первое улучшение — доп. жизнь в ветке «Ресурсы».</li>
+   <li><b>Что собирают победители</b>Aghanim’s Scepter и Daedalus есть у трети игроков к концу забега. Самые популярные примочки — «+25% к другим примочкам предмета» и «+25% к статам предмета».</li>
+  </ul>
   <h2 id="b-tier">🏆 Тир-лист героев</h2>
   <div class="seg2"><button data-m="solo" class="${mode==='solo'?'on':''}">Соло</button><button data-m="party" class="${mode==='party'?'on':''}">Пати</button></div>
-  <p class="note" style="margin:0 0 10px">Ранняя оценка редакции по гайдам и первым забегам — будем обновлять. 🔒 — открывается за 100 шестерёнок, «скоро» — герой пока закрыт в игре. Нажми на героя.</p>
+  <p class="note" style="margin:0 0 10px">По реальной статистике ~36 000 забегов (винрейт = победа над Кольяччи) и оценкам игроков. Цифра на плитке — винрейт. Соло/пати отличаются для героев, которым нужна команда. Нажми на героя.</p>
   <div id="tiers">${tierHTML()}</div>
   <h2 id="b-gst">🎭 Закулисье</h2><p class="note" style="margin:-4px 0 8px">Гости между раундами: что дают и стоит ли брать.</p>
   ${GUESTS.map(g=>`<div class="gst"><div class="t"><div><b>${esc(g[0])}</b><div class="w">${esc(g[1])}${g[2]&&g[2]!=='—'?' · '+esc(g[2]):''}</div></div><span class="v" style="background:${VERD[g[5]][1]}22;color:${VERD[g[5]][1]}">${VERD[g[5]][0]}</span></div><p>${esc(g[3])}</p><div class="tip">${esc(g[4])}</div></div>`).join('')}
@@ -180,7 +188,7 @@ function render(){
   <h2>💀 Сложности</h2><div class="card" style="padding:6px 10px"><table class="dtab"><tr><th>Уровень</th><th>Жизнь в лавке</th><th>Перенос золота</th></tr>${DIFF.map(d=>`<tr><td><b>${d[0]}</b> <span class="mut small">${d[1]}</span></td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('')}</table></div>
   <p class="note">Победа над Кольяччи открывает следующую сложность. Курьер Cosmic Chaos Baby Roshan — за победу на Арлекине и выше.</p>
   <h2 id="b-boss">👹 Боссы</h2><ul class="lst">${BOSS.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ul>
-  <p class="note" style="margin-top:14px">Источники: разборы режима по файлам игры (battlepass.ru, teamsmurf.com), cybersport.ru, cyber.sports.ru. Цифры могут поменяться с хотфиксами.</p>
+  <p class="note" style="margin-top:14px">Статистика: statsdota.com (36 665 забегов, 4 дек), battlepass.ru (сложность «Шут», 5 дек). Механики — разборы по файлам игры (battlepass.ru, teamsmurf.com). Обновлено 5 декабря.</p>
   </div>`;
   bind(box);
 }
@@ -204,8 +212,9 @@ function openHero(name){
   const s=document.createElement('div');s.className='sheet';
   s.innerHTML=`<div><img class="hp" src="${heroImg(h[1])}" alt="">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><div style="font-family:'Russo One';font-size:22px">${esc(h[0])}</div><button class="pbtn" data-x>✕</button></div>
-  <div class="chips"><span class="chip">${ATTR[h[2]]}</span><span class="chip">${esc(h[4])}</span><span class="chip">${SOON.has(h[0])?'Пока закрыт — откроется позже':h[3]?'Бесплатно':'100 шестерёнок'}</span><span class="chip">Соло: ${h[6]} · Пати: ${h[7]}</span></div>
-  <p style="margin:12px 0">${esc(h[5])}</p>
+  <div class="chips"><span class="chip">${ATTR[h[2]]}</span><span class="chip">${esc(h[4])}</span><span class="chip">${SOON.has(h[0])?'Пока закрыт — откроется позже':h[3]?'Бесплатно':'100 шестерёнок'}</span>${h[6]!=='?'?`<span class="chip">Соло: ${h[6]} · Пати: ${h[7]}</span>`:''}</div>
+  ${h[8]?`<div class="chips"><span class="chip" style="color:${h[8]>=50?'#3ee08a':h[8]<45?'#ff5d7a':'#ffc857'}">Винрейт ${String(h[8]).replace('.',',')}%</span><span class="chip">${h[9].toLocaleString('ru-RU')} забегов</span>${h[10]?`<span class="chip">Скилл билда: ${esc(h[10])}</span>`:''}</div>`:''}
+  <p style="margin:12px 0">${esc(h[5])}</p>${h[10]?`<p class="note">Главный скилл — тот, в который большинство игроков вкладывает примочки и сувениры.</p>`:''}
   ${sv.length?`<h2 style="margin-top:6px">Личные сувениры</h2>${sv.map(x=>`<div class="sv"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}<p class="note">Помятыш на старте предлагает 1 личный сувенир из 3. Бери тот, что усиливает твою главную способность.</p>`:'<p class="note">Личные сувениры этого героя добавим, как только соберём данные.</p>'}
   </div>`;
   s.onclick=e=>{if(e.target===s||e.target.closest('[data-x]'))s.remove()};document.body.appendChild(s);
