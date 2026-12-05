@@ -3119,5 +3119,65 @@ var last='';function hit(){var p=path();if(p===last)return;last=p;try{window.goa
 window.addEventListener('hashchange',hit);
 var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://witchblade.goatcounter.com/count';s.onload=hit;document.head.appendChild(s)})();
 </script>
+<!-- ❄ ЗИМНЕЕ ОФОРМЛЕНИЕ: удалить весь блок до /winter после праздников -->
+<style>
+html.winter{--ice:#bfe6ff;--ice2:#7cc8ff}
+/* мягкий холодный свет сверху */
+html.winter body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(80% 45% at 50% -8%,#7cc8ff26,transparent 70%),radial-gradient(40% 30% at 100% 0%,#bfe6ff14,transparent 70%)}
+/* гирлянда под шапкой */
+.wg{position:absolute;left:0;right:0;bottom:-15px;height:22px;pointer-events:none;overflow:visible}
+.wg path{fill:none;stroke:#2a3350;stroke-width:1.4}
+.wg circle{animation:wtw 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px currentColor)}
+@keyframes wtw{0%,100%{opacity:1}50%{opacity:.35}}
+/* снежная шапка на логотипе и главной кнопке */
+html.winter .nav .logo{position:relative}
+html.winter .nav .logo::before{content:"";position:absolute;left:-3px;top:-4px;width:26px;height:9px;border-radius:9px 9px 4px 4px;background:#fff;box-shadow:0 0 6px #fff9;clip-path:polygon(0 60%,10% 20%,30% 0,55% 10%,75% 0,95% 25%,100% 70%,85% 100%,70% 75%,50% 100%,30% 80%,12% 100%)}
+html.winter .btn:not(.alt){position:relative;overflow:visible}
+html.winter .btn:not(.alt)::after{content:"";position:absolute;left:8%;right:8%;top:-6px;height:10px;background:#fff;border-radius:10px 10px 6px 6px;box-shadow:0 0 8px #ffffffaa;clip-path:polygon(0 70%,6% 25%,18% 5%,32% 20%,45% 0,60% 15%,74% 0,88% 20%,96% 35%,100% 75%,90% 100%,80% 70%,66% 100%,52% 72%,38% 100%,24% 70%,10% 100%);pointer-events:none}
+/* морозные карточки */
+html.winter .card,html.winter .feat,html.winter .panel{box-shadow:inset 0 1px 0 #ffffff14,0 0 0 1px #bfe6ff14,0 12px 40px #0006}
+html.winter .feat:hover,html.winter .card:hover{box-shadow:inset 0 1px 0 #ffffff22,0 0 0 1px #bfe6ff55,0 0 30px #7cc8ff33}
+/* бейдж сезона */
+.wbadge{position:static!important;transform:none!important;width:max-content;max-width:92%;margin:0 auto 18px!important;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:7px 14px;border-radius:999px;background:linear-gradient(90deg,#7cc8ff22,#f7258522);border:1px solid #bfe6ff55;color:#dff3ff;font:800 13px/1 Manrope,sans-serif;letter-spacing:.04em}
+/* сугроб внизу */
+.wdrift{position:relative;height:70px;margin-top:-70px;pointer-events:none;z-index:3}
+.wdrift svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+/* кнопка снега */
+.wsnow-t{border:1px solid #bfe6ff44;background:#0e1526;color:#dff3ff;border-radius:10px;height:36px;min-width:36px;padding:0 9px;font-size:17px;cursor:pointer}
+.wsnow-t[aria-pressed=false]{opacity:.45}
+#wsnow{position:fixed;inset:0;pointer-events:none;z-index:15}
+html[data-theme=light].winter body::before{background:radial-gradient(80% 45% at 50% -8%,#a9dcff55,transparent 70%)}
+html[data-theme=light] .wbadge{color:#2c5a86;background:linear-gradient(90deg,#d8efff,#ffe1ef)}
+html[data-theme=light] .wsnow-t{background:#fff;color:#2c5a86}
+@media (prefers-reduced-motion:reduce){.wg circle{animation:none}}
+</style>
+<canvas id="wsnow" aria-hidden="true"></canvas>
+<script>
+(()=>{const H=document.documentElement;H.classList.add('winter');
+ // гирлянда
+ const nav=document.querySelector('.nav');if(nav){const w=1600,n=34;let p='M0 4',c='';const cols=['#ff4fa0','#7cc8ff','#ffd166','#bfa9f2'];
+  for(let i=0;i<n;i++){const x=(i+.5)*w/n,y=12+((i%2)?3:0);p+=` Q${x-w/n/2} 14 ${x} ${y}`;c+=`<circle cx="${x}" cy="${y+4}" r="3.4" fill="${cols[i%4]}" style="color:${cols[i%4]};animation-delay:${(i%5)*.45}s"/>`}
+  nav.insertAdjacentHTML('beforeend',`<svg class="wg" viewBox="0 0 ${w} 22" preserveAspectRatio="none"><path d="${p}"/>${c}</svg>`)}
+ // бейдж на главной
+ const h1=document.querySelector('.tagline');if(h1)h1.insertAdjacentHTML('afterend','<div class="wbadge">❄ Зимний сезон · итоги 2026 уже готовы</div>');
+ // сугроб над подвалом
+ const ft=document.querySelector('footer');if(ft)ft.insertAdjacentHTML('beforebegin',`<div class="wdrift" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 70V38C120 18 220 44 340 30S560 6 700 26 940 48 1060 28 1300 10 1440 30V70Z" fill="#eaf6ff"/><path d="M0 70V50C160 36 280 58 420 46S700 30 860 46 1160 60 1440 44V70Z" fill="#cfe8fb"/></svg></div>`);
+ // переключатель снега
+ let on=true;try{on=localStorage.getItem('dw_snow')!=='0'}catch(e){}
+ const tg=document.querySelector('.nav .wrap');let btn;if(tg){btn=document.createElement('button');btn.className='wsnow-t';btn.type='button';btn.title='Снег';btn.textContent='❄';btn.setAttribute('aria-pressed',on);tg.appendChild(btn)}
+ // снег
+ const cv=document.getElementById('wsnow'),x=cv.getContext('2d');let W,Hh,fl=[];
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const N=()=>Math.round(Math.min(120,innerWidth/(innerWidth<600?14:11)));
+ function rs(){W=cv.width=innerWidth*devicePixelRatio;Hh=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';fl=Array.from({length:N()},mk)}
+ function mk(){return{x:Math.random()*W,y:Math.random()*Hh,r:(Math.random()*2.2+.8)*devicePixelRatio,v:(Math.random()*.6+.35)*devicePixelRatio,d:Math.random()*Math.PI*2,o:Math.random()*.5+.35}}
+ let raf;function fr(){x.clearRect(0,0,W,Hh);for(const f of fl){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.4*devicePixelRatio;if(f.y>Hh+5){f.y=-5;f.x=Math.random()*W}
+   x.globalAlpha=f.o;x.fillStyle='#fff';x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}raf=requestAnimationFrame(fr)}
+ function set(v){on=v;if(btn)btn.setAttribute('aria-pressed',v);try{localStorage.setItem('dw_snow',v?'1':'0')}catch(e){}cancelAnimationFrame(raf);x.clearRect(0,0,W,Hh);if(v&&!red)fr()}
+ rs();addEventListener('resize',rs);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(on&&!red)fr()});
+ if(btn)btn.onclick=()=>set(!on);set(on);
+})();
+</script>
+<!-- /winter -->
 </body>
 </html>
