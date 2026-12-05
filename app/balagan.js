@@ -13,14 +13,14 @@ const H=[ // [имя, short, атрибут, бесплатно?, роль, за
  ['Hoodwink','hoodwink','agi',1,'Урон по капитанам','Мало умирает и наносит много урона при хороших сувенирах. Сильна на дистанции.','A','A',47.8,7978,'Acorn Shot'],
  ['Dark Seer','dark_seer','int',1,'Поддержка, танк','Собирает крипов в кучу и баффает команду. В пати полезнее, чем в соло.','B','A',47.7,8442,'Ion Shell'],
  ['Lina','lina','int',1,'Урон по боссам','Второй по популярности герой. Хороший урон, но хрупкая — играй от Fiery Soul.','A','A',47.3,16235,'Fiery Soul'],
- ['Kunkka','kunkka','str',1,'Танк, зачистка','Контроль толпы через Torrent и Ghostship, неплохо держит урон.','A','B',46.3,11713,'Ghostship'],
+ ['Kunkka','kunkka','str',1,'Танк, зачистка','Контроль толпы через Ghostship и Torrent, неплохо держит урон.','A','A',46.3,11713,'Ghostship'],
  ['Mirana','mirana','agi',0,'Урон, контроль','Неплохой винрейт, но мало данных. Играют через Solar Flare.','B','B',48.5,1615,'Solar Flare'],
- ['Axe','axe','str',0,'Танк','Агрит толпу, но урона мало — по статистике ниже среднего. Фокус на выживаемость.','B','B',46.3,8282,'Counter Helix'],
+ ['Axe','axe','str',0,'Танк','Агрит толпу, но урона мало — по обеим статистикам заметно ниже среднего.','C','C',46.3,8282,'Counter Helix'],
  ['Troll Warlord','troll_warlord','agi',0,'Урон, танк','Керри с запасом живучести. Сувенир на продление ульты за убийства — главная сила.','B','B',46.3,4817,'Fervor'],
  ['Marci','marci','uni',0,'Ближний урон','Хороший урон по одиночным целям, с толпами хуже.','B','B',45.3,1602,'Unleash'],
- ['Snapfire','snapfire','uni',0,'Урон по площади','Ниже среднего по статистике. Если брать — через Lil’ Shredder.','B','B',44.4,1900,'Lil’ Shredder'],
+ ['Snapfire','snapfire','uni',0,'Урон по площади','Внизу по обеим статистикам. Если брать — через Lil’ Shredder.','C','C',44.4,1900,'Lil’ Shredder'],
  ['Crystal Maiden','crystal_maiden','int',1,'Мана, урон','Ранние гайды её хвалили, но по реальной статистике — самая слабая из бесплатных. В пати ещё полезна маной.','C','B',43.0,8573,'Freezing Field'],
- ['Kez','kez','agi',0,'Ближний урон','Сложный, винрейт ниже среднего. Не лучшая трата шестерёнок.','C','C',42.5,2385,'Falcon Rush'],
+ ['Kez','kez','agi',0,'Ближний урон','Сложный. На высоких сложностях держится на среднем уровне через Falcon Rush.','B','B',42.5,2385,'Falcon Rush'],
  ['Techies','techies','uni',0,'Урон по площади','Один из худших по винрейту. Только если очень хочется.','C','C',40.9,1769,'Proximity Mines'],
  ['Void Spirit','void_spirit','uni',0,'Мобильный урон','Худший винрейт режима. Шестерёнки лучше потратить на другого.','C','C',39.8,2431,'Astral Step'],
  ['Invoker','invoker','int',0,'Урон','Пока закрыт в игре.','?','?',0,0,''],
@@ -61,6 +61,104 @@ const SOUV={ // личные сувениры героя: [название, ч�
  'Void Spirit':[['Dimensional Blade','Astral Step с 1-го уровня + длинный клив'],['Aether Echoes','Телепорты оставляют стягивающих двойников']],
  'Windranger':[['Behemoth’s Sinew','Каждый крип от Powershot навсегда усиливает его'],['Bladed Fletchettes','Windrun становится аурой для союзников']]
 };
+// ── Билды: [скилл, стиль, доля %, разница винрейта п.п. (null = мало данных/нет), стартовый сувенир, [предметы], обувь, заметка]
+// Данные: battlepass.ru (сложность «Шут», ~14,5 тыс. забегов, 5 дек). Разница — к среднему винрейту героя.
+const BUILDS={
+ 'Largo':[['Island Elixir','Поддержка',18,1.1,'Stomping Metronome',['Aghanim’s Scepter','Kaya and Sange','Ristul’s Devotion'],'Guardian Greaves','Хил команды — самый высокий винрейт у Ларго.'],['Frogstomp','Танк',21,0.7,'Stomping Metronome',['Aghanim’s Scepter','Kaya and Sange','Shiva’s Guard','Havoc Hammer'],'Guardian Greaves','Танк в гуще: Havoc Hammer стягивает пачки под стомп.'],['Croak of Genius','Маг',21,0.2,'Stomping Metronome',['Aghanim’s Scepter','Kaya and Sange','Bloodstone','Timeless Relic'],'Guardian Greaves','Swan Song Score вторым сувениром — враги взрываются.'],['Bullbelly Blitz','Танк',20,-0.9,'Stomping Metronome',['Aghanim’s Scepter','Kaya and Sange','Ristul’s Devotion'],'Guardian Greaves','Рабочий, но слабее остальных.']],
+ 'Legion Commander':[['Gladiators, Unite!','Танк',41,2.8,'Commander’s Warhorn',[],'','Лучший билд героя: ульта с 1-го уровня и неуязвимые солдаты.'],['Moment of Courage','Физ',25,0,'',[],'','Контратаки с вампиризмом.'],['Overwhelming Odds','Маг',19,0,'Bronze Legion Emblem',[],'','Мини-Odds каждые 3 с — чистка пачек.'],['Press The Attack','Поддержка',15,0,'',[],'','Хил и скорость атаки союзникам.']],
+ 'Venomancer':[['Snakekiss','Поддержка',23,1.9,'Serpent Locket',['Octarine Core','Aghanim’s Scepter','Bloodstone'],'Boots of Bearing','Лучший по винрейту: баффает атаки союзников.'],['Noxious Plague','Маг',34,0.5,'Spiteblood Gland',['Aghanim’s Scepter','Octarine Core','Bloodstone'],'Boots of Bearing','Самый популярный, ульта с 1-го уровня.'],['Venomous Gale','Маг',17,0.3,'Miasma Fang',['Aghanim’s Scepter','Octarine Core','Bloodstone'],'Boots of Bearing','Ядовитые кольца со смертей режут маг. защиту.'],['Plague Ward','Маг',26,-2.7,'Nesting Urn',['Octarine Core','Aghanim’s Scepter','Bloodstone'],'Boots of Bearing','Слабейший: варды проще ломаются на высоких сложностях.']],
+ 'Muerta':[['Gunslinger','Физ',39,1.5,'Veilwalker’s Shroud',['Daedalus','Hydra’s Breath','Mjollnir','Parasma'],'Power Treads','Мета: двойные выстрелы, урон с руки.'],['Pierce the Veil','Маг',33,0.9,'Veilwalker’s Shroud',['Daedalus','Mjollnir','Hydra’s Breath','Parasma'],'Power Treads','Атаки становятся магическими, Shroud продлевает ульту за убийства.'],['Dead Shot','Физ',14,-0.9,'Deadeye Flintlocks',['Mjollnir','Daedalus','Aghanim’s Scepter'],'Power Treads','Рикошеты по толпе. Flintlocks требуют выученный Dead Shot.'],['The Calling','Маг',14,-4.4,'Revenant Charm',['Aghanim’s Scepter','Octarine Core','Yasha and Kaya'],'Power Treads','Худший билд Муэрты — не советуем.']],
+ 'Timbersaw':[['Chakram','Маг',40,1.9,'Warped Saw',['Kaya and Sange','Aghanim’s Scepter','Shiva’s Guard','Bloodstone'],'Guardian Greaves','Второй чакрам и +1 уровень. Лучший и для боссов.'],['Whirling Death','Маг',22,1.6,'Whirlwind Rig',['Kaya and Sange','Aghanim’s Scepter','Shiva’s Guard','Assault Cuirass'],'Guardian Greaves','Nishai Totem вторым — станы на каждом касте.'],['Reactive Armor','Танк',23,-1.8,'Barbed Plate',['Aghanim’s Scepter','Kaya and Sange','Shiva’s Guard'],'Guardian Greaves','Живучий, но урона мало.'],['Timber Chain','Поддержка',15,-4.8,'Lifeline Chain',['Kaya and Sange','Aghanim’s Scepter','Shiva’s Guard'],'Guardian Greaves','Слабейший: барьер союзнику не окупает потерю урона.']],
+ 'Gyrocopter':[['Flak Cannon','Физ',50,null,'Napalm Array',['Satanic','Daedalus','Aghanim’s Scepter','Hydra’s Breath','Butterfly'],'Power Treads','Самый популярный билд режима и лучший старт по винрейту.'],['Rocket Barrage','Физ',19,0,'Rocket Rig',['Satanic','Daedalus','Hydra’s Breath'],'Power Treads','Barrage дольше и можно кастовать на точку или союзника.'],['Call Down','Маг',17,0,'Wingman’s Badge',['Aghanim’s Scepter','Daedalus','Satanic'],'Power Treads','Call Down с напарниками.'],['Homing Missile','Маг',14,0,'Aviator’s Radio',['Aghanim’s Scepter','Daedalus','Satanic'],'Power Treads','Попадание ракеты — мини-Call Down.']],
+ 'Sniper':[['Headshot','Физ',29,1.1,'Drum Magazine',['Hydra’s Breath','Daedalus','Mjollnir'],'Power Treads','Лучший по винрейту. Sawed-off Barrel — веерный Headshot.'],['Take Aim','Физ',31,0.5,'Drum Magazine',['Hydra’s Breath','Daedalus','Mjollnir','Ballista'],'Power Treads','Самый популярный. Ballista даёт +400 к дальности.'],['Assassinate','Маг',21,0.2,'Training Scope',['Hydra’s Breath','Daedalus','Aghanim’s Scepter'],'Power Treads','Убийства капитанов навсегда усиливают Assassinate.'],['Shrapnel','Маг',19,-2.6,'Flak Bombs',['Hydra’s Breath','Daedalus','Mjollnir'],'Power Treads','Слабейший — Flak Bombs лучше вторым сувениром, а не стартом.']],
+ 'Hoodwink':[['Scurry','Физ',22,1.5,'Conifer Caltrops',['Daedalus','Hydra’s Breath','Mjollnir','Watcher’s Gaze'],'Power Treads','Лучший по винрейту: деревья стреляют Acorn Shot.'],['Acorn Shot','Физ',51,1.0,'Seed Repeater',['Daedalus','Hydra’s Breath','Mjollnir'],'Power Treads','Самый популярный и надёжный.'],['Bushwhack','Маг',15,-2.3,'Bandit’s Net',['Octarine Core','Yasha and Kaya','Mjollnir'],'Power Treads','Деревья из сети взрываются.'],['Sharpshooter','Маг',13,-3.3,'Squirrel Scope',['Aghanim’s Scepter','Octarine Core','Yasha and Kaya'],'Power Treads','Слабейший у Худвинк.']],
+ 'Dark Seer':[['Ion Shell','Маг',38,0.6,'Ishkafel’s Kaleidoscope',['Aghanim’s Scepter','Shiva’s Guard','Octarine Core','Ristul’s Devotion'],'Guardian Greaves','Шелл можно ставить на землю, внутри замедление.'],['Wall of Replica','Маг',23,0.5,'Pocket Mirror',['Aghanim’s Scepter','Shiva’s Guard','Octarine Core'],'Guardian Greaves','Стена с 1-го уровня, иллюзия на каждый каст.'],['Surge','Поддержка',21,0.5,'Pocket Mirror',['Aghanim’s Scepter','Octarine Core','Shiva’s Guard'],'Guardian Greaves','Чаще всех доходит до финального босса. Damathryx’ Belt — хил от бега.'],['Vacuum','Маг',18,-2.5,'Pocket Mirror',['Aghanim’s Scepter','Shiva’s Guard','Ristul’s Devotion'],'Guardian Greaves','Слабейший. Если играть — Quantum Knuckles.']],
+ 'Lina':[['Laguna Blade','Маг',27,1.6,'Splintered Bolt',['Aghanim’s Scepter','Yasha and Kaya','Octarine Core'],'Power Treads','Лучший по винрейту: две лагуны по самым толстым.'],['Fiery Soul','Физ',42,0.8,'Smoldering Soul',['Hydra’s Breath','Daedalus','Satanic','Mjollnir'],'Power Treads','Мета: атаки поджигают от стаков. Spell Prism ускоряет стаки.'],['Dragon Slave','Маг',18,-1.7,'Dragon Wings',['Hydra’s Breath','Daedalus','Aghanim’s Scepter'],'Power Treads','Весело, но слабее.'],['Light Strike Array','Маг',14,-3.1,'Brightest Core',['Hydra’s Breath','Aghanim’s Scepter','Daedalus'],'Power Treads','Слабейший у Лины.']],
+ 'Kunkka':[['Ghostship','Маг',35,0,'Captain’s Wheel',['Battle Fury','Daedalus','Aghanim’s Scepter','Assault Cuirass'],'Sabatons of Mordiggian','Мета: корабль с 1-го уровня, на крушении Torrent.'],['Torrent','Маг',25,0,'Tiny Boat',['Aghanim’s Scepter','Daedalus','Assault Cuirass'],'Sabatons of Mordiggian','Sea Legs + Tiny Boat — Torrent везде.'],['Tidebringer','Физ',31,-2.6,'Claddish Cutlass',['Battle Fury','Daedalus','Satanic'],'Sabatons of Mordiggian','Слабейший по статистике. Old Pebble сюда подходит — Tidebringer не страдает от минуса к скорости атаки.']],
+ 'Marci':[['Unleash','Физ',54,1.1,'Tempest Wraps',['Aghanim’s Scepter','Daedalus','Satanic','Sange and Yasha'],'Sabatons of Mordiggian','Мета. Penta-Edged Sword — частая реликвия.'],['Bodyguard','Поддержка',28,0,'Royal Escort Sash',['Aghanim’s Scepter','Daedalus','Satanic','Octarine Core'],'Sabatons of Mordiggian','Бодигард становится аурой на всю пати.']],
+ 'Kez':[['Falcon Rush','Физ',31,1.2,'Resonant Uchigatana',['Daedalus','Aghanim’s Scepter','Satanic','Butterfly'],'Power Treads','Лучший у Кеза. Prince’s Knife бьёт по всей линии Echo Slash.'],['Talon Toss','Физ',15,null,'Kraw’s Old Faithful',['Aghanim’s Scepter','Daedalus','Satanic'],'Power Treads','Мало данных.'],['Shodo Sai','Танк',22,-1.9,'Kraw’s Old Faithful',['Daedalus','Aghanim’s Scepter','Butterfly','Satanic'],'Power Treads','Живучее, но слабее Falcon Rush.']],
+ 'Axe':[['Counter Helix','Танк',48,0,'',[],'','Самый популярный.'],['Battle Hunger','Поддержка',19,0,'Bloody Stew',[],'','Лечение от Battle Hunger идёт и союзникам.'],['Culling Blade','Физ',17,0,'Executioner’s Whetstone',[],'','Под капитанов и боссов.'],['Berserker’s Call','Танк',17,0,'Bloody Banner',[],'','Агр на 7 с и броня за каждого.']],
+ 'Troll Warlord':[['Fervor','Физ',30,0,'',[],'','Самый популярный.'],['Battle Trance','Физ',28,0,'',[],'',''],['Whirling Axes','Маг',23,0,'Berserker’s Kit',[],'','Топоры всегда с эффектами Berserker’s Rage.'],['Berserker’s Rage','Танк',19,0,'',[],'','']],
+ 'Crystal Maiden':[['Freezing Field','Маг',43,0,'Arctic Coat',['Octarine Core','Black King Bar','Kaya and Sange','Shiva’s Guard'],'Boots of Bearing','Если Помятыш предложил Arctic Coat — бери.'],['Crystal Nova','Маг',23,0,'Frosty Locket',['Aghanim’s Scepter','Octarine Core','Shiva’s Guard'],'Boots of Bearing','Нова на всю карту с барьером союзникам.'],['Frostbite','Поддержка',20,0,'Miniature Igloo',['Aghanim’s Scepter','Octarine Core','Bloodstone'],'Boots of Bearing','Frostbite лечит союзников.'],['Arcane Aura','Поддержка',14,null,'Chilling Cane',['Aghanim’s Scepter','Octarine Core'],'Boots of Bearing','Мало данных.']],
+ 'Void Spirit':[['Aether Remnant','Маг',22,3.0,'Aether Echoes',['Aghanim’s Scepter','Octarine Core','Trident','Spell Prism'],'Power Treads','Лучший у Войда: телепорты оставляют ремнанты.'],['Resonant Pulse','Танк',27,-0.5,'Reverberating Gloves',['Aghanim’s Scepter','Octarine Core','Trident','Satanic'],'Power Treads','Барьер даёт скорость атаки.'],['Astral Step','Физ',35,-1.2,'Dimensional Blade',['Aghanim’s Scepter','Octarine Core','Trident'],'Power Treads','Самый популярный, но самый слабый.'],['Dissimilate','Поддержка',16,null,'Rift Aid Kit',['Aghanim’s Scepter','Octarine Core','Trident'],'Power Treads','Мало данных.']],
+ 'Mirana':[['Solar Flare','Физ',33,null,'',[],'','Мало данных.'],['Starstorm','Маг',32,null,'',[],'','Мало данных.'],['Sacred Arrow','Маг',19,null,'',[],'','Мало данных.']],
+ 'Snapfire':[['Lil’ Shredder','Физ',46,null,'',[],'','Мало данных.'],['Mortimer Kisses','Маг',22,null,'Autocannon',[],'','Мало данных.'],['Scatterblast','Маг',19,null,'Dragon Shells',[],'','Мало данных.']],
+ 'Techies':[['Proximity Mines','Маг',44,0.4,'Bombastic Ordnance',['Octarine Core','Aghanim’s Scepter','Bloodstone','Aether Lens'],'Guardian Greaves','Лучший у Техиса. Потом Spare Coil, Cluster Charge, Keen Beacon.'],['Sticky Bomb','Маг',24,null,'Cluster Charge',['Octarine Core','Aghanim’s Scepter','Bloodstone','Spell Prism'],'Guardian Greaves','Мало данных. Bombastic Ordnance — вторым.']]
+};
+// сувениры с объяснением: [название, вердикт take/maybe/skip, почему]
+const SOUVX={
+ 'Sniper':[['Drum Magazine','take','Старт для Take Aim и Headshot: скорость атаки растёт, пока активен Take Aim.'],['Training Scope','take','Только под Assassinate: капитаны навсегда усиливают выстрел.'],['Sawed-off Barrel','maybe','Под Headshot — веер с гарантированным хедшотом.'],['Flak Bombs','maybe','Старт слабейшего билда. Лучше вторым сувениром.'],['Gatling Core','maybe','Окупается, только если можешь стоять на месте.']],
+ 'Gyrocopter':[['Napalm Array','take','Под Flak Cannon — горящий след от первых выстрелов.'],['Old Pebble','take','Взятый рано, к концу даёт около +240 урона. Минус к скорости атаки терпимый.'],['Jaw of the Vile','take','Вампиризм и вечное HP за убийства — закрывает хрупкость.'],['Nightsilver Glaive','take','Глефы отскакивают 3 раза — чистка пачек.'],['Olympian Gauntlets','skip','Считается от интеллекта и маны — Гиро это не нужно.'],['Staff of the Scion','skip','Тоже от интеллекта.'],['Lightning General’s Hat','skip','Урон от маны — у Гиро её мало.']],
+ 'Lina':[['Smoldering Soul','take','Старт Fiery Soul: атаки поджигают по стакам.'],['Splintered Bolt','take','Старт лучшего билда: две Laguna по самым толстым.'],['Brightest Core','maybe','Под Light Strike Array, но билд слабый.'],['Staff of the Scion','take','Лине подходит — интеллект основной.'],['Frostburn Skull','maybe','Неплохой второй: замедление и урон по времени.']],
+ 'Muerta':[['Veilwalker’s Shroud','take','Старт трёх билдов: ульта с 1-го уровня и полёт.'],['Deadeye Flintlocks','maybe','Только если выучен Dead Shot.'],['Restless Stage','maybe','Нужна The Calling — а этот билд худший.'],['Revenant Charm','skip','Тоже под The Calling.'],['Olympian Gauntlets','take','Частый второй сувенир у Муэрты (интеллект основной).']],
+ 'Timbersaw':[['Warped Saw','take','Второй чакрам и +1 уровень — лучший старт, особенно на боссов.'],['Whirlwind Rig','take','Старт Whirling Death.'],['Nishai Totem','take','Станы на касты — пара к Whirling Death.'],['Barbed Plate','maybe','Под Reactive Armor: мало урона.'],['Lifeline Chain','skip','Старт худшего билда.']],
+ 'Dark Seer':[['Ishkafel’s Kaleidoscope','take','Старт Ion Shell — шелл на земле.'],['Pocket Mirror','take','Универсальный старт: стена с 1-го уровня.'],['Damathryx’ Belt','maybe','Под Surge — лечение от бега.'],['Quantum Knuckles','maybe','Только под Vacuum.']],
+ 'Venomancer':[['Serpent Locket','take','Старт лучшего билда (Snakekiss).'],['Spiteblood Gland','take','Старт Noxious Plague — ульта с 1-го уровня.'],['Miasma Fang','maybe','Под Venomous Gale.'],['Nesting Urn','skip','Под Plague Ward — худший билд.']],
+ 'Kunkka':[['Claddish Cutlass','take','Главный выбор по гайдам: 2 заряда Tidebringer.'],['Captain’s Wheel','take','Старт мета-билда Ghostship.'],['Tiny Boat','maybe','Если нет Cutlass — под Torrent.'],['Sea Legs','maybe','Под Torrent вместе с Tiny Boat.'],['Old Pebble','take','К Tidebringer: минус к скорости атаки не мешает.']],
+ 'Largo':[['Stomping Metronome','take','Старт во всех билдах Ларго.'],['Swan Song Score','maybe','Под Croak of Genius.'],['Bottomless Gullet','maybe','Работает в паре с Frogling Flippers.'],['Frogling Flippers','maybe','Пара к Bottomless Gullet.']],
+ 'Marci':[['Tempest Wraps','take','Старт Unleash.'],['Royal Escort Sash','take','Старт Bodyguard: аура на всю пати.'],['Springstep Boots','maybe','Тоже под Unleash.'],['Old Pebble','maybe','Вторым: базовый урон.'],['Jaw of the Vile','maybe','Вторым: вампиризм.']],
+ 'Kez':[['Resonant Uchigatana','take','Старт лучшего билда (Falcon Rush).'],['Kraw’s Old Faithful','maybe','Если не хватает живучести.']],
+ 'Void Spirit':[['Aether Echoes','take','Старт лучшего билда. Нужен выученный Aether Remnant.'],['Dimensional Blade','maybe','Популярный, но Astral Step — слабейший билд.'],['Reverberating Gloves','maybe','Бери с примочками на барьер.']],
+ 'Techies':[['Bombastic Ordnance','take','Старт Proximity Mines.'],['Cluster Charge','take','Старт Sticky Bomb.'],['Spare Coil','maybe','Хорош вторым в билде мин.']],
+ 'Crystal Maiden':[['Arctic Coat','take','Если Помятыш предложил — бери первым.'],['Frosty Locket','maybe','Хорошая замена под Crystal Nova.'],['Voodoo Staff','maybe','Death Ward на ульту — хорошая замена.']],
+ 'Hoodwink':[['Conifer Caltrops','take','Старт лучшего билда (Scurry).'],['Seed Repeater','take','Старт самого популярного (Acorn Shot).'],['Bandit’s Net','maybe','Под Bushwhack.'],['Squirrel Scope','skip','Старт худшего билда.']]
+};
+const SOUV_ALL=[['Crella’s Crozier','skip','Ауры и кража скорости рассчитаны на героев — на врагов режима могут не работать.'],['Olympian Gauntlets / Staff of the Scion / Lightning General’s Hat','maybe','Считаются от интеллекта и маны. Магам — да, героям с атакой — мимо.'],['Old Pebble','maybe','Растёт каждый раунд: броня и урон, но минус к скорости атаки. Брать рано.']];
+// реликвии: [название, цена, рецепт (цена свитка), [компоненты: [имя, ключ иконки]], что даёт, стиль, герои]
+const RELICS=[
+ ['Spell Prism',5400,600,[['Quickening Charm','quickening_charm'],['Ultimate Orb','ultimate_orb']],'+15 ко всем атрибутам, −20% к перезарядкам (складывается с Octarine Core), реген HP и маны.','Маг','*'],
+ ['Paladin Sword',4950,1000,[['Sange','sange'],['Vampire Fangs','vampire_fangs']],'+45 урона, +20 силы, 20% вампиризма, 10% вампиризма заклинаний, сопротивление замедлению.','Физ','Arc Warden,Axe,Crystal Maiden,Dark Seer,Gyrocopter,Invoker,Keeper of the Light,Kez,Kunkka,Largo,Legion Commander,Lina,Marci,Mars,Mirana,Muerta,Oracle,Snapfire,Sniper,Spirit Breaker,Timbersaw,Troll Warlord,Ursa,Venomancer,Void Spirit,Windranger'],
+ ['Timeless Relic',4650,1000,[['Fairy’s Trinket','fairys_trinket'],['Mystic Staff','mystic_staff']],'+35 интеллекта, +225 HP, +15% к урону заклинаний, +15% к длительности дебаффов.','Маг','Arc Warden,Axe,Crystal Maiden,Dark Seer,Dazzle,Gyrocopter,Hoodwink,Invoker,Keeper of the Light,Kunkka,Largo,Lina,Mars,Mirana,Muerta,Oracle,Snapfire,Sniper,Spirit Breaker,Techies,Timbersaw,Venomancer,Void Spirit'],
+ ['Treads of Ermacor',5400,2000,[['Power Treads','power_treads'],['Vambrace','vambrace']],'+70 скорости, +30 скорости атаки, +12 ко всем атрибутам, +30 к выбранному. С другими ботинками скорость не складывается.','Физ','Arc Warden,Axe,Gyrocopter,Hoodwink,Invoker,Kez,Kunkka,Legion Commander,Lina,Marci,Mars,Mirana,Muerta,Snapfire,Sniper,Troll Warlord,Ursa,Void Spirit,Windranger'],
+ ['Book of the Dead',6450,1250,[['Necronomicon','necronomicon']],'+35 силы, +45 интеллекта. Призыв 2 демонов-воинов и 2 лучников на 65 с.','Поддержка','Arc Warden,Crystal Maiden,Dark Seer,Dazzle,Hoodwink,Invoker,Keeper of the Light,Largo,Lina,Muerta,Oracle,Snapfire,Techies,Timbersaw,Venomancer,Void Spirit'],
+ ['Slippers of the Abyss',5800,1150,[['Phase Boots','phase_boots'],['Mask of Madness','mask_of_madness'],['Talisman of Evasion','talisman_of_evasion']],'+65 скорости, урон (+50 ближним, +25 дальним), 25% вампиризма, 20% уклонения. Актив: рывок сквозь юнитов и +110 скорости атаки.','Физ','Gyrocopter,Kez,Kunkka,Legion Commander,Lina,Marci,Mirana,Muerta,Snapfire,Sniper,Spirit Breaker,Troll Warlord,Ursa,Venomancer,Void Spirit,Windranger'],
+ ['Force Boots',4800,0,[['Boots of Speed','boots'],['Force Staff','force_staff'],['Aether Lens','aether_lens']],'+115 скорости, +175 HP, +300 маны, +200 к дальности заклинаний. Актив: толчок на 750 и развеивание с союзников.','Поддержка','Arc Warden,Crystal Maiden,Dark Seer,Dazzle,Hoodwink,Invoker,Keeper of the Light,Largo,Lina,Mirana,Oracle,Snapfire,Techies,Timbersaw,Venomancer'],
+ ['Trickster Cloak',5925,1200,[['Solar Crest','solar_crest'],['Glimmer Cape','glimmer_cape']],'+10 брони, +25% маг. защиты, +225 HP и маны. Актив: барьер, броня, скорость и невидимость тебе и союзнику на 7 с.','Поддержка','Crystal Maiden,Dark Seer,Dazzle,Hoodwink,Keeper of the Light,Largo,Mirana,Oracle,Snapfire,Spirit Breaker,Techies,Timbersaw,Venomancer,Windranger'],
+ ['Giant’s Ring',5700,1200,[['Ring of Health','ring_of_health'],['Reaver','reaver'],['Ogre Axe','ogre_axe']],'+40 силы. Ты растёшь, ходишь сквозь юнитов, а враги под тобой каждую секунду получают урон, равный твоей силе.','Танк','Axe,Dark Seer,Kunkka,Largo,Legion Commander,Marci,Mars,Snapfire,Spirit Breaker,Techies,Timbersaw,Troll Warlord,Ursa,Venomancer'],
+ ['Telescope',5675,0,[['Keen Optic','keen_optic'],['Aether Lens','aether_lens'],['Ultimate Orb','ultimate_orb']],'+150 к дальности заклинаний и дальней атаки себе, аура дальности союзникам в радиусе 1200, +325 маны.','Поддержка','Crystal Maiden,Dazzle,Hoodwink,Invoker,Keeper of the Light,Largo,Lina,Muerta,Oracle,Snapfire,Sniper,Techies,Venomancer'],
+ ['Elven Tunic',5500,500,[['Pelt of the Old Wolf','pelt_of_the_old_wolf'],['Hyperstone','hyperstone'],['Talisman of Evasion','talisman_of_evasion']],'+60 скорости атаки, 30% уклонения, +6 брони, +30 скорости.','Физ','Axe,Gyrocopter,Kez,Legion Commander,Lina,Marci,Mars,Mirana,Sniper,Spirit Breaker,Troll Warlord,Ursa,Void Spirit'],
+ ['Wand of the Brine',5500,600,[['Mystic Staff','mystic_staff'],['Kaya','kaya']],'+50 интеллекта, +10% к урону заклинаний. Актив: пузырь на союзника, лечит 130 HP в секунду 3 с.','Маг','Crystal Maiden,Dark Seer,Dazzle,Hoodwink,Keeper of the Light,Largo,Lina,Muerta,Oracle,Snapfire,Techies,Venomancer,Void Spirit'],
+ ['Ballista',6500,1800,[['Enchanted Quiver','enchanted_quiver'],['Dragon Lance','dragon_lance']],'+400 к дальности дальней атаки, урон и атрибуты. Следующая атака — магический урон без промаха, атаки отбрасывают.','Физ','Arc Warden,Gyrocopter,Hoodwink,Invoker,Lina,Mirana,Muerta,Snapfire,Sniper,Troll Warlord,Venomancer,Windranger'],
+ ['Trident',7000,1000,[['Kaya','kaya'],['Sange','sange'],['Yasha','yasha']],'Большой бонус ко всем атрибутам, урону, скорости атаки, вампиризму, защите и урону заклинаний.','Маг','Arc Warden,Invoker,Keeper of the Light,Kez,Mirana,Oracle,Spirit Breaker,Techies,Venomancer,Void Spirit,Windranger'],
+ ['Watcher’s Gaze',5975,1500,[['Desolator','desolator'],['Helm of Iron Will','helm_of_iron_will']],'+80 урона, +8 брони. Актив: враги в конусе каменеют на 4 с и получают +25% физ. урона.','Физ','Arc Warden,Hoodwink,Kez,Kunkka,Legion Commander,Snapfire,Sniper,Troll Warlord,Ursa,Windranger'],
+ ['Havoc Hammer',5300,0,[['Reaver','reaver'],['Chasm Stone','chasm_stone'],['Mithril Hammer','mithril_hammer']],'+35 урона и силы, +60 к радиусу заклинаний. Актив: стягивает врагов вокруг, бьёт от силы и замедляет на 55%.','Танк','Axe,Dark Seer,Kunkka,Largo,Legion Commander,Mars,Snapfire,Spirit Breaker,Techies,Timbersaw'],
+ ['Prince’s Knife',4700,750,[['Falcon Blade','falcon_blade'],['Mage Slayer','mage_slayer']],'+26 урона, +200 HP, маг. защита. Следующая атака превращает врага, атаки поджигают.','Физ','Arc Warden,Gyrocopter,Hoodwink,Kez,Marci,Muerta,Spirit Breaker,Void Spirit,Windranger'],
+ ['Devil’s Will',8500,1100,[['Dagon','dagon']],'+250 HP, +475 маны, +210 к дальности. Актив: 900 маг. урона по существу. Убийство капитана этим активом навсегда улучшает реликвию.','Маг','Crystal Maiden,Invoker,Keeper of the Light,Lina,Oracle,Techies,Timbersaw,Void Spirit'],
+ ['Penta-Edged Sword',6500,1500,[['Broom Handle','broom_handle'],['Broadsword','broadsword'],['Sacred Relic','relic']],'+87 урона, +7 брони, +100 к дальности ближней атаки. Следующая атака — крит 185% с замедлением.','Физ','Axe,Kez,Kunkka,Legion Commander,Marci,Mars,Troll Warlord,Ursa'],
+ ['Minotaur Horn',3925,0,[['Sange','sange'],['Vanguard','vanguard'],['Wind Lace','wind_lace']],'Самая дешёвая из больших: +20 силы, +350 HP. Актив: рывок к врагу со станом и иммунитетом к эффектам.','Танк','Axe,Dark Seer,Kunkka,Legion Commander,Marci,Mars,Spirit Breaker,Timbersaw'],
+ ['Khanda',4600,0,[['Phylactery','phylactery'],['Crystalys','lesser_crit']],'+32 урона. Заклинания по одной цели добивают на 150 + 60% урона атаки, шанс крита 200%.','Физ','Arc Warden,Hoodwink,Largo,Lina,Oracle,Sniper'],
+ ['Vambrace',2000,990,[['2× Bracer / Null Talisman / Wraith Band','bracer']],'+15 к выбранному атрибуту, +10 ко всем. Самая дешёвая реликвия — и часть Treads of Ermacor.','Танк','Crystal Maiden,Dark Seer']
+];
+// достижения: [id, условие, награда, тип, совет, позже?]
+const ACH=[
+ ['play','Сыграть в «Балаган безумия»','5 мешочков конфет','🍬','Просто зайди в режим.'],
+ ['pt1','Получить 1 очко улучшения','Смайлик','😀','Очко стоит 20 шестерёнок — хватит одной победы.'],
+ ['hero','Открыть любого героя','Фраза для колеса чата','💬','100 шестерёнок. Первым советуем Largo или Muerta.'],
+ ['clown','Победить Кольяччи на «Клоуне»','Набор The Puppet King для Ringmaster','🎭','Самая важная награда из доступных — начни с неё.'],
+ ['joker','Победить Кольяччи на «Джокере»','Смайлик','😀','С Джокера перезарядки между раундами не сбрасываются.'],
+ ['jester','Победить Кольяччи на «Шуте»','Смайлик','😀',''],
+ ['pt40','Получить 40 очков улучшения','Фраза для колеса чата','💬','Это 2 360 шестерёнок — копится само за забеги.'],
+ ['pt80','Получить 80 очков улучшения','Вард Dark Carnival Ward','🏮','7 920 шестерёнок — самое долгое из доступных.'],
+ ['relic1','Создать 1 реликвию','Смайлик','😀','Дешевле всего Vambrace (2000) у CM и Dark Seer, у остальных — Minotaur Horn (3925).'],
+ ['nolife','Победить на «Шуте» или выше, не покупая жизни','5 мешочков конфет','🍬','Возьми в улучшениях доп. жизнь в «Ресурсах» — она не считается покупкой.'],
+ ['dmg','Нанести 1 000 000 урона за игру и победить','Граффити','🎨','Проще на керри с долгим забегом: Sniper, Gyro, Muerta.'],
+ ['stars','Три звезды в каждом раунде и победа','Смайлик','😀','После таймера Рошан идёт медленно — успевай добить крипов для третьей звезды.'],
+ ['kills','Убить 10 000 врагов','Смайлик','😀','Накопится само.'],
+ ['lvl8','Прокачать любую способность до 8 уровня','Граффити','🎨','Нужны сувениры с «+1 к макс. уровню» (Warped Saw, Arctic Coat, Veilwalker’s Shroud и т. п.) и примочки на ту же способность.'],
+ ['heal','Вылечить 1 000 000 здоровья','Фраза для колеса чата','💬','Проще за лекарей: Largo (Island Elixir), Legion Commander, Venomancer (Snakekiss).'],
+ ['gold','Заработать 1 000 000 золота','Граффити','🎨','Накопится само.'],
+ ['egg','Выиграть «двойную ставку» у Яйкина','Смайлик','😀','Яйкин с Джокера. Отдай яйцо тому, кто реже всех умирает, и донеси до босса.'],
+ ['brawl','Остаться последним в «Цирковом побоище»','Смайлик','😀','Бонусный раунд 10. Договоритесь в пати заранее.'],
+ ['relics','Создать все 21 реликвию','10 мешочков конфет','🍬','У каждого героя своя лавка — понадобится несколько героев. Смотри список реликвий ниже.'],
+ ['all','Выполнить все остальные достижения','Трофей-декорация для профиля','🏆','Финальная награда.'],
+ ['harl','Победить на «Арлекине»','Смайлик','😀','','later'],
+ ['pk','Победить на «Короле-кукловоде»','Скрытая награда','❓','','later'],
+ ['insan','Победить на «Безумии»','Фраза для колеса чата','💬','','later'],
+ ['heroes','Открыть всех героев','Фраза для колеса чата','💬','Сейчас нельзя: 9 героев ещё закрыты.','later'],
+ ['souv','Собрать все сувениры','10 мешочков конфет','🍬','','later'],
+ ['roshan','Победить Кольяччи каждым героем на «Арлекине» или выше','Курьер Cosmic Chaos Baby Roshan','🐲','Отмечай героев ниже — так не запутаешься.','later']
+];
+const STYLE={'Физ':'#ff8a5c','Маг':'#8b7bff','Поддержка':'#3ee08a','Танк':'#ffc857'};
 const GUESTS=[ // [имя, когда, цена, что делает, совет, вердикт]
  ['Помятыш · старт','Парадная, до 1-го раунда','бесплатно','Выбор 1 сувенира из 3: один под твоего героя, два общих.','Бери тот, что усиливает твою главную способность. С Шута встречаются «жуткие» примочки с минусами — читай описание.','take'],
  ['Помятыш · после боссов','Вместо лавки после 4-го и 9-го раунда','бесплатно','Сувенир, примочка на сувенир (редкая, позже легендарная) или обмен сувенира.','Сувенир один — бери примочку на него. Несколько — примочка ляжет на случайный.','take'],
@@ -147,8 +245,64 @@ const css=`.bal h2{display:flex;align-items:center;gap:8px}
 .sheet{position:fixed;inset:0;z-index:40;background:#0009;display:flex;align-items:flex-end}.sheet>div{width:100%;max-height:86vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));border-top:1px solid #f7258555}
 .sheet img.hp{width:100%;border-radius:14px;aspect-ratio:16/9;object-fit:cover}
 .sv{background:#0e1526;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:13.5px}.sv b{display:block;color:#ffd77a;font-size:14px}
-.note{font-size:12px;color:var(--mut);margin-top:6px}`;
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.bseg{display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;padding-bottom:2px}.bseg button{flex:none;border:1px solid #ffffff22;background:#0e1526;color:var(--tx);font:800 12.5px Manrope;padding:8px 10px;border-radius:10px;cursor:pointer;white-space:nowrap}.bseg button.on{border-color:var(--pink);background:#f7258522}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.brow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;background:#ffffff10}
+.kv{margin:7px 0 0;font-size:13.5px}.kv i{font-style:normal;color:var(--mut);font-size:11.5px;font-weight:800;text-transform:uppercase;display:block;margin-bottom:2px}
+.ic{display:inline-flex;align-items:center;gap:5px;background:#0e1526;border-radius:8px;padding:3px 7px 3px 3px;margin:2px 4px 2px 0;font-size:12.5px;font-weight:700}.ic img{width:30px;height:22px;border-radius:4px;object-fit:cover}
+.rl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}.rl .t{display:flex;justify-content:space-between;gap:8px;align-items:center}.rl b{font-size:15px}.rl .g{color:#ffd77a;font-weight:800;font-size:13px;white-space:nowrap}
+.rec{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:8px 0 4px}.rec .rpl{color:var(--mut);font-weight:800;margin:0 2px}
+.sel{width:100%;background:#0e1526;color:var(--tx);border:1px solid #ffffff22;border-radius:10px;padding:9px;font:700 14px Manrope;margin-bottom:10px}
+.ach{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:6px;cursor:pointer}.ach.done{border-color:#3ee08a66;background:#3ee08a10}.ach.lat{opacity:.75}
+.ach .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #ffffff33;display:grid;place-items:center;font-size:14px;margin-top:2px}.ach.done .bx{background:#3ee08a;border-color:#3ee08a;color:#05210f}
+.ach .em{flex:none;font-size:24px;line-height:1}.ach b{display:block;font-size:14px}.ach .rw{font-size:12.5px;color:#ffd77a;font-weight:700}.ach .tp{font-size:12.5px;color:var(--mut);margin-top:2px}
+.pbar{height:8px;border-radius:9px;background:#ffffff12;overflow:hidden;margin:4px 0 10px}.pbar>div{height:100%;background:linear-gradient(90deg,#F72585,#ffd77a)}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.rgrid .hc.done{outline:2px solid #3ee08a}.rgrid .hc.done::after{content:'✓';position:absolute;left:4px;top:2px;color:#3ee08a;font-weight:900;text-shadow:0 0 4px #000}`;
 
+
+const itemImg=k=>`https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${k}.png`;
+const ICON={'Aghanim’s Scepter':'ultimate_scepter','Daedalus':'greater_crit','Hydra’s Breath':'hydras_breath','Mjollnir':'mjollnir','Satanic':'satanic','Butterfly':'butterfly','Octarine Core':'octarine_core','Shiva’s Guard':'shivas_guard','Bloodstone':'bloodstone','Kaya and Sange':'kaya_and_sange','Yasha and Kaya':'yasha_and_kaya','Sange and Yasha':'sange_and_yasha','Ristul’s Devotion':'','Parasma':'devastator','Battle Fury':'bfury','Assault Cuirass':'assault','Black King Bar':'black_king_bar','Aether Lens':'aether_lens','Power Treads':'power_treads','Guardian Greaves':'guardian_greaves','Boots of Bearing':'boots_of_bearing','Sabatons of Mordiggian':'','Spell Prism':'','Trident':'','Ballista':'','Havoc Hammer':'','Timeless Relic':'','Watcher’s Gaze':''};
+const chip=n=>{const k=ICON[n];return `<span class="ic">${k?`<img src="${itemImg(k)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(n)}</span>`};
+let ACHD={};try{ACHD=JSON.parse(localStorage.getItem('wb_bal_ach')||'{}')}catch(e){}
+let ROSH={};try{ROSH=JSON.parse(localStorage.getItem('wb_bal_rosh')||'{}')}catch(e){}
+const saveA=()=>{try{localStorage.setItem('wb_bal_ach',JSON.stringify(ACHD));localStorage.setItem('wb_bal_rosh',JSON.stringify(ROSH))}catch(e){}};
+let rhero='';
+function relicsFor(name){return RELICS.filter(r=>r[6]==='*'||r[6].split(',').includes(name))}
+function relicHTML(){
+  const list=rhero?relicsFor(rhero):RELICS;
+  return `<select class="sel" id="rsel"><option value="">Все реликвии (${RELICS.length})</option>${H.map(h=>`<option${h[0]===rhero?' selected':''}>${esc(h[0])}</option>`).join('')}</select>
+  ${list.map(r=>`<div class="rl"><div class="t"><b>${esc(r[0])}</b><span class="g">${r[1].toLocaleString('ru-RU')} 💰</span></div>
+  <div class="rec">${r[3].map(c=>`<span class="ic"><img src="${itemImg(c[1])}" alt="" loading="lazy" onerror="this.remove()">${esc(c[0])}</span>`).join('<span class="rpl">+</span>')}${r[2]?`<span class="rpl">+</span><span class="ic">📜 рецепт ${r[2]}</span>`:''}</div>
+  <div style="font-size:13.5px">${esc(r[4])}</div>
+  <div class="note"><span class="tag" style="color:${STYLE[r[5]]}">${r[5]}</span> ${r[6]==='*'?'В лавке у всех героев':`В лавке: ${esc(r[6].split(',').join(', '))}`}</div></div>`).join('')}
+  <p class="note">Реликвия собирается из предметов лавки, как обычный рецепт. Пул у каждого героя свой — смотри, у кого она есть, прежде чем копить.</p>`;
+}
+function achHTML(){
+  const now=ACH.filter(a=>!a[5]),done=ACH.filter(a=>ACHD[a[0]]).length,rc=Object.values(ROSH).filter(Boolean).length;
+  return `<div class="small mut">Выполнено ${done} из ${ACH.length}</div><div class="pbar"><div style="width:${Math.round(done/ACH.length*100)}%"></div></div>
+  ${ACH.map(a=>`<div class="ach${ACHD[a[0]]?' done':''}${a[5]?' lat':''}" data-a="${a[0]}"><span class="bx">${ACHD[a[0]]?'✓':''}</span><span class="em">${a[3]}</span><div><b>${esc(a[1])}</b><div class="rw">${esc(a[2])}${a[5]?' · <span style="color:var(--mut)">откроется позже</span>':''}</div>${a[4]?`<div class="tp">${esc(a[4])}</div>`:''}</div></div>`).join('')}
+  <h2 style="margin-top:14px">🐲 Baby Roshan: победы на «Арлекине»+</h2><p class="note" style="margin:-4px 0 0">Отмечай героев, которыми уже победил Кольяччи на «Арлекине» или выше. ${rc} из ${H.length}.</p>
+  <div class="rgrid">${H.map(h=>`<div class="hc${ROSH[h[0]]?' done':''}" data-rh="${esc(h[0])}"><img src="${heroImg(h[1])}" alt="" loading="lazy"><span>${esc(h[0])}</span></div>`).join('')}</div>
+  <p class="note">Отметки хранятся только на этом устройстве. Список: ${now.length} достижений доступно сейчас, ещё ${ACH.length-now.length} Valve откроет позже вместе с новыми сложностями и героями.</p>`;
+}
+function buildHTML(name,i){
+  const B=BUILDS[name];if(!B)return '';
+  const known=B.filter(b=>b[3]!==null),best=known.length?known.reduce((a,b)=>b[3]>a[3]?b:a):null,worst=known.length>1?known.reduce((a,b)=>b[3]<a[3]?b:a):null;
+  const b=B[i],mark=x=>x===best&&x[3]>0?' ★':x===worst&&x[3]<0?' ✕':'';
+  const rel=relicsFor(name).filter(r=>r[5]===b[1]||(b[1]==='Поддержка'&&r[5]==='Маг')||(b[1]==='Танк'&&r[5]==='Физ')).slice(0,4);
+  const sx=(SOUVX[name]||[]).filter(x=>x[0]!==b[4]&&x[1]!=='skip').slice(0,3);
+  return `<div class="bseg">${B.map((x,k)=>`<button data-bi="${k}" class="${k===i?'on':''}">${esc(x[0])}${mark(x)}</button>`).join('')}</div>
+  <div class="bcard"><div class="brow"><span class="tag" style="color:${STYLE[b[1]]}">${b[1]}</span><span class="tag">${b[2]}% забегов</span>${b[3]===null?'<span class="tag">мало данных</span>':`<span class="tag" style="color:${b[3]>0.4?'#3ee08a':b[3]<-0.4?'#ff5d7a':'#ffc857'}">${b[3]>0?'+':''}${String(b[3]).replace('.',',')} п.п. к винрейту</span>`}${b===best&&b[3]>0?'<span class="tag" style="color:#ffd77a">★ лучший</span>':''}${b===worst&&b[3]<0?'<span class="tag" style="color:#ff5d7a">✕ худший</span>':''}</div>
+  <div style="font-size:13.5px">${esc(b[7])}</div>
+  <div class="kv"><i>Прокачка</i>${esc(b[0])} — в приоритете с первых уровней, остальное по ситуации.</div>
+  <div class="kv"><i>Примочки</i>На ${esc(b[0])}. В лавке ищи «+25% к другим примочкам предмета» — самая популярная у победителей.</div>
+  ${b[4]?`<div class="kv"><i>Стартовый сувенир</i>${esc(b[4])}</div>`:''}
+  ${sx.length?`<div class="kv"><i>Сувениры потом</i>${sx.map(x=>esc(x[0])).join(', ')}</div>`:''}
+  ${b[5].length?`<div class="kv"><i>Предметы</i>${b[5].map(chip).join('')}</div>`:'<div class="kv"><i>Предметы</i><span class="mut">Данные по предметам этого героя уточняем.</span></div>'}
+  ${b[6]?`<div class="kv"><i>Обувь</i>${chip(b[6])}</div>`:''}
+  ${rel.length?`<div class="kv"><i>Реликвии под билд</i>${rel.map(r=>`<span class="ic">${esc(r[0])} · ${r[1]}</span>`).join('')}</div>`:''}
+  </div><p class="note">★ — лучший по винрейту, ✕ — худший. Разница считается к среднему винрейту этого же героя на сложности «Шут».</p>`;
+}
 function tierHTML(){
   const by={};H.forEach(h=>{const t=mode==='solo'?h[6]:h[7];(by[t]=by[t]||[]).push(h)});
   return TIERS.filter(t=>by[t]).map(t=>`<div class="tier"><i style="background:${{S:'linear-gradient(135deg,#ffd77a,#d9a441);color:#3a2a05',A:'#8b5cf6',B:'#3b4a7a',C:'#2a3350;color:#9aa3bd','?':'#1a2035;color:#6f789a'}[t]}">${t}</i><div class="tg">${by[t].map(h=>`<div class="hc" data-h="${esc(h[0])}"><img src="${heroImg(h[1])}" alt="" loading="lazy">${SOON.has(h[0])?'':h[8]?`<em>${String(h[8]).replace('.',',')}%</em>`:''}<span>${esc(h[0])}</span></div>`).join('')}</div></div>`).join('');
@@ -167,7 +321,7 @@ function render(){
   const box=document.getElementById('t-event');if(!box)return;
   box.innerHTML=`<style>${css}</style><div class="bal">
   <div class="hero-hd"><span>ТЁМНЫЙ КАРНАВАЛ · АКТ II</span><b>Балаган безумия</b><span style="color:var(--mut);font-weight:600">Кооп на 4 · 15 раундов · финал — Кольяччи</span></div>
-  <div class="chips">${[['b-tier','Тир-лист'],['b-gst','Закулисье'],['b-tree','Улучшения'],['b-side','Бонус-раунды'],['b-econ','Экономика'],['b-boss','Боссы']].map(x=>`<span class="chip" data-go="${x[0]}" style="cursor:pointer">${x[1]}</span>`).join('')}</div>
+  <div class="chips">${[['b-tier','Тир-лист'],['b-ach','Достижения'],['b-rel','Реликвии'],['b-gst','Закулисье'],['b-tree','Улучшения'],['b-side','Бонус-раунды'],['b-econ','Экономика'],['b-boss','Боссы']].map(x=>`<span class="chip" data-go="${x[0]}" style="cursor:pointer">${x[1]}</span>`).join('')}</div>
   <h2>📊 Мета сейчас</h2>
   <ul class="lst">
    <li><b>Самые сильные</b>Largo (60,6% побед), Legion Commander (52,5%), Venomancer (51,8%). У Ларго ещё и меньше всех смертей за забег.</li>
@@ -180,6 +334,9 @@ function render(){
   <div class="seg2"><button data-m="solo" class="${mode==='solo'?'on':''}">Соло</button><button data-m="party" class="${mode==='party'?'on':''}">Пати</button></div>
   <p class="note" style="margin:0 0 10px">По реальной статистике ~36 000 забегов (винрейт = победа над Кольяччи) и оценкам игроков. Цифра на плитке — винрейт. Соло/пати отличаются для героев, которым нужна команда. Нажми на героя.</p>
   <div id="tiers">${tierHTML()}</div>
+  <p class="note" style="margin:-2px 0 0">В карточке героя — 2–4 билда: физический, магический, поддержка или танк, с лучшим и худшим.</p>
+  <h2 id="b-ach">👑 Достижения</h2><p class="note" style="margin:-4px 0 8px">Все ${ACH.length} достижений и награды. Нажми, чтобы отметить выполненное.</p><div id="achs">${achHTML()}</div>
+  <h2 id="b-rel">🎰 Реликвии</h2><p class="note" style="margin:-4px 0 8px">Рецепты, цена, что дают и у каких героев есть в лавке.</p><div id="rels">${relicHTML()}</div>
   <h2 id="b-gst">🎭 Закулисье</h2><p class="note" style="margin:-4px 0 8px">Гости между раундами: что дают и стоит ли брать.</p>
   ${GUESTS.map(g=>`<div class="gst"><div class="t"><div><b>${esc(g[0])}</b><div class="w">${esc(g[1])}${g[2]&&g[2]!=='—'?' · '+esc(g[2]):''}</div></div><span class="v" style="background:${VERD[g[5]][1]}22;color:${VERD[g[5]][1]}">${VERD[g[5]][0]}</span></div><p>${esc(g[3])}</p><div class="tip">${esc(g[4])}</div></div>`).join('')}
   <h2 id="b-tree">⚙️ Странный обмен</h2><p class="note" style="margin:-4px 0 8px">Планировщик улучшений: выбери бюджет очков и пресет или собери своё.</p><div id="tree">${treeHTML()}</div>
@@ -188,15 +345,19 @@ function render(){
   <h2>💀 Сложности</h2><div class="card" style="padding:6px 10px"><table class="dtab"><tr><th>Уровень</th><th>Жизнь в лавке</th><th>Перенос золота</th></tr>${DIFF.map(d=>`<tr><td><b>${d[0]}</b> <span class="mut small">${d[1]}</span></td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('')}</table></div>
   <p class="note">Победа над Кольяччи открывает следующую сложность. Курьер Cosmic Chaos Baby Roshan — за победу на Арлекине и выше.</p>
   <h2 id="b-boss">👹 Боссы</h2><ul class="lst">${BOSS.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ul>
-  <p class="note" style="margin-top:14px">Статистика: statsdota.com (36 665 забегов, 4 дек), battlepass.ru (сложность «Шут», 5 дек). Механики — разборы по файлам игры (battlepass.ru, teamsmurf.com). Обновлено 5 декабря.</p>
+  <p class="note" style="margin-top:14px">Статистика: statsdota.com (36 665 забегов, 4 дек), battlepass.ru (сложность «Шут», ~14,5 тыс. забегов, 5 дек) — билды, реликвии; достижения — esports.ru, cyber.sports.ru. Механики — разборы по файлам игры (battlepass.ru, teamsmurf.com). Обновлено 6 декабря.</p>
   </div>`;
   bind(box);
 }
 function bind(box){
   box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{haptic();mode=b.dataset.m;try{localStorage.setItem('wb_bal_mode',mode)}catch(e){};box.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));box.querySelector('#tiers').innerHTML=tierHTML();bindTiers(box)});
   box.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>{haptic();const e=document.getElementById(c.dataset.go);e&&e.scrollIntoView({behavior:'smooth',block:'start'})});
-  bindTiers(box);bindTree(box);
+  bindTiers(box);bindTree(box);bindAch(box);bindRel(box);
 }
+function bindAch(box){const a=box.querySelector('#achs');
+  a.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{haptic();ACHD[e.dataset.a]=!ACHD[e.dataset.a];saveA();a.innerHTML=achHTML();bindAch(box)});
+  a.querySelectorAll('[data-rh]').forEach(e=>e.onclick=()=>{haptic();ROSH[e.dataset.rh]=!ROSH[e.dataset.rh];saveA();a.innerHTML=achHTML();bindAch(box)})}
+function bindRel(box){const r=box.querySelector('#rels');r.querySelector('#rsel').onchange=e=>{rhero=e.target.value;r.innerHTML=relicHTML();bindRel(box)}}
 function bindTiers(box){box.querySelectorAll('.hc').forEach(c=>c.onclick=()=>{haptic();openHero(c.dataset.h)})}
 function bindTree(box){
   const t=box.querySelector('#tree');
@@ -215,9 +376,16 @@ function openHero(name){
   <div class="chips"><span class="chip">${ATTR[h[2]]}</span><span class="chip">${esc(h[4])}</span><span class="chip">${SOON.has(h[0])?'Пока закрыт — откроется позже':h[3]?'Бесплатно':'100 шестерёнок'}</span>${h[6]!=='?'?`<span class="chip">Соло: ${h[6]} · Пати: ${h[7]}</span>`:''}</div>
   ${h[8]?`<div class="chips"><span class="chip" style="color:${h[8]>=50?'#3ee08a':h[8]<45?'#ff5d7a':'#ffc857'}">Винрейт ${String(h[8]).replace('.',',')}%</span><span class="chip">${h[9].toLocaleString('ru-RU')} забегов</span>${h[10]?`<span class="chip">Скилл билда: ${esc(h[10])}</span>`:''}</div>`:''}
   <p style="margin:12px 0">${esc(h[5])}</p>${h[10]?`<p class="note">Главный скилл — тот, в который большинство игроков вкладывает примочки и сувениры.</p>`:''}
-  ${sv.length?`<h2 style="margin-top:6px">Личные сувениры</h2>${sv.map(x=>`<div class="sv"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}<p class="note">Помятыш на старте предлагает 1 личный сувенир из 3. Бери тот, что усиливает твою главную способность.</p>`:'<p class="note">Личные сувениры этого героя добавим, как только соберём данные.</p>'}
+  ${BUILDS[name]?`<h2 style="margin-top:6px">🛠 Билды</h2><div id="hb">${buildHTML(name,0)}</div>`:''}
+  ${(()=>{const X=SOUVX[name]||[],seen=new Set(X.map(x=>x[0]));const rest=sv.filter(x=>!seen.has(x[0]));
+   if(!X.length&&!rest.length)return '<p class="note">Личные сувениры этого героя добавим, как только соберём данные.</p>';
+   return `<h2 style="margin-top:12px">🎁 Сувениры</h2>${X.map(x=>`<div class="sv"><b>${esc(x[0])} <span class="v" style="font-size:10.5px;padding:2px 7px;border-radius:6px;background:${VERD[x[1]][1]}22;color:${VERD[x[1]][1]}">${VERD[x[1]][0]}</span></b>${esc(x[2])}</div>`).join('')}${rest.map(x=>`<div class="sv"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}
+   <h2 style="margin-top:12px;font-size:15px">Общие сувениры</h2>${SOUV_ALL.map(x=>`<div class="sv"><b>${esc(x[0])} <span class="v" style="font-size:10.5px;padding:2px 7px;border-radius:6px;background:${VERD[x[1]][1]}22;color:${VERD[x[1]][1]}">${VERD[x[1]][0]}</span></b>${esc(x[2])}</div>`).join('')}
+   <p class="note">Помятыш на старте предлагает 1 личный сувенир из 3 — бери стартовый сувенир своего билда.</p>`})()}
+  ${(()=>{const R=relicsFor(name);return R.length?`<h2 style="margin-top:12px">🎰 Реликвии в лавке (${R.length})</h2><div>${R.map(r=>`<span class="ic">${esc(r[0])} · ${r[1]}</span>`).join('')}</div>`:''})()}
   </div>`;
   s.onclick=e=>{if(e.target===s||e.target.closest('[data-x]'))s.remove()};document.body.appendChild(s);
+  const hb=s.querySelector('#hb');const bb=()=>hb.querySelectorAll('[data-bi]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();haptic();hb.innerHTML=buildHTML(name,+b.dataset.bi);bb()});if(hb)bb();
 }
 window.renderEvent=render;
 })();
