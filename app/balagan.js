@@ -18,7 +18,7 @@ const H=[ // [имя, short, атрибут, бесплатно?, роль, за
  ['Axe','axe','str',0,'Танк','Агрит толпу, но урона мало — по обеим статистикам заметно ниже среднего.','C','C',46.3,8282,'Counter Helix'],
  ['Troll Warlord','troll_warlord','agi',0,'Урон, танк','Керри с запасом живучести. Сувенир на продление ульты за убийства — главная сила.','B','B',46.3,4817,'Fervor'],
  ['Marci','marci','uni',0,'Ближний урон','Хороший урон по одиночным целям, с толпами хуже.','B','B',45.3,1602,'Unleash'],
- ['Snapfire','snapfire','uni',0,'Урон по площади','Внизу по обеим статистикам. Если брать — через Lil’ Shredder.','C','C',44.4,1900,'Lil’ Shredder'],
+ ['Snapfire','snapfire','uni',0,'Урон по площади','Внизу по статистике до тихого патча. Теперь Lil’ Shredder и Mortimer Kisses сильнее: качай первым Scatterblast, бери сувенир Spread Shooter.','C','C',44.4,1900,'Lil’ Shredder'],
  ['Crystal Maiden','crystal_maiden','int',1,'Мана, урон','Ранние гайды её хвалили, но по реальной статистике — самая слабая из бесплатных. В пати ещё полезна маной.','C','B',43.0,8573,'Freezing Field'],
  ['Kez','kez','agi',0,'Ближний урон','Сложный. На высоких сложностях держится на среднем уровне через Falcon Rush.','B','B',42.5,2385,'Falcon Rush'],
  ['Techies','techies','uni',0,'Урон по площади','Один из худших по винрейту. Только если очень хочется.','C','C',40.9,1769,'Proximity Mines'],
@@ -34,7 +34,7 @@ const H=[ // [имя, short, атрибут, бесплатно?, роль, за
  ['Mars','mars','str',0,'Танк, контроль','Пока закрыт в игре.','?','?',0,0,'']
 ];
 const SOUV={ // личные сувениры героя: [название, что делает]
- 'Crystal Maiden':[['Arctic Coat','Freezing Field с 1-го уровня, +1 уровень, поле можно двигать'],['Frosty Locket','Crystal Nova на всю карту, союзники внутри получают барьер'],['Chilling Cane','Режим: заклинания дороже по мане, но бьют сильнее']],
+ 'Crystal Maiden':[['Arctic Coat','Freezing Field с 1-го уровня, +1 уровень, поле можно двигать'],['Frosty Locket','Crystal Nova на всю карту, союзники внутри получают барьер'],['Chilling Cane','Режим: заклинания дороже по мане, но бьют сильнее. В тихом патче ослаблен']],
  'Gyrocopter':[['Wingman’s Badge','Call Down с 1-го уровня, с напарниками'],['Aviator’s Radio','Попадания Homing Missile вызывают мини-Call Down'],['Rocket Rig / Napalm Array','Barrage работает как турель']],
  'Dark Seer':[['Pocket Mirror','Wall of Replica с 1-го уровня'],['Damathryx’ Belt','Под Surge союзники лечатся от пройденной дистанции'],['Ishkafel’s Kaleidoscope','Сильный контроль через Ion Shell']],
  'Kunkka':[['Captain’s Wheel','Ghostship с 1-го уровня, на месте крушения бьёт Torrent'],['Claddish Cutlass','2 заряда Tidebringer, каждый задетый враг даёт скорость и урон'],['Tiny Boat','Мини-корабли из Torrent']],
@@ -47,14 +47,14 @@ const SOUV={ // личные сувениры героя: [название, ч�
  'Sniper':[['Drum Magazine','Во время Take Aim каждая атака разгоняет скорость атаки'],['Flak Bombs','Убитые под Shrapnel взрываются и станят']],
  'Mars':[['Colosseum','Двойная арена с копьями'],['Boomstick','Spear of Mars взрывается в конце и отбрасывает']],
  'Muerta':[['Deadeye Flintlocks','Выстрелы рикошетят как Dead Shot (нужен выученный Dead Shot)']],
- 'Snapfire':[['Autocannon','Во время ульты сам стреляет Scatterblast'],['Dragon Shells','2 заряда Scatterblast, враги горят в магме']],
- 'Techies':[['Cluster Charge','Sticky Bomb выпускает ещё 2 бомбы'],['Bombastic Ordnance','Мины с 1-го уровня и прыжок к ним']],
+ 'Snapfire':[['Autocannon','Во время ульты сам стреляет Scatterblast'],['Dragon Shells','2 заряда Scatterblast, враги горят в магме'],['Spread Shooter','Атаки Lil’ Shredder бьют ещё по 2 целям'],['Sugarsnaps','Только с ним Firesnap Cookie лечит — сама печенька не лечит']],
+ 'Techies':[['Cluster Charge','Sticky Bomb выпускает ещё 2 бомбы'],['Bombastic Ordnance','Мины с 1-го уровня и прыжок к ним'],['Spare Coil','Взрыв Reactive Tazer шире, заряд бьёт врагов рядом раз в секунду (переделан в тихом патче)']],
  'Invoker':[['Buluphont’s Aureal Halo','Deafening Blast во все стороны'],['Gaster’s Focusing Lens','Alacrity дольше, атаки союзников пускают огненные шары']],
  'Keeper of the Light':[['Celestial Saddle','Illuminate накладывает Solar Bind']],
  'Oracle':[['Fatespinner’s Threads','Урон, отменённый Fate’s Edict, отражается'],['Flameweaver’s Spark','Каждый скилл дополнительно кастует Purifying Flames']],
  'Dazzle':[['Dezun Charm','Shadow Wave вешает физический барьер'],['Gravedigger’s Cloak','Под Shallow Grave лечишься за каждого убитого крипа']],
  'Arc Warden':[['Attunement Core','Двойник без штрафов и на 6 с дольше'],['Double Bubble','2 заряда Magnetic Field, бонусы складываются']],
- 'Kez':[['Adept’s Talon','Парирование любого урона, 50% вампиризма с парирований']],
+ 'Kez':[['Adept’s Talon','Парирование любого урона, 50% вампиризма с парирований'],['Shadowhawk’s Charm','Дольше невидимость и больше сброс перезарядки (усилен в тихом патче)']],
  'Spirit Breaker':[['Frenzied Whistle','Charge сам перезапускается на дальнего врага, до 2 раз'],['Heavy Dice','Шанс повторного баша по той же цели']],
  'Troll Warlord':[['Berserker’s Kit','Whirling Axes всегда с эффектами Berserker’s Rage']],
  'Ursa':[['Bear Scout’s Sash','Fury Swipes призывает 3 неуязвимых медведей'],['Dirty Claws','Earthshock вешает заряды Fury Swipes']],
@@ -87,7 +87,7 @@ const BUILDS={
 };
 // сувениры с объяснением: [название, вердикт take/maybe/skip, почему]
 const SOUVX={
- 'Sniper':[['Drum Magazine','take','Старт для Take Aim и Headshot: скорость атаки растёт, пока активен Take Aim.'],['Training Scope','take','Только под Assassinate: капитаны навсегда усиливают выстрел.'],['Sawed-off Barrel','maybe','Под Headshot — веер с гарантированным хедшотом.'],['Flak Bombs','maybe','Старт слабейшего билда. Лучше вторым сувениром.'],['Gatling Core','maybe','Окупается, только если можешь стоять на месте.']],
+ 'Sniper':[['Drum Magazine','take','Старт для Take Aim и Headshot: скорость атаки растёт, пока активен Take Aim.'],['Training Scope','maybe','Только под Assassinate. После тихого патча слабее: +30 урона Assassinate за капитана (было +50), примочка 20/30 (было 25/50).'],['Sawed-off Barrel','maybe','Под Headshot — веер с гарантированным хедшотом.'],['Flak Bombs','maybe','Старт слабейшего билда. Лучше вторым сувениром.'],['Gatling Core','maybe','Окупается, только если можешь стоять на месте.']],
  'Gyrocopter':[['Napalm Array','take','Под Flak Cannon — горящий след от первых выстрелов.'],['Old Pebble','take','Взятый рано, к концу даёт около +240 урона. Минус к скорости атаки терпимый.'],['Jaw of the Vile','take','Вампиризм и вечное HP за убийства — закрывает хрупкость.'],['Nightsilver Glaive','take','Глефы отскакивают 3 раза — чистка пачек.'],['Olympian Gauntlets','skip','Считается от интеллекта и маны — Гиро это не нужно.'],['Staff of the Scion','skip','Тоже от интеллекта.'],['Lightning General’s Hat','skip','Урон от маны — у Гиро её мало.']],
  'Lina':[['Smoldering Soul','take','Старт Fiery Soul: атаки поджигают по стакам.'],['Splintered Bolt','take','Старт лучшего билда: две Laguna по самым толстым.'],['Brightest Core','maybe','Под Light Strike Array, но билд слабый.'],['Staff of the Scion','take','Лине подходит — интеллект основной.'],['Frostburn Skull','maybe','Неплохой второй: замедление и урон по времени.']],
  'Muerta':[['Veilwalker’s Shroud','take','Старт трёх билдов: ульта с 1-го уровня и полёт.'],['Deadeye Flintlocks','maybe','Только если выучен Dead Shot.'],['Restless Stage','maybe','Нужна The Calling — а этот билд худший.'],['Revenant Charm','skip','Тоже под The Calling.'],['Olympian Gauntlets','take','Частый второй сувенир у Муэрты (интеллект основной).']],
@@ -95,12 +95,13 @@ const SOUVX={
  'Dark Seer':[['Ishkafel’s Kaleidoscope','take','Старт Ion Shell — шелл на земле.'],['Pocket Mirror','take','Универсальный старт: стена с 1-го уровня.'],['Damathryx’ Belt','maybe','Под Surge — лечение от бега.'],['Quantum Knuckles','maybe','Только под Vacuum.']],
  'Venomancer':[['Serpent Locket','take','Старт лучшего билда (Snakekiss).'],['Spiteblood Gland','take','Старт Noxious Plague — ульта с 1-го уровня.'],['Miasma Fang','maybe','Под Venomous Gale.'],['Nesting Urn','skip','Под Plague Ward — худший билд.']],
  'Kunkka':[['Claddish Cutlass','take','Главный выбор по гайдам: 2 заряда Tidebringer.'],['Captain’s Wheel','take','Старт мета-билда Ghostship.'],['Tiny Boat','maybe','Если нет Cutlass — под Torrent.'],['Sea Legs','maybe','Под Torrent вместе с Tiny Boat.'],['Old Pebble','take','К Tidebringer: минус к скорости атаки не мешает.']],
- 'Largo':[['Stomping Metronome','take','Старт во всех билдах Ларго.'],['Swan Song Score','maybe','Под Croak of Genius.'],['Bottomless Gullet','maybe','Работает в паре с Frogling Flippers.'],['Frogling Flippers','maybe','Пара к Bottomless Gullet.']],
+ 'Largo':[['Stomping Metronome','take','Старт во всех билдах Ларго.'],['Swan Song Score','maybe','Под Croak of Genius.'],['Bottomless Gullet','take','Catchy Lick тянет всю толпу раз в 7 с, а с этим сувениром каждый добитый языком даёт силу навсегда и барьер.'],['Frogling Flippers','maybe','Пара к Bottomless Gullet.']],
  'Marci':[['Tempest Wraps','take','Старт Unleash.'],['Royal Escort Sash','take','Старт Bodyguard: аура на всю пати.'],['Springstep Boots','maybe','Тоже под Unleash.'],['Old Pebble','maybe','Вторым: базовый урон.'],['Jaw of the Vile','maybe','Вторым: вампиризм.']],
- 'Kez':[['Resonant Uchigatana','take','Старт лучшего билда (Falcon Rush).'],['Kraw’s Old Faithful','maybe','Если не хватает живучести.']],
+ 'Kez':[['Resonant Uchigatana','take','Старт лучшего билда (Falcon Rush).'],['Shadowhawk’s Charm','maybe','После тихого патча сильнее: дольше невидимость, больше сброс перезарядки.'],['Kraw’s Old Faithful','maybe','Если не хватает живучести.']],
  'Void Spirit':[['Aether Echoes','take','Старт лучшего билда. Нужен выученный Aether Remnant.'],['Dimensional Blade','maybe','Популярный, но Astral Step — слабейший билд.'],['Reverberating Gloves','maybe','Бери с примочками на барьер.']],
- 'Techies':[['Bombastic Ordnance','take','Старт Proximity Mines.'],['Cluster Charge','take','Старт Sticky Bomb.'],['Spare Coil','maybe','Хорош вторым в билде мин.']],
- 'Crystal Maiden':[['Arctic Coat','take','Если Помятыш предложил — бери первым.'],['Frosty Locket','maybe','Хорошая замена под Crystal Nova.'],['Voodoo Staff','maybe','Death Ward на ульту — хорошая замена.']],
+ 'Techies':[['Bombastic Ordnance','take','Старт Proximity Mines.'],['Cluster Charge','take','Старт Sticky Bomb.'],['Spare Coil','maybe','Переделан: взрыв Reactive Tazer шире, заряд бьёт врагов рядом раз в секунду. Хорош вторым в билде мин.']],
+ 'Snapfire':[['Spread Shooter','take','Атаки Lil’ Shredder бьют ещё по 2 целям — после усиления Шреддера это главный сувенир.'],['Dragon Shells','take','2 заряда Scatterblast — основного урона по толпе.'],['Autocannon','maybe','Под Mortimer Kisses: во время ульты сам стреляет Scatterblast.'],['Sugarsnaps','maybe','Нужен, если хочешь лечить Firesnap Cookie: без него печенька не лечит.']],
+ 'Crystal Maiden':[['Arctic Coat','take','Если Помятыш предложил — бери первым.'],['Frosty Locket','maybe','Хорошая замена под Crystal Nova.'],['Chilling Cane','skip','Ослаблен в тихом патче.'],['Voodoo Staff','maybe','Death Ward на ульту — хорошая замена.']],
  'Hoodwink':[['Conifer Caltrops','take','Старт лучшего билда (Scurry).'],['Seed Repeater','take','Старт самого популярного (Acorn Shot).'],['Bandit’s Net','maybe','Под Bushwhack.'],['Squirrel Scope','skip','Старт худшего билда.']]
 };
 const SOUV_ALL=[['Crella’s Crozier','skip','Ауры и кража скорости рассчитаны на героев — на врагов режима могут не работать.'],['Olympian Gauntlets / Staff of the Scion / Lightning General’s Hat','maybe','Считаются от интеллекта и маны. Магам — да, героям с атакой — мимо.'],['Old Pebble','maybe','Растёт каждый раунд: броня и урон, но минус к скорости атаки. Брать рано.']];
@@ -161,7 +162,7 @@ const ACH=[
 const STYLE={'Физ':'#ff8a5c','Маг':'#8b7bff','Поддержка':'#3ee08a','Танк':'#ffc857'};
 const GUESTS=[ // [имя, когда, цена, что делает, совет, вердикт]
  ['Помятыш · старт','Парадная, до 1-го раунда','бесплатно','Выбор 1 сувенира из 3: один под твоего героя, два общих.','Бери тот, что усиливает твою главную способность. С Шута встречаются «жуткие» примочки с минусами — читай описание.','take'],
- ['Помятыш · после боссов','Вместо лавки после 4-го и 9-го раунда','бесплатно','Сувенир, примочка на сувенир (редкая, позже легендарная) или обмен сувенира.','Сувенир один — бери примочку на него. Несколько — примочка ляжет на случайный.','take'],
+ ['Помятыш · после боссов','Вместо лавки после 4-го и 9-го раунда','бесплатно','Обмен: отдаёшь свой сувенир — получаешь примочку на его способность (редкая, позже легендарная). Отдаёшь любой другой — получаешь новый сувенир на выбор из 3.','Отдавай сувенир главного скилла, если примочка на него сильная (у Snapfire, например, −20/−30% к перезарядке Scatterblast в ульте). Новый сувенир бери, только если текущие не под твой билд.','take'],
  ['Проносчик','Середина забега','1200','Забирает предмет и через 3 раунда возвращает со всеми пустыми гнёздами заполненными.','Отдавай предмет с пустыми гнёздами, без которого протянешь 3 раунда.','take'],
  ['Ковщик','Середина забега','1200','Перековывает все примочки предмета под одну способность.','Неси предмет, где примочки «раскиданы» по разным скиллам, выбирай главный.','take'],
  ['Дитто','Середина забега','1600','Копирует одну случайную примочку предмета.','Лучше после Ковщика — тогда копия точно ляжет на главный скилл.','maybe'],
@@ -191,7 +192,8 @@ const ECON=[
  'Замена витрины: 75 → 95 → 125 → 165 → 215 золота, цена не сбрасывается весь забег.',
  'Потолок цен в лавке: 1000 → 2000 → 3000 → 4000 → 6000 → 10000 по ходу забега. Дорогое — собирай по частям.',
  'Закреплённые предметы и их примочки переходят в следующую лавку и переживают замену витрины.',
- 'С Джокера перезарядки между раундами не сбрасываются.'
+ 'С Джокера перезарядки между раундами не сбрасываются.',
+ 'После тихого патча за победы в «Балагане» дают замены в лавке сладостей, а матчи режима засчитываются в камни ясновидения у Оракула.'
 ];
 const DIFF=[['Клоун','Clown','500','100%'],['Джокер','Joker','600','95%'],['Шут','Jester','700','90%'],['Арлекин','Harlequin','800','85%'],['Король-кукловод','Puppet King','800','80%'],['Безумие','Insanity','800','75%']];
 const BOSS=[['Раунд 4 · один из трёх','Автоматон Пагны, автоматон Тайдхантера, автоматон Лайфстилера'],['Раунд 9 · один из трёх','Автоматон Лича, автоматон Свена, автоматон Морфлинга'],['Раунды 14–15','Кольяччи, Король-кукловод — финал и «Бис» во второй форме']];
@@ -209,11 +211,64 @@ const TREE=[ // ветка, [название, эффект, цена]×8
 const PRESETS={ // порядок веток (0 Мощь,1 Ресурсы,2 Атака,3 Заклинания,4 Выживание,5 Лавка,6 Скидки,7 Везение) — по раскладкам игроков: сначала жизни, потом атрибуты, потом урон
  'Атакующий':[1,1,1,1,0,0,0,0,2,2,2,2,2,1,1,1,1,0,0,2,2,2,0,0,4,4,4,4,6,6,6,6,5,5,5,5,4,4,4,4,6,6,6,6,5,5,5,5,7,7,7],
  'Кастер':   [1,1,1,1,0,0,0,0,3,3,3,3,3,1,1,1,1,0,0,3,3,3,0,0,4,4,4,4,6,6,6,6,5,5,5,5,4,4,4,4,6,6,6,6,5,5,5,5,7,7,7],
- 'Выживание':[1,1,1,1,0,0,0,0,4,4,4,4,1,1,1,1,4,4,4,4,0,0,6,6,6,6,0,0,2,2,2,3,3,3,5,5,5,5,6,6,6,6,7,7,7]
+ 'Выживание':[1,1,1,1,0,0,0,0,4,4,4,4,1,1,1,1,4,4,4,4,0,0,6,6,6,6,0,0,2,2,2,3,3,3,5,5,5,5,6,6,6,6,7,7,7],
+ // раскладка топ-гайда для Ларго на 80 очков: Мощь, Ресурсы, Выживание, Лавка до конца, Скидки 4, Везение 2
+ 'Саппорт/танк':[1,1,1,1,0,0,0,0,4,4,4,4,5,5,5,5,1,1,1,1,0,0,0,0,4,4,4,4,5,5,5,5,6,6,6,6,7,7]
 };
 function autoPlan(name,budget){const p=[0,0,0,0,0,0,0,0];let left=budget;
   const take=r=>{if(p[r]>=8)return false;const c=TREE[r][1][p[r]][2];if(c>left)return false;p[r]++;left-=c;return true};
   PRESETS[name].forEach(take);let more=true;while(more&&left>0){more=false;for(let r=0;r<8;r++)if(take(r))more=true}return p}
+// тихий патч «Балагана» (5–6 дек): [герой или '', +/−/~, коротко, подробности]
+const PATCH=[
+ ['Snapfire','+','Lil’ Shredder: больше выстрелов, больше урона, меньше перезарядка',''],
+ ['Snapfire','+','Mortimer Kisses можно кидать вплотную',''],
+ ['Void Spirit','+','Aether Remnant бьёт сильнее и тянет врагов всё время притяжения',''],
+ ['Void Spirit','+','Resonant Pulse бьёт сильнее',''],
+ ['Void Spirit','~','Скипетр: вместо безмолвия пульс вешает метку Astral Step на всех задетых',''],
+ ['Void Spirit','+','Astral Step быстрее восстанавливает заряды',''],
+ ['Void Spirit','+','Примочка Reverberating Gloves сильнее',''],
+ ['Marci','+','Dispose бьёт сильнее',''],
+ ['Marci','+','Примочки на Dispose сильнее',''],
+ ['Lina','+','Laguna Blade бьёт сильнее и чаще',''],
+ ['Kez','+','Shadowhawk’s Charm сильнее: дольше невидимость и больше сброс перезарядки',''],
+ ['Kez','+','Примочка Admiral’s Cutlass выпадает уже с редкой ступени и сильнее',''],
+ ['Sniper','−','Training Scope даёт меньше урона ульте за каждого убитого капитана','+30 урона Assassinate за капитана (было +50), примочка 20/30 (было 25/50).'],
+ ['Crystal Maiden','−','Chilling Cane слабее',''],
+ ['Crystal Maiden','−','Примочки на Frostbite и Freezing Field слабее',''],
+ ['Crystal Maiden','+','Примочка на урон Crystal Nova чуть сильнее на младших ступенях',''],
+ ['Techies','~','Spare Coil переделали: взрыв Reactive Tazer шире, заряд бьёт врагов рядом раз в секунду',''],
+ ['Gyrocopter','~','В запасных сувенирах вместо Yurnero’s Katana теперь Nothl Spear',''],
+ ['','+','Keen Beacon: турели живут дольше',''],
+ ['','−','Примочка Unicycle на скорость вдвое слабее',''],
+ ['','~','Примочку Explosive Boots переделали на частоту мин',''],
+ ['','~','Примочки «+сила активки» и «+заряд» выпадают только на предметы с активной способностью',''],
+ ['','~','Враги: короче оглушения у гигантских клоунов, гига-лягушки и щупалец',''],
+ ['','+','За победы в «Балагане» дают замены в лавке сладостей',''],
+ ['','+','Матчи в «Балагане» засчитываются в камни ясновидения у Оракула','']
+];
+const PSIGN={'+':['▲','#3ee08a'],'−':['▼','#ff5d7a'],'~':['◆','#ffc857']};
+// «качай первым» по гайдам: [скилл, почему, порядок трёх скиллов]
+const SKILL={
+ 'Largo':['Catchy Lick','КД до 7 с: тянет цель, всех на пути бьёт на 80% урона и тащит следом. С Bottomless Gullet каждый добитый даёт силу навсегда.',[]],
+ 'Snapfire':['Scatterblast','Конус на 100–280 урона, КД 8–17 с — основной урон по толпе.',['Scatterblast','Lil’ Shredder','Firesnap Cookie']]
+};
+// примочки героя по ступеням: [способность, что усиливает, [4 ступени]]
+const PRIM={
+ 'Snapfire':[['Scatterblast','урон',['+90','+135','+180','+225']],['Mortimer Kisses','число снарядов',['+1','+2','+3','+4']],['Mortimer Kisses','урон',['+80','+120','+160','+200']],['Lil’ Shredder','усиленные атаки',['+1','+2','+3','+4']]]
+};
+const PCOL=['#3ee08a','#5aa8ff','#ff5dc8','#ffc857'];
+function patchHTML(name){
+  const L=name?PATCH.filter(x=>x[0]===name):PATCH;if(!L.length)return '';
+  const row=x=>`<li style="border-left:3px solid ${PSIGN[x[1]][1]}"><span style="color:${PSIGN[x[1]][1]};font-weight:900">${PSIGN[x[1]][0]}</span> ${esc(x[2])}${x[3]?`<div class="note" style="margin-top:3px">${esc(x[3])}</div>`:''}</li>`;
+  if(name)return `<h2 style="margin-top:12px">🩹 В тихом патче</h2><ul class="lst">${L.map(row).join('')}</ul>`;
+  const grp=[['Усилили',x=>x[0]&&x[1]==='+'],['Ослабили',x=>x[0]&&x[1]==='−'],['Изменили',x=>x[0]&&x[1]==='~'],['Для всех',x=>!x[0]]];
+  return grp.map(([t,f])=>{const g=L.filter(f);if(!g.length)return '';const heroes=[...new Set(g.map(x=>x[0]))];
+    return `<div class="note" style="margin:10px 0 6px;font-weight:800;text-transform:uppercase;letter-spacing:.05em">${t}</div>`+heroes.map(hn=>`${hn?`<div class="ptk" data-ph="${esc(hn)}" style="display:flex;align-items:center;gap:8px;margin:8px 0 4px;cursor:pointer">${(()=>{const h=H.find(z=>z[0]===hn);return h?`<img src="${heroImg(h[1])}" alt="" style="width:44px;border-radius:6px">`:''})()}<b style="font-size:14px">${esc(hn)}</b><span class="mut small">›</span></div>`:''}<ul class="lst">${g.filter(x=>x[0]===hn).map(row).join('')}</ul>`).join('')}).join('');
+}
+function skillHTML(name){const k=SKILL[name];if(!k)return '';
+  return `<h2 style="margin-top:12px">📘 Прокачка</h2><div class="sv"><span class="note" style="margin:0;text-transform:uppercase;font-weight:800">Качай первым</span><b>${esc(k[0])}</b>${esc(k[1])}${k[2].length?`<div class="note">Порядок: ${k[2].map((x,i)=>`${i+1}. ${esc(x)}`).join(' → ')}. Ульта — на 6, 12 и 18 уровнях, врождённая способность работает с 1-го.</div>`:'<div class="note">Ульта — на 6, 12 и 18 уровнях.</div>'}</div>`}
+function primHTML(name){const P=PRIM[name];if(!P)return '';
+  return `<h2 style="margin-top:12px">🔩 Примочки героя</h2>${P.map(x=>`<div class="sv"><b>${esc(x[0])}</b><span class="mut small">${esc(x[1])}</span><div style="display:flex;gap:4px;margin-top:5px">${x[2].map((v,i)=>`<span class="tag" style="color:${PCOL[i]}">${esc(v)}</span>`).join('')}</div></div>`).join('')}<p class="note">Значения по ступеням редкости примочки — от обычной до легендарной.</p>`}
 const SOON=new Set(['Invoker','Ursa','Dazzle','Spirit Breaker','Arc Warden','Oracle','Keeper of the Light','Windranger','Mars']);
 const cost=(r,n)=>TREE[r][1].slice(0,n).reduce((a,x)=>a+x[2],0);
 const cogs=n=>20*n+n*(n-1);
@@ -315,21 +370,24 @@ function treeHTML(){
   <div class="tbar"><span class="pts${used>budget?' over':''}">${used}/${budget}</span><span class="small mut">очков${used>budget?' — больше бюджета':''} · ${used} очк. стоят ${cogs(used).toLocaleString('ru-RU')} шестерёнок</span></div>
   <div class="tbar">${[6,12,24,40,80].map(b=>`<button class="pbtn${b===budget?' on':''}" data-b="${b}">${b}</button>`).join('')}</div>
   <div class="tbar">${Object.keys(PRESETS).map(k=>`<button class="pbtn${k===preset&&!plan?' on':''}" data-p="${k}">${k}</button>`).join('')}<button class="pbtn" data-clr="1">Сброс</button></div>
-  <p class="note">Пресеты — по раскладкам сильных игроков: сначала Ресурсы до доп. жизни, потом Мощь, потом Атака или Заклинания под твоего героя. Перераспределить очки в игре можно в любой момент.</p>`;
+  <p class="note">Пресеты — по раскладкам сильных игроков: сначала Ресурсы до доп. жизни, потом Мощь, потом Атака или Заклинания под твоего героя. «Саппорт/танк» на 80 очков: Мощь, Ресурсы, Выживание и Лавка до конца, Скидки 4, Везение 2 — так качают Ларго. Перераспределить очки в игре можно в любой момент.</p>`;
 }
 function render(){
   const box=document.getElementById('t-event');if(!box)return;
   box.innerHTML=`<style>${css}</style><div class="bal">
   <div class="hero-hd"><span>ТЁМНЫЙ КАРНАВАЛ · АКТ II</span><b>Балаган безумия</b><span style="color:var(--mut);font-weight:600">Кооп на 4 · 15 раундов · финал — Кольяччи</span></div>
-  <div class="chips">${[['b-tier','Тир-лист'],['b-ach','Достижения'],['b-rel','Реликвии'],['b-gst','Закулисье'],['b-tree','Улучшения'],['b-side','Бонус-раунды'],['b-econ','Экономика'],['b-boss','Боссы']].map(x=>`<span class="chip" data-go="${x[0]}" style="cursor:pointer">${x[1]}</span>`).join('')}</div>
+  <div class="chips">${[['b-patch','Патч'],['b-tier','Тир-лист'],['b-ach','Достижения'],['b-rel','Реликвии'],['b-gst','Закулисье'],['b-tree','Улучшения'],['b-side','Бонус-раунды'],['b-econ','Экономика'],['b-boss','Боссы']].map(x=>`<span class="chip" data-go="${x[0]}" style="cursor:pointer">${x[1]}</span>`).join('')}</div>
   <h2>📊 Мета сейчас</h2>
   <ul class="lst">
+   <li><b>Свежее</b>Вышел тихий патч: усилили Snapfire, Void Spirit, Marci, Lina и Kez, ослабили Sniper и Crystal Maiden. Подробности ниже.</li>
    <li><b>Самые сильные</b>Largo (60,6% побед), Legion Commander (52,5%), Venomancer (51,8%). У Ларго ещё и меньше всех смертей за забег.</li>
    <li><b>Самые популярные — не самые сильные</b>Gyrocopter и Lina берут чаще всех, но их винрейт около среднего (49% и 47%).</li>
    <li><b>Лучше не брать</b>Void Spirit (39,8%), Techies (40,9%), Kez (42,5%). Из бесплатных слабее всех Crystal Maiden (43%).</li>
    <li><b>На что тратить шестерёнки</b>Первые 100 — на Largo или Muerta. Первое улучшение — доп. жизнь в ветке «Ресурсы».</li>
    <li><b>Что собирают победители</b>Aghanim’s Scepter и Daedalus есть у трети игроков к концу забега. Самые популярные примочки — «+25% к другим примочкам предмета» и «+25% к статам предмета».</li>
   </ul>
+  <h2 id="b-patch">🩹 Тихий патч</h2><p class="note" style="margin:-4px 0 4px">Valve без анонса поменяла баланс режима. Нажми на героя — откроется его карточка.</p><div id="patch">${patchHTML()}</div>
+  <p class="note">Тир-лист пока по статистике до патча: Snapfire, Void Spirit, Marci, Lina и Kez теперь сильнее, Sniper и Crystal Maiden — слабее. Пересчитаем, когда наберутся новые забеги.</p>
   <h2 id="b-tier">🏆 Тир-лист героев</h2>
   <div class="seg2"><button data-m="solo" class="${mode==='solo'?'on':''}">Соло</button><button data-m="party" class="${mode==='party'?'on':''}">Пати</button></div>
   <p class="note" style="margin:0 0 10px">По реальной статистике ~36 000 забегов (винрейт = победа над Кольяччи) и оценкам игроков. Цифра на плитке — винрейт. Соло/пати отличаются для героев, которым нужна команда. Нажми на героя.</p>
@@ -345,7 +403,7 @@ function render(){
   <h2>💀 Сложности</h2><div class="card" style="padding:6px 10px"><table class="dtab"><tr><th>Уровень</th><th>Жизнь в лавке</th><th>Перенос золота</th></tr>${DIFF.map(d=>`<tr><td><b>${d[0]}</b> <span class="mut small">${d[1]}</span></td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('')}</table></div>
   <p class="note">Победа над Кольяччи открывает следующую сложность. Курьер Cosmic Chaos Baby Roshan — за победу на Арлекине и выше.</p>
   <h2 id="b-boss">👹 Боссы</h2><ul class="lst">${BOSS.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ul>
-  <p class="note" style="margin-top:14px">Статистика: statsdota.com (36 665 забегов, 4 дек), battlepass.ru (сложность «Шут», ~14,5 тыс. забегов, 5 дек) — билды, реликвии; достижения — esports.ru, cyber.sports.ru. Механики — разборы по файлам игры (battlepass.ru, teamsmurf.com). Обновлено 6 декабря.</p>
+  <p class="note" style="margin-top:14px">Статистика: statsdota.com (36 665 забегов, 4 дек), battlepass.ru (сложность «Шут», ~14,5 тыс. забегов, 5 дек) — билды, реликвии; достижения — esports.ru, cyber.sports.ru. Механики — разборы по файлам игры (battlepass.ru, teamsmurf.com). Тихий патч — по игре и обзорам игроков. Обновлено 6 декабря.</p>
   </div>`;
   bind(box);
 }
@@ -353,6 +411,7 @@ function bind(box){
   box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{haptic();mode=b.dataset.m;try{localStorage.setItem('wb_bal_mode',mode)}catch(e){};box.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));box.querySelector('#tiers').innerHTML=tierHTML();bindTiers(box)});
   box.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>{haptic();const e=document.getElementById(c.dataset.go);e&&e.scrollIntoView({behavior:'smooth',block:'start'})});
   bindTiers(box);bindTree(box);bindAch(box);bindRel(box);
+  box.querySelectorAll('[data-ph]').forEach(e=>e.onclick=()=>{haptic();openHero(e.dataset.ph)});
 }
 function bindAch(box){const a=box.querySelector('#achs');
   a.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{haptic();ACHD[e.dataset.a]=!ACHD[e.dataset.a];saveA();a.innerHTML=achHTML();bindAch(box)});
@@ -376,12 +435,14 @@ function openHero(name){
   <div class="chips"><span class="chip">${ATTR[h[2]]}</span><span class="chip">${esc(h[4])}</span><span class="chip">${SOON.has(h[0])?'Пока закрыт — откроется позже':h[3]?'Бесплатно':'100 шестерёнок'}</span>${h[6]!=='?'?`<span class="chip">Соло: ${h[6]} · Пати: ${h[7]}</span>`:''}</div>
   ${h[8]?`<div class="chips"><span class="chip" style="color:${h[8]>=50?'#3ee08a':h[8]<45?'#ff5d7a':'#ffc857'}">Винрейт ${String(h[8]).replace('.',',')}%</span><span class="chip">${h[9].toLocaleString('ru-RU')} забегов</span>${h[10]?`<span class="chip">Скилл билда: ${esc(h[10])}</span>`:''}</div>`:''}
   <p style="margin:12px 0">${esc(h[5])}</p>${h[10]?`<p class="note">Главный скилл — тот, в который большинство игроков вкладывает примочки и сувениры.</p>`:''}
+  ${patchHTML(name)}${skillHTML(name)}
   ${BUILDS[name]?`<h2 style="margin-top:6px">🛠 Билды</h2><div id="hb">${buildHTML(name,0)}</div>`:''}
   ${(()=>{const X=SOUVX[name]||[],seen=new Set(X.map(x=>x[0]));const rest=sv.filter(x=>!seen.has(x[0]));
    if(!X.length&&!rest.length)return '<p class="note">Личные сувениры этого героя добавим, как только соберём данные.</p>';
    return `<h2 style="margin-top:12px">🎁 Сувениры</h2>${X.map(x=>`<div class="sv"><b>${esc(x[0])} <span class="v" style="font-size:10.5px;padding:2px 7px;border-radius:6px;background:${VERD[x[1]][1]}22;color:${VERD[x[1]][1]}">${VERD[x[1]][0]}</span></b>${esc(x[2])}</div>`).join('')}${rest.map(x=>`<div class="sv"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}
    <h2 style="margin-top:12px;font-size:15px">Общие сувениры</h2>${SOUV_ALL.map(x=>`<div class="sv"><b>${esc(x[0])} <span class="v" style="font-size:10.5px;padding:2px 7px;border-radius:6px;background:${VERD[x[1]][1]}22;color:${VERD[x[1]][1]}">${VERD[x[1]][0]}</span></b>${esc(x[2])}</div>`).join('')}
-   <p class="note">Помятыш на старте предлагает 1 личный сувенир из 3 — бери стартовый сувенир своего билда.</p>`})()}
+   <p class="note">Помятыш на старте предлагает 1 личный сувенир из 3 — бери стартовый сувенир своего билда. После 4-го и 9-го раунда у него можно обменять свой сувенир на примочку к нему или любой другой — на новый сувенир.</p>`})()}
+  ${primHTML(name)}
   ${(()=>{const R=relicsFor(name);return R.length?`<h2 style="margin-top:12px">🎰 Реликвии в лавке (${R.length})</h2><div>${R.map(r=>`<span class="ic">${esc(r[0])} · ${r[1]}</span>`).join('')}</div>`:''})()}
   </div>`;
   s.onclick=e=>{if(e.target===s||e.target.closest('[data-x]'))s.remove()};document.body.appendChild(s);
