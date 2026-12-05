@@ -3130,6 +3130,9 @@ html.winter body::before{content:"";position:fixed;inset:0;pointer-events:none;z
 .wg circle{animation:wtw 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px currentColor)}
 @keyframes wtw{0%,100%{opacity:1}50%{opacity:.35}}
 /* снежная шапка на логотипе и главной кнопке */
+html.winter .logo .lg{animation:wfrost 3.2s ease-in-out infinite}
+@keyframes wfrost{0%,100%{filter:drop-shadow(0 0 3px #bfe6ffaa) drop-shadow(0 0 8px #7cc8ff55)}50%{filter:drop-shadow(0 0 5px #dff3ffdd) drop-shadow(0 0 14px #7cc8ff88)}}
+html[data-theme=light].winter .logo .lg{animation:none;filter:drop-shadow(0 0 4px #7cc8ffaa)}
 html.winter .btn:not(.alt){position:relative;overflow:visible}
 html.winter .btn:not(.alt)::after{content:"";position:absolute;left:8%;right:8%;top:-6px;height:10px;background:#fff;border-radius:10px 10px 6px 6px;box-shadow:0 0 8px #ffffffaa;clip-path:polygon(0 70%,6% 25%,18% 5%,32% 20%,45% 0,60% 15%,74% 0,88% 20%,96% 35%,100% 75%,90% 100%,80% 70%,66% 100%,52% 72%,38% 100%,24% 70%,10% 100%);pointer-events:none}
 /* морозные карточки */
@@ -3147,7 +3150,7 @@ html.winter .feat:hover,html.winter .card:hover{box-shadow:inset 0 1px 0 #ffffff
 html[data-theme=light].winter body::before{background:radial-gradient(80% 45% at 50% -8%,#a9dcff55,transparent 70%)}
 html[data-theme=light] .wbadge{color:#2c5a86;background:linear-gradient(90deg,#d8efff,#ffe1ef)}
 html[data-theme=light] .wsnow-t{background:#fff;color:#2c5a86}
-@media (prefers-reduced-motion:reduce){.wg circle{animation:none}}
+@media (prefers-reduced-motion:reduce){.wg circle,html.winter .logo .lg{animation:none}}
 </style>
 <canvas id="wsnow" aria-hidden="true"></canvas>
 <script>
