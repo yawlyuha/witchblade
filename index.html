@@ -3125,7 +3125,7 @@ html.winter{--ice:#bfe6ff;--ice2:#7cc8ff}
 /* мягкий холодный свет сверху */
 html.winter body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(80% 45% at 50% -8%,#7cc8ff26,transparent 70%),radial-gradient(40% 30% at 100% 0%,#bfe6ff14,transparent 70%)}
 /* гирлянда под шапкой */
-.wg{position:absolute;left:0;right:0;bottom:-15px;height:22px;pointer-events:none;overflow:visible}
+.wg{position:absolute;left:0;width:100%;bottom:-15px;height:22px;pointer-events:none;overflow:visible}
 .wg path{fill:none;stroke:#2a3350;stroke-width:1.4}
 .wg circle{animation:wtw 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px currentColor)}
 @keyframes wtw{0%,100%{opacity:1}50%{opacity:.35}}
@@ -3155,9 +3155,12 @@ html[data-theme=light] .wsnow-t{background:#fff;color:#2c5a86}
 <script>
 (()=>{const H=document.documentElement;H.classList.add('winter');
  // гирлянда
- const nav=document.querySelector('.nav');if(nav){const w=1600,n=34;let p='M0 4',c='';const cols=['#ff4fa0','#7cc8ff','#ffd166','#bfa9f2'];
-  for(let i=0;i<n;i++){const x=(i+.5)*w/n,y=12+((i%2)?3:0);p+=` Q${x-w/n/2} 14 ${x} ${y}`;c+=`<circle cx="${x}" cy="${y+4}" r="3.4" fill="${cols[i%4]}" style="color:${cols[i%4]};animation-delay:${(i%5)*.45}s"/>`}
-  nav.insertAdjacentHTML('beforeend',`<svg class="wg" viewBox="0 0 ${w} 22" preserveAspectRatio="none"><path d="${p}"/>${c}</svg>`)}
+ const nav=document.querySelector('.nav');if(nav){const cols=['#ff4fa0','#7cc8ff','#ffd166','#bfa9f2'];
+  const g=()=>{const w=Math.max(320,nav.clientWidth),n=Math.max(10,Math.round(w/47)),st=w/n;let p='M0 4',c='';
+   for(let i=0;i<n;i++){const x=(i+.5)*st,y=12+((i%2)?3:0);p+=` Q${x-st/2} 14 ${x} ${y}`;c+=`<circle cx="${x}" cy="${y+4}" r="3.4" fill="${cols[i%4]}" style="color:${cols[i%4]};animation-delay:${(i%5)*.45}s"/>`}
+   p+=` Q${w-st/4} 14 ${w} 4`;
+   nav.querySelector('.wg')?.remove();nav.insertAdjacentHTML('beforeend',`<svg class="wg" width="${w}" height="22" viewBox="0 0 ${w} 22"><path d="${p}"/>${c}</svg>`)};
+  g();let gt;addEventListener('resize',()=>{clearTimeout(gt);gt=setTimeout(g,150)})}
  // бейдж на главной
  const h1=document.querySelector('.tagline');if(h1)h1.insertAdjacentHTML('afterend','<div class="wbadge">❄ Зимний сезон · итоги 2026 уже готовы</div>');
  // сугроб над подвалом
