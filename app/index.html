@@ -132,9 +132,12 @@ const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&
 
 /* ---------- карточка игрока ---------- */
 async function playerHTML(id,{isMe}={}){
-  const [pr,rm,H]=await Promise.all([j(`${API}/players/${id}`),j(`${API}/players/${id}/recentMatches`),heroes()]);
+  const PJ=['match_id','player_slot','radiant_win','duration','game_mode','lobby_type','hero_id','start_time','kills','deaths','assists','gold_per_min'].map(f=>'project='+f).join('&');
+  const [pr,rm,H]=await Promise.all([j(`${API}/players/${id}`),j(`${API}/players/${id}/matches?limit=80&${PJ}`),heroes()]);
   if(!pr||!pr.profile)throw new Error('Профиль не найден или скрыт. В Доте включи «Общедоступная история матчей».');
-  const p=pr.profile,rk=rankInfo(pr),ms=(rm||[]).slice(0,20);
+  /* только рейтинговые и All Pick — без ивентов, турбо и кастомок */
+  const okMode=m=>m.lobby_type===7||m.game_mode===22||m.game_mode===1;
+  const p=pr.profile,rk=rankInfo(pr),ms=(rm||[]).filter(okMode).slice(0,20);
   const win=m=>(m.player_slot<128)===m.radiant_win;
   const w=ms.filter(win).length,n=ms.length;
   const avg=k=>n?ms.reduce((a,m)=>a+(m[k]||0),0)/n:0;
@@ -150,8 +153,8 @@ async function playerHTML(id,{isMe}={}){
       <div class="small mut">ID ${esc(id)}</div></div>
       ${isMe?'':`<button class="star" data-act="fav" title="В избранное">${fav?'★':'☆'}</button>`}</div>
     ${n?`<div class="stats"><div class="st"><b>${Math.round(w/n*100)}%</b><span>винрейт</span></div><div class="st"><b>${w}–${n-w}</b><span>W–L</span></div><div class="st"><b>${kda}</b><span>KDA</span></div><div class="st"><b>${Math.round(avg('gold_per_min'))}</b><span>GPM</span></div></div>
-    <div class="small mut" style="margin-top:8px">По последним ${n} ${plural(n,'игре','играм','играм')}</div>
-    ${top.length?`<div class="chips">${top.map(t=>`<span class="chip">${t}</span>`).join('')}</div>`:''}`:'<p class="mut">Нет недавних игр. Проверь, что в Доте включена «Общедоступная история матчей».</p>'}
+    <div class="small mut" style="margin-top:8px">По последним ${n} ${plural(n,'игре','играм','играм')} · рейтинг и All Pick</div>
+    ${top.length?`<div class="chips">${top.map(t=>`<span class="chip">${t}</span>`).join('')}</div>`:''}`:'<p class="mut">Нет недавних игр в рейтинге или All Pick. Если играл, проверь, что в Доте включена «Общедоступная история матчей».</p>'}
     <div class="row" style="margin-top:12px"><button class="btn" data-act="site">Итоги и карточка ↗</button>${isMe?'':'<button class="btn alt" data-act="setme">Это я</button>'}</div>
   </div>
   ${n?`<h2>Последние игры</h2><div class="ml">${ms.slice(0,10).map(m=>{const h=H[m.hero_id]||{name:'?',short:''};const W=win(m);
