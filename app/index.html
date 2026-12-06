@@ -79,6 +79,7 @@ input:focus{border-color:var(--pink)}
 </nav>
 
 <script src="compare.js"></script>
+<script src="proan.js"></script>
 <script src="balagan.js"></script>
 <script>
 const BOT_API='https://wb-bot.bubushny.workers.dev';
@@ -199,7 +200,7 @@ async function renderMe(){
       if(!id){$('#merr').textContent=r&&r.name?'По нику профиль сохранить нельзя — ник не уникален. Вставь Friend ID или ссылку.':'Не понял. Вставь Friend ID или ссылку на профиль.';return}
       ME=id;await store.set('me',ME);haptic('medium');renderMe()};return}
   box.innerHTML='<h2>Мой профиль</h2>'+loading();
-  try{const {html,info}=await playerHTML(ME,{isMe:true});if(cur!=='me')return;box.innerHTML='<h2>Мой профиль</h2>'+html+'<button class="btn alt" data-act="change" style="margin-top:14px">Сменить профиль</button>';bindPlayer(box,info,true)}
+  try{const {html,info}=await playerHTML(ME,{isMe:true});if(cur!=='me')return;box.innerHTML='<h2>Мой профиль</h2>'+html+'<div id="anslot"></div><button class="btn alt" data-act="change" style="margin-top:14px">Сменить профиль</button>';bindPlayer(box,info,true);if(window.renderAnBox)renderAnBox($('#anslot'),String(ME))}
   catch(e){box.innerHTML=`<h2>Мой профиль</h2><div class="card"><div class="err">${esc(e.message)}</div><div class="row" style="margin-top:10px"><button class="btn" id="retry">Повторить</button><button class="btn alt" data-act="change">Сменить профиль</button></div></div>`;$('#retry').onclick=renderMe;bindPlayer(box,{id:ME},true)}
 }
 async function openPlayer(id,hint){

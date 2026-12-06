@@ -2036,6 +2036,7 @@ document.getElementById('dreset').onclick=()=>{D.s={en:Array(5).fill(null),al:Ar
 const PAGES={profile:'Профиль',home:'Главная',wrapped:'Итоги года',draft:'Драфтер',compare:'Сравнение',analysis:'Разбор игры',roulette:'Рулетка'};
 let curPage=null;
 function route(){
+  {const am=decodeURIComponent(location.hash.slice(1)).match(/^an-(\d{6,12})-(\d{1,10})$/);if(am){history.replaceState(null,'','#analysis');route();AN.acc=am[2];setTimeout(()=>anLoadMatch(am[1],am[2]),80);return}}
   const h=decodeURIComponent(location.hash.slice(1)),pm=h.match(/^p-(\d{1,10}|demo)$/),el=h&&!PAGES[h]&&!pm?document.getElementById(h):null;
   const pg=pm?'profile':PAGES[h]?h:el&&el.closest('.page')?el.closest('.page').id.slice(2):'home';
   if(document.getElementById('app').classList.contains('on')||document.getElementById('cardview').classList.contains('on')){document.getElementById('app').classList.remove('on');document.getElementById('cardview').classList.remove('on');document.getElementById('story').innerHTML='';slides=[];document.body.classList.remove('lock')}
