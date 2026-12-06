@@ -337,16 +337,20 @@ async function anStatus(env, tgId) {
   const u = await anUser(env, tgId), now = nowS();
   return { enabled: true, acc: u && u.acc || null, can_change_at: u && u.acc ? (u.changed_at || 0) + ANC.LOCK : 0, trial_left: u ? u.trial_left : 0, trial_total: ANC.trial(env), trial_used: !!(u && u.trial_given), sub_until: u && u.sub_until > now ? u.sub_until : 0, notify: u ? !!u.notify : true, prices: { w: ANC.pw(env), m: ANC.pm(env) } };
 }
-async function anLink(env, tgId, acc) {
+async function anLink(env, tgId, acc, base) {
   acc = String(acc || '').trim();
   if (!/^\d{1,10}$/.test(acc)) return { error: 'Некорректный ID профиля.' };
   const u = await anUser(env, tgId), now = nowS();
   if (u && u.acc === acc) return anStatus(env, tgId);
   if (u && u.acc && now < (u.changed_at || 0) + ANC.LOCK) return { error: `Профиль для разборов можно сменить ${dateRu((u.changed_at || 0) + ANC.LOCK)}.` };
-  const b = await budget(env);
-  if (b.od >= ANC.cap(env)) return { error: 'Сегодня слишком много желающих. Попробуй завтра.' };
-  const latest = await latestGame(env, acc);
-  if (latest === undefined) return { error: 'Не получилось открыть историю игр. Проверь, что в Доте включена «Общедоступная история матчей», и попробуй ещё раз через пару минут.' };
+  let latest = base && /^\d{6,12}$/.test(String(base.id || '')) ? { id: Number(base.id), t: Number(base.t) || 0 } : undefined;
+  if (latest === undefined) {
+    const b = await budget(env);
+    if (b.od >= ANC.cap(env)) return { error: 'Сегодня слишком много желающих. Попробуй завтра.' };
+    try { latest = await latestGame(env, acc); } catch (e) { latest = String(e && e.message) === '429' ? 'busy' : undefined; }
+    if (latest === 'busy') return { error: 'OpenDota сейчас ограничила запросы с нашего сервера. Попробуй через 10–15 минут.' };
+    if (latest === undefined) return { error: 'Не получилось открыть историю игр. Проверь, что в Доте включена «Общедоступная история матчей», и попробуй ещё раз через пару минут.' };
+  }
   const usedAcc = await env.DB.prepare('SELECT tg FROM an_trials WHERE acc = ?1').bind(acc).first();
   const give = !(u && u.trial_given) && !usedAcc ? ANC.trial(env) : 0;
   const stmts = [];
@@ -435,7 +439,7 @@ async function anApi(env, path, body, user) {
   if (!ANC.on(env) || !env.DB) return { enabled: false };
   await anSchema(env);
   if (path === '/api/an/status') return anStatus(env, user.id);
-  if (path === '/api/an/link') return anLink(env, user.id, body.acc);
+  if (path === '/api/an/link') return anLink(env, user.id, body.acc, body.base);
   if (path === '/api/an/notify') { await env.DB.prepare('UPDATE an_users SET notify = ?2, next_check = 0 WHERE tg = ?1').bind(user.id, body.on ? 1 : 0).run(); return anStatus(env, user.id); }
   if (path === '/api/an/buy') { const link = await invoiceLink(env, user.id, body.kind === 'm' ? 'm' : 'w'); return link ? { link } : { error: 'Не получилось создать счёт' }; }
   return { error: 'unknown' };
@@ -510,7 +514,7 @@ export default {
       const body = await req.json().catch(() => ({}));
       const user = await checkInitData(env, body.initData);
       if (!user) return J({ error: 'bad initData' }, 401);
-      try { return J(await anApi(env, u.pathname, body, user)); } catch (e) { return J({ error: 'Сервер занят, попробуй через минуту.' }, 503); }
+      try { return J(await anApi(env, u.pathname, body, user)); } catch (e) { const why = String(e && (e.message || e)).slice(0, 200); ctx.waitUntil(Promise.all(String(env.ADMIN_IDS || '').split(/[\s,]+/).filter(Boolean).map(a => tg(env, 'sendMessage', { chat_id: a, text: `⚠️ Ошибка разборов (${u.pathname}) у ${user.id}: ${why}` })))); return J({ error: 'Ошибка сервера: ' + why }, 500); }
     }
 
     if (u.pathname === '/setup') {

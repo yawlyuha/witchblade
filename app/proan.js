@@ -23,6 +23,8 @@ function html(s,acc){
     <div class="tg"><span>Присылать разборы</span><button class="sw${s.notify?' on':''}" data-an="tog" aria-label="Присылать разборы"></button></div>
     <p class="small mut">Разбор приходит через 5–20 минут после игры — столько OpenDota получает данные.</p>`;
 }
+async function lastGame(acc){try{const ms=await j(`${API}/players/${acc}/matches?limit=5&project=match_id&project=start_time&project=game_mode&project=lobby_type`);
+  const m=(ms||[]).find(m=>m.lobby_type===7||m.game_mode===22||m.game_mode===1);return m?{id:m.match_id,t:m.start_time}:{id:'000000',t:0}}catch(e){return null}}
 window.renderAnBox=async function(box,acc){
   if(!TG||!TG.initData||!acc)return;
   const el=document.createElement('div');el.className='anb';el.hidden=true;box.appendChild(el);
@@ -30,7 +32,7 @@ window.renderAnBox=async function(box,acc){
   if(!s||!s.enabled)return el.remove();
   const draw=()=>{el.hidden=false;el.innerHTML=html(s,acc);
     el.querySelectorAll('[data-an="link"]').forEach(b=>b.onclick=async()=>{haptic('medium');b.disabled=true;b.textContent='Подключаем…';
-      try{const r=await call('/api/an/link',{acc});if(r.error){toast(r.error);b.disabled=false;b.textContent='Попробовать ещё раз';return}s=r;draw();toast('Готово! Разбор придёт после следующей игры')}catch(e){toast('Нет связи, попробуй ещё раз');b.disabled=false}});
+      try{const r=await call('/api/an/link',{acc,base:await lastGame(acc)});if(r.error){toast(r.error);b.disabled=false;b.textContent='Попробовать ещё раз';return}s=r;draw();toast('Готово! Разбор придёт после следующей игры')}catch(e){toast('Нет связи, попробуй ещё раз');b.disabled=false}});
     el.querySelectorAll('[data-an="tog"]').forEach(b=>b.onclick=async()=>{haptic();const r=await call('/api/an/notify',{on:!s.notify});if(!r.error){s=r;draw()}});
     el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{haptic();const r=await call('/api/an/buy',{kind:b.dataset.buy});
       if(!r.link){toast(r.error||'Не получилось');return}
