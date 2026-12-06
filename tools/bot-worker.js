@@ -343,14 +343,8 @@ async function anLink(env, tgId, acc, base) {
   const u = await anUser(env, tgId), now = nowS();
   if (u && u.acc === acc) return anStatus(env, tgId);
   if (u && u.acc && now < (u.changed_at || 0) + ANC.LOCK) return { error: `Профиль для разборов можно сменить ${dateRu((u.changed_at || 0) + ANC.LOCK)}.` };
-  let latest = base && /^\d{6,12}$/.test(String(base.id || '')) ? { id: Number(base.id), t: Number(base.t) || 0 } : undefined;
-  if (latest === undefined) {
-    const b = await budget(env);
-    if (b.od >= ANC.cap(env)) return { error: 'Сегодня слишком много желающих. Попробуй завтра.' };
-    try { latest = await latestGame(env, acc); } catch (e) { latest = String(e && e.message) === '429' ? 'busy' : undefined; }
-    if (latest === 'busy') return { error: 'OpenDota сейчас ограничила запросы с нашего сервера. Попробуй через 10–15 минут.' };
-    if (latest === undefined) return { error: 'Не получилось открыть историю игр. Проверь, что в Доте включена «Общедоступная история матчей», и попробуй ещё раз через пару минут.' };
-  }
+  // без запроса к OpenDota: игры раньше момента привязки отсекаются по времени в checkUser
+  const latest = base && /^\d{6,12}$/.test(String(base.id || '')) ? { id: Number(base.id), t: Number(base.t) || 0 } : null;
   const usedAcc = await env.DB.prepare('SELECT tg FROM an_trials WHERE acc = ?1').bind(acc).first();
   const give = !(u && u.trial_given) && !usedAcc ? ANC.trial(env) : 0;
   const stmts = [];
