@@ -43,7 +43,7 @@ input:focus{border-color:var(--pink)}
 .hero{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#0e1526;margin-bottom:6px}
 .hero img{width:56px;height:32px;border-radius:6px;object-fit:cover}.hero b{flex:1}.hero .wr{font-family:'Russo One';color:var(--win)}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0e1526f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
-.tabs button{flex:1;background:none;border:0;color:var(--mut);font:700 11px Manrope;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.tabs button{flex:1;min-width:0;background:none;border:0;color:var(--mut);font:700 10.5px Manrope;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
 .tabs button i{font-style:normal;font-size:20px;line-height:1}.tabs button.on{color:var(--pink2)}
 .gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 20%,#3a1b4f,#121a2c 65%);display:flex;align-items:center;justify-content:center;padding:24px}
 .gate .card{max-width:420px;text-align:center}.gate .big{font-size:52px;margin-bottom:6px}
@@ -66,16 +66,19 @@ input:focus{border-color:var(--pink)}
   <section id="t-fav" hidden></section>
   <section id="t-meta" hidden></section>
   <section id="t-event" hidden></section>
+  <section id="t-cmp" hidden></section>
   <section id="t-player" hidden></section>
 </div>
 <nav class="tabs" id="tabs">
   <button data-t="me" class="on"><i>👤</i>Профиль</button>
   <button data-t="search"><i>🔎</i>Поиск</button>
   <button data-t="fav"><i>⭐</i>Игроки</button>
+  <button data-t="cmp"><i>⚔️</i>Сравнить</button>
   <button data-t="meta"><i>📈</i>Мета</button>
   <button data-t="event"><i>🎪</i>Балаган</button>
 </nav>
 
+<script src="compare.js"></script>
 <script src="balagan.js"></script>
 <script>
 const BOT_API='https://wb-bot.bubushny.workers.dev';
@@ -156,6 +159,7 @@ async function playerHTML(id,{isMe}={}){
     <div class="small mut" style="margin-top:8px">По последним ${n} ${plural(n,'игре','играм','играм')} · рейтинг и All Pick</div>
     ${top.length?`<div class="chips">${top.map(t=>`<span class="chip">${t}</span>`).join('')}</div>`:''}`:'<p class="mut">Нет недавних игр в рейтинге или All Pick. Если играл, проверь, что в Доте включена «Общедоступная история матчей».</p>'}
     <div class="row" style="margin-top:12px"><button class="btn" data-act="site">Итоги и карточка ↗</button>${isMe?'':'<button class="btn alt" data-act="setme">Это я</button>'}</div>
+    ${isMe?'':'<button class="btn alt" data-act="cmp" style="margin-top:8px">⚔️ Сравнить со мной</button>'}
   </div>
   ${n?`<h2>Последние игры</h2><div class="ml">${ms.slice(0,10).map(m=>{const h=H[m.hero_id]||{name:'?',short:''};const W=win(m);
     return `<div class="m ${W?'w':''}"><img src="${h.short?heroImg(h.short):''}" alt=""><div class="h"><b>${esc(h.name)}</b><span>${ago(m.start_time)} · ${dur(m.duration)}</span></div><div class="k">${m.kills}/${m.deaths}/${m.assists}<small>${W?'Победа':'Поражение'}</small></div></div>`}).join('')}</div>`:''}`;
@@ -164,6 +168,7 @@ async function playerHTML(id,{isMe}={}){
 function bindPlayer(root,info,isMe){
   root.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const a=b.dataset.act;
     if(a==='site')openSite('#p-'+info.id);
+    if(a==='cmp'&&window.compareWith)window.compareWith(info.id);
     if(a==='fav'){await toggleFav(info);b.textContent=FAV.some(x=>x.id===info.id)?'★':'☆'}
     if(a==='setme'){ME=info.id;await store.set('me',ME);haptic('medium');toast('Сохранили как твой профиль');show('me')}
     if(a==='change'){ME=null;await store.set('me','');show('me')}});
@@ -173,12 +178,12 @@ const loading=t=>`<div class="load"><div class="spin"></div>${esc(t||'Загру
 /* ---------- вкладки ---------- */
 let cur='me',prev='me';
 function show(t){
-  ['me','search','fav','meta','event','player'].forEach(x=>$('#t-'+x).hidden=x!==t);
+  ['me','search','fav','meta','event','cmp','player'].forEach(x=>$('#t-'+x).hidden=x!==t);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(t==='player'&&b.dataset.t===prev)));
   if(t!=='player')prev=t;cur=t;
   if(TG&&TG.BackButton){t==='player'?TG.BackButton.show():TG.BackButton.hide()}
   window.scrollTo(0,0);
-  if(t==='me')renderMe();if(t==='fav')renderFav();if(t==='meta')renderMeta();if(t==='event'&&window.renderEvent)window.renderEvent();
+  if(t==='me')renderMe();if(t==='fav')renderFav();if(t==='meta')renderMeta();if(t==='event'&&window.renderEvent)window.renderEvent();if(t==='cmp'&&window.renderCompare)window.renderCompare();
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'/app/'+t,title:'app '+t})}catch(e){}
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{haptic();show(b.dataset.t)});
