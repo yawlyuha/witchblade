@@ -3173,7 +3173,7 @@ html[data-theme=light] .wsnow-t{background:#fff;color:#2c5a86}
  let on=true;try{on=localStorage.getItem('dw_snow')!=='0'}catch(e){}
  const tg=document.querySelector('.nav .wrap');let btn;if(tg){btn=document.createElement('button');btn.className='wsnow-t';btn.type='button';btn.title='Снег';btn.textContent='❄';btn.setAttribute('aria-pressed',on);tg.appendChild(btn)}
  // снег
- const cv=document.getElementById('wsnow'),x=cv.getContext('2d');let W,Hh,fl=[];
+ const cv=document.getElementById('wsnow'),x=cv.getContext('2d');{const st=document.querySelector('.site');if(st)st.appendChild(cv)}let W,Hh,fl=[];
  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const N=()=>Math.round(Math.min(120,innerWidth/(innerWidth<600?14:11)));
  function rs(){W=cv.width=innerWidth*devicePixelRatio;Hh=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';fl=Array.from({length:N()},mk)}
