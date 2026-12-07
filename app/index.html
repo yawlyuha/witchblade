@@ -78,6 +78,7 @@ input:focus{border-color:var(--pink)}
   <button data-t="event"><i>🎪</i>Балаган</button>
 </nav>
 
+<script src="../rankup.js"></script>
 <script src="compare.js"></script>
 <script src="balagan.js"></script>
 <script>
@@ -155,6 +156,7 @@ async function playerHTML(id,{isMe}={}){
       ${rk?`<div class="rk"><span class="medal"><img src="${rk.ico}" alt="">${rk.star?`<img src="${rk.star}" alt="">`:''}</span>${esc(rk.txt)}</div>`:'<div class="rk mut">Ранг скрыт</div>'}
       <div class="small mut">ID ${esc(id)}</div></div>
       ${isMe?'':`<button class="star" data-act="fav" title="В избранное">${fav?'★':'☆'}</button>`}</div>
+    <div class="rkslot" data-tier="${rk?esc(rk.txt):''}"></div>
     ${n?`<div class="stats"><div class="st"><b>${Math.round(w/n*100)}%</b><span>винрейт</span></div><div class="st"><b>${w}–${n-w}</b><span>W–L</span></div><div class="st"><b>${kda}</b><span>KDA</span></div><div class="st"><b>${Math.round(avg('gold_per_min'))}</b><span>GPM</span></div></div>
     <div class="small mut" style="margin-top:8px">По последним ${n} ${plural(n,'игре','играм','играм')} · рейтинг и All Pick</div>
     ${top.length?`<div class="chips">${top.map(t=>`<span class="chip">${t}</span>`).join('')}</div>`:''}`:'<p class="mut">Нет недавних игр в рейтинге или All Pick. Если играл, проверь, что в Доте включена «Общедоступная история матчей».</p>'}
@@ -166,6 +168,7 @@ async function playerHTML(id,{isMe}={}){
   return {html,info};
 }
 function bindPlayer(root,info,isMe){
+  {const sl=root.querySelector('.rkslot');if(sl&&window.RankUp&&!sl.firstChild)RankUp.mount(sl,{id:info.id,tierTxt:sl.dataset.tier||null,api:API})}
   root.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const a=b.dataset.act;
     if(a==='site')openSite('#p-'+info.id);
     if(a==='cmp'&&window.compareWith)window.compareWith(info.id);

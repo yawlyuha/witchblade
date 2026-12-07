@@ -1059,6 +1059,7 @@ html[data-theme=light] .wt{fill:#4f4866}html[data-theme=light] .wl{stroke:#d9c6e
 html[data-theme=light] .whub{background:radial-gradient(circle,#fff,#f6eefb 70%);box-shadow:0 0 0 3px #d9c6ef,0 0 24px #c3a6ec66}
 html[data-theme=light] .wptr{border-top-color:#e0559a;filter:drop-shadow(0 2px 6px #e0559a66)}
 </style>
+<script src="rankup.js"></script>
 </head>
 <body>
 <canvas id="bgfx" aria-hidden="true"></canvas>
@@ -2943,6 +2944,7 @@ function pfRender(){
     <div class="pf-bar"><div class="pchips2" role="tablist" aria-label="Период">${chips}</div><span class="small">Статистика ${esc(P.when)}</span></div>
     <div class="pf-tiles">${tiles.map(([v,l])=>`<div><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('')}</div>
     ${p==='all'?careerHTML(st):''}
+    <div id="pf-rankup"></div>
     <div class="pf-grid">
       <div class="panel pf-sec"><h3 class="rh">Любимые герои</h3>
         <div class="pf-heroes">${heroes.map((h,i)=>`<div class="pfh"><img src="${portrait(esc(h.short))}" alt="" onerror="this.style.visibility='hidden'"><div class="pfh-i"><b>${i+1}. ${esc(h.name)}</b><div class="pfh-bar"><i style="width:${h.wr.toFixed(0)}%" class="${h.wr>=52?'g':h.wr>=48?'m':'b'}"></i></div><span>${h.g} ${plural(h.g,'игра','игры','игр')} · винрейт ${h.wr.toFixed(0)}% · KDA ${h.kda}</span></div></div>`).join('')}</div>
@@ -2997,6 +2999,7 @@ function pfBind(st){
   const cm=root.querySelector('#pf-cmp');if(cm)cm.onclick=()=>{const mine=meId();location.hash='compare';
     setTimeout(()=>{const c1=document.getElementById('c1'),c2=document.getElementById('c2');if(mine===id){c1.value=id;c2.value='';c2.focus()}else{c1.value=mine||'';c2.value=id;(mine?document.querySelector('#cform button[type=submit]'):c1).focus()}},60)};
   root.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{location.hash='analysis';AN.acc=id;setTimeout(()=>anLoadMatch(b.dataset.an,id),60)});
+  if(window.RankUp&&id!=='demo'){const rk=rankInfo(D.profile);RankUp.mount(root.querySelector('#pf-rankup'),{id,tierTxt:rk?rk.txt:null})}
   bindTilt(root);
 }
 /* поиск профиля на главной */
