@@ -259,5 +259,14 @@
     "src": "https://dota2.ru/news/70796-v-moskve-projdet-lan-final-kubka-rossii-sbera-2026-po-dota-2/",
     "srcname": "dota2.ru",
     "preview": false
+  },
+  {
+    "id": "20261208-radiant-river-vision-blocker",
+    "created": "2026-12-08T19:31:47+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Valve тихо перерисовала кусочек карты 🌲👀</b>\nВ лесу у нижней реки на стороне Radiant (между второй и третьей вышкой) добавили два дерева, а блокер обзора оттуда убрали — его просто унесли за край карты.\nПравку внесли ещё в ночь на 4 декабря, а в патчноутах она всплыла только 7-го — как фикс зоны, которая зря резала обзор летающим юнитам.\nЗаметил это аналитик Team Spirit sikle: по его словам, теперь есть несколько точек, где вард даёт больше обзора, особенно если срубить одно из новых деревьев.\nСаппорты, уже нашли себе новую любимую точку? 😏",
+    "src": "https://cybersport.metaratings.ru/news/v-dota-2-bez-anonsa-ubrali-bloker-obzora-i-dobavili-derevya-u-radiant-678702/",
+    "srcname": "Метарейтинг",
+    "preview": false
   }
 ]
