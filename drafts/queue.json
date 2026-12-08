@@ -250,5 +250,14 @@
     "src": "https://www.dota2.com/newsentry/689775938650507805",
     "srcname": "Dota 2",
     "preview": false
+  },
+  {
+    "id": "20261208-sber-cup-lan-moscow",
+    "created": "2026-12-08T15:32:34+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Кубок России по Доте переезжает на LAN 🏆</b>\nФинал Кубка России Сбера 2026 пройдёт 12–13 декабря в Москве, на VK Play Арене.\nЗа трофей поспорят девять команд, среди них Checkpoint, Prime Time, Aurum и Parasma.\nПервый день — без зрителей, а 13-го пустят всех по предварительной регистрации, финал по Доте стартует в 14:00.\nПризовой — 2,5 млн рублей, правда, на всех: его делят ещё CS2 и Tekken 8 😅\nПойдёте поболеть вживую?",
+    "src": "https://dota2.ru/news/70796-v-moskve-projdet-lan-final-kubka-rossii-sbera-2026-po-dota-2/",
+    "srcname": "dota2.ru",
+    "preview": false
   }
 ]
