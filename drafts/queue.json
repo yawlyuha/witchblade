@@ -286,5 +286,23 @@
     "src": "https://dota2.ru/news/70816-svg-scitaet-cto-kerri-betrajdera-ubut-oslableniem-klucevogo-predmeta-v-sborke/",
     "srcname": "dota2.ru",
     "preview": false
+  },
+  {
+    "id": "20261210-bex-bogg-released",
+    "created": "2026-12-09T23:31:47+00:00",
+    "topic": "Valve",
+    "text": "<b>Bex &amp; Bogg уже в Доте — Valve выпустила нового героя 🐙🌀</b>\nСлухи закончились: 9 декабря дуэт вышел вместе с крупным обновлением ивента.\nГлавная фишка — пассивка «Безумие»: атаки и способности копят его на врагах, и на максимуме герой сходит с ума и начинает бить ближайшего союзника 😵\nВ наборе — корни с космическими тварями, щупальца, утаскивающие врагов к союзнику, и катящийся шар с барьером, который глотает противников и выплёвывает их.\nЗаодно в «Балагане безумия» Коглиаччи показал истинный облик, а ещё добавили сложности Harlequin, Puppet King и Insanity.\nКто уже успел собрать союзников в одну безумную кучу?",
+    "src": "https://steamdb.info/patchnotes/27271965/",
+    "srcname": "SteamDB",
+    "preview": false
+  },
+  {
+    "id": "20261210-dl30-navi-spirit-2-0-again",
+    "created": "2026-12-09T23:31:47+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>NAVI снова 2:0 Spirit — и «Драконы» падают в нижнюю сетку 🐉⬇️</b>\nВ четвертьфинале верхней сетки DreamLeague S30 NAVI второй раз за турнир обыграла Spirit всухую. Первая карта — примерно 40 минут, вторая растянулась на 67.\nВ тот же день Team Yandex разобралась с DO KONCA, а 1w Team — с Xtreme Gaming, оба раза 2:0.\nВ полуфиналах верхней сетки: Yandex против 1w и NAVI против победителя Liquid — LGD. Spirit ждёт проигравшего из этой пары — дальше уже без права на ошибку. Призовой фонд — $750 000.\nВерите, что Spirit пройдёт нижнюю сетку? 👀",
+    "src": "https://cyber.sports.ru/dota2/1117464164-spirit-vtoroj-raz-podryad-vsuxuyu-proigrala-navi-na-dreamleague-30.html",
+    "srcname": "Cyber.Sports.ru",
+    "preview": false
   }
 ]
