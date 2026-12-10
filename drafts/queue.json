@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261203-dreamleague-30-start",
-    "created": "2026-12-02T19:34:24+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>DreamLeague 30 стартовала — Spirit и Yandex начали с чистых побед 🏆</b>\nСо 2 по 13 декабря 24 команды бьются онлайн за $750 000.\nФормат: швейцарка из 6 раундов, все матчи Bo3, в плей-офф проходят 8 лучших, гранд-финал — Bo5.\nВ первом туре Team Spirit обыграла Inner Circle 2:0, Team Yandex так же всухую разобралась с Huligani.\nВ турнире также PARIVISION, NAVI, 1win, Liquid, OG и другие 👀\nКто, по-вашему, доберётся до гранд-финала?",
-    "src": "https://cyber.sports.ru/dota2/1117455054-raspisanie-dreamleague-30.html",
-    "srcname": "Кибер (Sports.ru)",
-    "preview": false
-  },
-  {
     "id": "20261203-dark-carnival-act1-dec20",
     "created": "2026-12-02T19:34:24+00:00",
     "topic": "Valve",
@@ -357,6 +348,15 @@
     "text": "<b>Team Yandex в финале верхней сетки DreamLeague S30 🚀</b>\nВ полуфинале верхней сетки Яндекс без лишней драмы закрыл 1win Team — 2:0.\nТеперь команде остаётся один шаг до гранд-финала, а 1win отправляется в нижнюю сетку, где каждая серия — на вылет.\nКто, по-вашему, заберёт верхнюю сетку? 🤔",
     "src": "https://cyber.sports.ru/dota2/1117464996-team-yandex-vyshla-v-final-verxnej-setki-dreamleague-30-20-protiv-1win.html",
     "srcname": "Sports.ru",
+    "preview": false
+  },
+  {
+    "id": "20261211-dl30-liquid-beat-navi",
+    "created": "2026-12-10T23:31:13+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Liquid остановила NAVI — «Жёлтые» падают в нижнюю сетку 💧</b>\nВ полуфинале верхней сетки DreamLeague Season 30 Team Liquid оказалась сильнее Natus Vincere.\nТеперь Liquid сыграет с Team Yandex за прямую путёвку в гранд-финал.\nNAVI же предстоит пробиваться через нижнюю сетку, где каждая серия — на вылет, а там уже ждут Spirit и 1win 👀\nВерите, что NAVI ещё доберётся до финала?",
+    "src": "https://www.cybersport.ru/tags/dota-2/team-liquid-pobedila-navi-na-dreamleague-season-30",
+    "srcname": "Cybersport.ru",
     "preview": false
   }
 ]
