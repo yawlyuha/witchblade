@@ -331,5 +331,23 @@
     "src": "https://cyber.sports.ru/dota2/1117464351-v-dotu-dobavili-novyj-set-na-ringmastera-za-proxozhdenie-iventa-na-pya.html",
     "srcname": "Sports.ru",
     "preview": false
+  },
+  {
+    "id": "20261210-update-overlay-map-hold",
+    "created": "2026-12-10T15:33:41+00:00",
+    "topic": "Valve",
+    "text": "<b>Мини-патч к Bex &amp; Bogg: карта «по удержанию» и новые иконки 🗺️</b>\nВместе с новым героем Valve тихо докинула пару мелочей.\nВ настройках (Игра → Оверлей карты) появилась опция, чтобы большая карта показывалась только пока зажата клавиша.\nУ Mars, Dawnbreaker и Keeper of the Light — новые иконки врождённых способностей.\nА Lotus Orb получил свежий эффект, размер которого теперь зависит от модели героя.\nУже включили карту на удержание? 👀",
+    "src": "https://dota2.ru/updates/70877-v-dota-2-dobavili-nastrojku-overlea-karty-i-novye-ikonki-sposobnostej-dla-nekotoryh-geroev/",
+    "srcname": "dota2.ru",
+    "preview": false
+  },
+  {
+    "id": "20261210-dl30-liquid-2-0-lgd",
+    "created": "2026-12-10T15:33:41+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Liquid без шансов для LGD — 2:0 в верхней сетке 💧</b>\nВ четвертьфинале DreamLeague Season 30 Team Liquid уверенно закрыла серию с LGD Gaming.\nКитайцы отправляются в нижнюю сетку, где уже борется за выживание Team Spirit.\nА Liquid сегодня в 21:00 МСК сыграет с NAVI за место в финале верхней сетки.\nКто забирает серию — NAVI или Liquid? 🤔",
+    "src": "https://dota2.ru/esport/dota2/match/896302-team-liquid-vs-lgd-gaming/",
+    "srcname": "dota2.ru",
+    "preview": false
   }
 ]
