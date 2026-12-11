@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261203-bex-new-hero-datamine",
-    "created": "2026-12-03T11:33:08+00:00",
-    "topic": "Valve",
-    "text": "<b>Ведьма Бекс — следующий герой Доты? 🧙‍♀️</b>\nАналитик Team Spirit Марк «sikle» Лерман покопался в файлах игры и нашёл модель персонажа с именем Bex, а рядом — материалы щупальцевого монстра.\nПохоже, это та самая Бекс из сюжета «Тёмного карнавала» со своим спутником Боггом Шогготом, а раньше герой проходил под кодовым именем Blob.\nСудя по находке, монстр может участвовать в её способностях. Valve пока ничего не анонсировала, так что это догадка по файлам, а не анонс 👀\nКак думаете, саппорт или кор?",
-    "src": "https://cybersport.metaratings.ru/news/v-failakh-dota-2-obnaruzhili-imya-i-vozmozhnye-sposobnosti-novogo-geroya-677096/",
-    "srcname": "Cyber.Metaratings",
-    "preview": false
-  },
-  {
     "id": "20261203-dreamleague-30-round2",
     "created": "2026-12-03T11:33:08+00:00",
     "topic": "Киберспорт",
@@ -357,6 +348,15 @@
     "text": "<b>Spirit на грани: сегодня матч на вылет против LGD 😬</b>\nПосле 0:2 от NAVI в четвертьфинале верхней сетки DreamLeague Season 30 «Драконы» оказались в нижней — а там права на ошибку уже нет.\nСегодня в 17:30 МСК Team Spirit сыграет Bo3 с LGD Gaming, которую днём ранее Liquid тоже отправила вниз со счётом 2:0. Проигравший покидает турнир.\nЧуть раньше, в 14:00, на вылет сыграют DO KONCA и Xtreme Gaming, а победитель этой пары вечером встретится с NAVI.\nВерите, что Яторо и компания вытащат серию? 🐉",
     "src": "https://dota2.ru/news/70539-polnoe-raspisanie-dreamleague-season-30-i-rezultaty-matcej/",
     "srcname": "dota2.ru",
+    "preview": false
+  },
+  {
+    "id": "20261211-dl30-spirit-2-1-lgd",
+    "created": "2026-12-11T19:31:28+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Spirit выжила: LGD покидает DreamLeague S30 🐉</b>\nМатч на вылет вышел нервным: первую карту, длившуюся больше часа, забрала LGD, но «Драконы» ответили двумя победами подряд — 2:1.\nКитайцы едут домой, а Team Spirit 12 декабря продолжит путь по нижней сетке против 1win Team.\nКаждая серия теперь на вылет, а до финала турнира остаются считаные дни. Верите, что Spirit дотащит до гранд-финала? 🔥",
+    "src": "https://www.cybersport.ru/tags/dota-2/team-spirit-vybila-lgd-gaming-iz-dreamleague-season-30",
+    "srcname": "Cybersport.ru",
     "preview": false
   }
 ]
