@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261203-dark-carnival-act1-dec20",
-    "created": "2026-12-02T19:34:24+00:00",
-    "topic": "Valve",
-    "text": "<b>Первый акт «Тёмного карнавала» продлится до 20 декабря? 🎪</b>\nАкт должен был закончиться в ночь на 30 ноября, но в файлах игры заглушку поменяли — теперь там значится 20 декабря.\nОфициального анонса от Valve пока нет, а про дату второго акта по-прежнему тишина 🤷\nЕщё есть время добить награды — или вы уже всё закрыли?",
-    "src": "https://cyber.sports.ru/dota2/1117453419-valve-pomenyala-zaglushku-pervogo-akta-temnogo-karnavala-ivent-zaversh.html",
-    "srcname": "Кибер (Sports.ru)",
-    "preview": false
-  },
-  {
     "id": "20261203-dark-carnival-act2-pve",
     "created": "2026-12-03T07:31:15+00:00",
     "topic": "Valve",
@@ -357,6 +348,15 @@
     "text": "<b>Liquid остановила NAVI — «Жёлтые» падают в нижнюю сетку 💧</b>\nВ полуфинале верхней сетки DreamLeague Season 30 Team Liquid оказалась сильнее Natus Vincere.\nТеперь Liquid сыграет с Team Yandex за прямую путёвку в гранд-финал.\nNAVI же предстоит пробиваться через нижнюю сетку, где каждая серия — на вылет, а там уже ждут Spirit и 1win 👀\nВерите, что NAVI ещё доберётся до финала?",
     "src": "https://www.cybersport.ru/tags/dota-2/team-liquid-pobedila-navi-na-dreamleague-season-30",
     "srcname": "Cybersport.ru",
+    "preview": false
+  },
+  {
+    "id": "20261211-yatoro-tga-2026",
+    "created": "2026-12-11T03:31:24+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Yatoro — лучший киберспортсмен года на The Game Awards 2026 🏆</b>\nКерри Team Spirit забрал награду в категории «Лучший киберспортсмен» на главной игровой церемонии года.\nПо данным СМИ, это первый случай, когда эту статуэтку получает игрок в Dota 2 — Илья обошёл в голосовании, в том числе, donk и ZywOo.\nSpirit, конечно, уже празднуют капслоком 🥳\nЗаслуженно или кто-то другой был достойнее?",
+    "src": "https://bo3.gg/dota2/news/best-esports-athlete-yatoro-wins-the-game-awards-2026",
+    "srcname": "bo3.gg",
     "preview": false
   }
 ]
