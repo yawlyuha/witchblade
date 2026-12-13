@@ -1,23 +1,5 @@
 [
   {
-    "id": "20261205-dl30-round3-results",
-    "created": "2026-12-04T19:35:00+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>NAVI и Liquid — единственные с 3:0 на DreamLeague S30 🔥</b>\nТретий раунд швейцарки позади: Team Liquid дожала OG 2:1, а NAVI после победы над Spirit тоже идут без поражений.\nAurora отыгралась после первой карты против RISE (2:1), 1w Team всухую прошла CyberHero, PlayTime — GamerLegion.\nDO KONCA уступили Xtreme 0:2 и теперь на грани: 1–2 по сериям.\nВ плей-офф проходят только 8 из 24 команд, впереди ещё три раунда — кто из СНГ, по-вашему, отлетит первым? 👀",
-    "src": "https://www.cybersport.ru/tags/dota-2/team-liquid-pobedila-og-na-gruppovom-yetape-dreamleague-season-30",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
-    "id": "20261205-dl30-round4-pairs",
-    "created": "2026-12-04T23:31:23+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Yandex против NAVI и PARIVISION против 1w — СНГ-дерби в 4-м раунде DreamLeague S30 ⚔️</b>\nПары четвёртого раунда швейцарки определились, и без разборок внутри СНГ не обошлось.\nTeam Yandex, которая в прошлом раунде одолела PARIVISION, теперь выходит на NAVI — тех самых, что до сих пор не проиграли ни одной серии.\nPARIVISION после осечки попробует отыграться в матче против 1w Team.\nСтавим на то, что NAVI сохранят серию, или Yandex притормозит «жёлто-чёрных»? 🍿",
-    "src": "https://www.cybersport.ru/tags/dota-2/parivision-protiv-1w-team-i-team-yandex-protiv-navi-opredelilis-pary-chetvertogo",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
     "id": "20261205-balagan-marci-buff",
     "created": "2026-12-05T07:32:50+00:00",
     "topic": "Valve",
@@ -357,6 +339,24 @@
     "text": "<b>Bex &amp; Bogg будут реже улетать в автобан 🐸</b>\nSikle рассказал, что «вес» новых героев при случайном бане в начале матча урезали вдвое — с 0.3 до 0.15.\nПроще говоря, теперь гораздо больше шансов, что парочка доживёт до пиков и вы наконец сможете её опробовать (или пострадать от неё в чужой команде).\nУже успели сыграть на Bex &amp; Bogg? Как впечатления? 👀",
     "src": "https://cyber.sports.ru/dota2/1117467875-odnokolitochnye-polufinaly-mejdzhora-ot-furia-i-navi-spirit-ne-mozhet-.html",
     "srcname": "Cyber.Sports.ru",
+    "preview": false
+  },
+  {
+    "id": "20261214-dl30-liquid-reverse-sweep",
+    "created": "2026-12-13T23:32:13+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Обратная сухарь в финале: Team Liquid — чемпион DreamLeague S30 🏆</b>\n\nTeam Yandex вела 2:0 и шла к титулу с серией из 20 выигранных карт подряд — но Liquid забрала три следующие и победила 3:2.\nПереломной стала третья карта длиной больше часа, а в решающей Malr1ne вышел на оффлейн-Пудже и закончил 9/6/14.\nДля Yandex это уже второй финал подряд, проигранный именно Liquid со счётом 2:3 (первый — на BLAST Slam IX).\nУтешение — второе место и около $115 тыс. призовых 💸\n\nКак думаете, Yandex «перегорела» или Liquid просто нашла ключ к их драфтам?",
+    "src": "https://www.cybersport.ru/tags/dota-2/team-liquid-pobedila-team-yandex-v-grand-finale-dreamleague-season-30",
+    "srcname": "Cybersport.ru",
+    "preview": false
+  },
+  {
+    "id": "20261214-paragon-studio-closed",
+    "created": "2026-12-13T23:32:13+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Студия Paragon закрывается 📺</b>\n\nОб этом объявили прямо в последнем эфире студии — им стала трансляция DreamLeague Season 30.\nParagon освещала турниры по Dota 2 и CS2 на русском и казахском, начиная с DPC EEU 2023, а позже проводила и собственные ивенты.\nСлухи о том, что 2026-й станет для студии последним, ходили ещё с октября.\n\nКакие эфиры Paragon запомнились вам больше всего?",
+    "src": "https://dota2.ru/news/71003-studia-paragon-prekratila-svoe-susestvovanie/",
+    "srcname": "Dota2.ru",
     "preview": false
   }
 ]
