@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261204-navi-beat-spirit-dl30",
-    "created": "2026-12-04T15:31:25+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>NAVI 2:0 Spirit — «Драконы» впервые споткнулись на DreamLeague 30 🐉💥</b>\nВ третьем раунде групповой стадии Natus Vincere без отданных карт обыграли Team Spirit. Первая карта затянулась почти на час, вторая — около 41 минуты.\nДля Spirit это первое поражение на турнире и первый проигрыш NAVI аж с марта 2024 года.\nNAVI теперь 3:0 и единолично лидируют в таблице, Spirit продолжает путь с результатом 2:1.\nСенсация или NAVI правда вернулись в топ? 🤔",
-    "src": "https://cyber.sports.ru/dota2/1117457666-spirit-poterpela-pervoe-porazhenie-na-dreamleague-30-komanda-vpervye-z.html",
-    "srcname": "Sports.ru",
-    "preview": false
-  },
-  {
     "id": "20261205-dl30-round3-results",
     "created": "2026-12-04T19:35:00+00:00",
     "topic": "Киберспорт",
@@ -357,6 +348,15 @@
     "text": "<b>DO KONCA останавливается в шаге от финала нижней сетки DreamLeague S30 😔</b>\nВ полуфинале нижней сетки команда уступила 1w Team со счётом 0:2 — причём первая карта растянулась почти на час.\nИтог для DO KONCA — 4-е место и $45 тыс. призовых. Неплохой турнир, но до финального дня не хватило совсем чуть-чуть.\nСегодня, 13 декабря, всё решится: в 14:00 по МСК 1w сыграет с Team Liquid в финале нижней сетки, а в 18:00 победителя ждёт Team Yandex в гранд-финале 🏆\nЗа кого болеете в финале?",
     "src": "https://www.cybersport.ru/tags/dota-2/do-konca-proigrala-1w-team-i-vyletela-iz-dreamleague-season-30",
     "srcname": "Cybersport.ru",
+    "preview": false
+  },
+  {
+    "id": "20261213-bex-bogg-autoban-halved",
+    "created": "2026-12-13T11:32:51+00:00",
+    "topic": "Valve",
+    "text": "<b>Bex &amp; Bogg будут реже улетать в автобан 🐸</b>\nSikle рассказал, что «вес» новых героев при случайном бане в начале матча урезали вдвое — с 0.3 до 0.15.\nПроще говоря, теперь гораздо больше шансов, что парочка доживёт до пиков и вы наконец сможете её опробовать (или пострадать от неё в чужой команде).\nУже успели сыграть на Bex &amp; Bogg? Как впечатления? 👀",
+    "src": "https://cyber.sports.ru/dota2/1117467875-odnokolitochnye-polufinaly-mejdzhora-ot-furia-i-navi-spirit-ne-mozhet-.html",
+    "srcname": "Cyber.Sports.ru",
     "preview": false
   }
 ]
