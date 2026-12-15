@@ -223,6 +223,14 @@ function autoPlan(name,budget){const p=[0,0,0,0,0,0,0,0];let left=budget;
   PRESETS[name].forEach(take);let more=true;while(more&&left>0){more=false;for(let r=0;r<8;r++)if(take(r))more=true}return p}
 // тихий патч «Балагана» (5–6 дек): [герой или '', +/−/~, коротко, подробности]
 const PATCH=[
+ ['Troll Warlord','−','14 декабря: Аганим режет перезарядку Whirling Axes вдвое, а не на 5 сек (теперь 4,5 сек) — топоры без КД больше не выйдут',''],
+ ['Ursa','+','14 декабря: максимум стаков Fury Swipes — 5/6/7/8 по уровню способности (было всегда 6)',''],
+ ['Ursa','+','12 декабря: примочка Rampage Paws теперь работает вместе с Аганимом',''],
+ ['Kez','+','14 декабря: шанс крита Shodo Sai 22/23/24/25% по уровню (было 24%), примочка на крит — до 9% (было до 6%)',''],
+ ['Kez','~','14 декабря: талант на интервал Echo Slash теперь −50% (было −0,6 сек), интервал режут и примочки; примочка Katana Strikes убрана',''],
+ ['Invoker','−','15 декабря: закрыт абуз с бесконечной накруткой характеристик через перекладывание предметов',''],
+ ['','−','15 декабря: больше нельзя абузить продажу Dagon',''],
+ ['','−','15 декабря: проклятие с примочек больше не снимается, если бросить предмет у лавки',''],
  ['','+','10 декабря: базовые примочки на способности в основном усилили',''],
  ['','−','10 декабря: примочки от сувениров в основном ослабили',''],
  ['','−','10 декабря: эффекты сувениров, которые росли бесконечно или продлевались, теперь ограничены за раунд или за применение',''],
@@ -268,7 +276,7 @@ const PCOL=['#3ee08a','#5aa8ff','#ff5dc8','#ffc857'];
 function patchHTML(name){
   const L=name?PATCH.filter(x=>x[0]===name):PATCH;if(!L.length)return '';
   const row=x=>`<li style="border-left:3px solid ${PSIGN[x[1]][1]}"><span style="color:${PSIGN[x[1]][1]};font-weight:900">${PSIGN[x[1]][0]}</span> ${esc(x[2])}${x[3]?`<div class="note" style="margin-top:3px">${esc(x[3])}</div>`:''}</li>`;
-  if(name)return `<h2 style="margin-top:12px">🩹 В тихом патче</h2><ul class="lst">${L.map(row).join('')}</ul>`;
+  if(name)return `<h2 style="margin-top:12px">🩹 Изменения баланса</h2><ul class="lst">${L.map(row).join('')}</ul>`;
   const grp=[['Усилили',x=>x[0]&&x[1]==='+'],['Ослабили',x=>x[0]&&x[1]==='−'],['Изменили',x=>x[0]&&x[1]==='~'],['Для всех',x=>!x[0]]];
   return grp.map(([t,f])=>{const g=L.filter(f);if(!g.length)return '';const heroes=[...new Set(g.map(x=>x[0]))];
     return `<div class="note" style="margin:10px 0 6px;font-weight:800;text-transform:uppercase;letter-spacing:.05em">${t}</div>`+heroes.map(hn=>`${hn?`<div class="ptk" data-ph="${esc(hn)}" style="display:flex;align-items:center;gap:8px;margin:8px 0 4px;cursor:pointer">${(()=>{const h=H.find(z=>z[0]===hn);return h?`<img src="${heroImg(h[1])}" alt="" style="width:44px;border-radius:6px">`:''})()}<b style="font-size:14px">${esc(hn)}</b><span class="mut small">›</span></div>`:''}<ul class="lst">${g.filter(x=>x[0]===hn).map(row).join('')}</ul>`).join('')}).join('');
@@ -387,15 +395,15 @@ function render(){
   <div class="chips">${[['b-patch','Патч'],['b-tier','Тир-лист'],['b-ach','Достижения'],['b-rel','Реликвии'],['b-gst','Закулисье'],['b-tree','Улучшения'],['b-side','Бонус-раунды'],['b-econ','Экономика'],['b-boss','Боссы']].map(x=>`<span class="chip" data-go="${x[0]}" style="cursor:pointer">${x[1]}</span>`).join('')}</div>
   <h2>📊 Мета сейчас</h2>
   <ul class="lst">
-   <li><b>Свежее</b>Вышел тихий патч: усилили Snapfire, Void Spirit, Marci, Lina и Kez, ослабили Sniper и Crystal Maiden. Подробности ниже.</li>
-   <li><b>Самые сильные</b>Largo (60,6% побед), Legion Commander (52,5%), Venomancer (51,8%). У Ларго ещё и меньше всех смертей за забег.</li>
-   <li><b>Самые популярные — не самые сильные</b>Gyrocopter и Lina берут чаще всех, но их винрейт около среднего (49% и 47%).</li>
-   <li><b>Лучше не брать</b>Void Spirit (39,8%), Techies (40,9%), Kez (42,5%). Из бесплатных слабее всех Crystal Maiden (43%).</li>
-   <li><b>На что тратить шестерёнки</b>Первые 100 — на Largo или Muerta. Первое улучшение — доп. жизнь в ветке «Ресурсы».</li>
-   <li><b>Что собирают победители</b>Aghanim’s Scepter и Daedalus есть у трети игроков к концу забега. Самые популярные примочки — «+25% к другим примочкам предмета» и «+25% к статам предмета».</li>
+   <li><b>Свежее</b>14–15 декабря: Troll Warlord больше не крутит топоры почти без перезарядки, Ursa и Kez стали сильнее. Закрыли абузы с перекладыванием предметов на Invoker, продажей Dagon и снятием проклятия с примочек у лавки. Подробности ниже.</li>
+   <li><b>Самые сильные</b>Largo (54,8% побед) — лучший с отрывом. Дальше Legion Commander (53,4%) и Marci (53,1%).</li>
+   <li><b>Самые популярные — не самые сильные</b>Sniper берут чаще всех, Gyrocopter и Lina — следом, но у всех троих винрейт лишь около среднего (48–49%).</li>
+   <li><b>Лучше не брать</b>Spirit Breaker (22%), Ursa (25%) и Invoker (25%) — худшие из новой десятки. Из старых героев слабее всех Troll Warlord (44%).</li>
+   <li><b>Новые герои</b>Лучшая из новой десятки — Windranger, следом Oracle и Mars. Bex &amp; Bogg бесплатный, но его пока осваивают (~30%).</li>
+   <li><b>На что тратить шестерёнки</b>Первые 100 — на Largo, Marci или Legion Commander. Первое улучшение — доп. жизнь в ветке «Ресурсы».</li>
   </ul>
-  <h2 id="b-patch">🩹 Тихий патч</h2><p class="note" style="margin:-4px 0 4px">Valve без анонса поменяла баланс режима. Нажми на героя — откроется его карточка.</p><div id="patch">${patchHTML()}</div>
-  <p class="note">Тир-лист пока по статистике до патча: Snapfire, Void Spirit, Marci, Lina и Kez теперь сильнее, Sniper и Crystal Maiden — слабее. Пересчитаем, когда наберутся новые забеги.</p>
+  <h2 id="b-patch">🩹 Изменения баланса</h2><p class="note" style="margin:-4px 0 4px">Valve меняет режим без анонсов, всё собрано по файлам игры. Нажми на героя — откроется его карточка.</p><div id="patch">${patchHTML()}</div>
+  <p class="note">Тир-лист — по статистике на 12 декабря, до правок 14–15 декабря: Ursa и Kez теперь чуть сильнее, Troll Warlord с Аганимом — слабее. Пересчитаем, когда наберутся новые забеги.</p>
   <h2 id="b-tier">🏆 Тир-лист героев</h2>
   <p class="note" style="margin:0 0 10px">По ~400 тыс. забегов на 12 декабря: ярус — сила героя с поправкой на сложность, цифра на плитке — винрейт (победа над Кольяччи). У 11 новых героев цифры пока ранние и занижены. Нажми на героя.</p>
   <div id="tiers">${tierHTML()}</div>
@@ -410,7 +418,7 @@ function render(){
   <h2>💀 Сложности</h2><div class="card" style="padding:6px 10px"><table class="dtab"><tr><th>Уровень</th><th>Жизнь в лавке</th><th>Перенос золота</th></tr>${DIFF.map(d=>`<tr><td><b>${d[0]}</b> <span class="mut small">${d[1]}</span></td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('')}</table></div>
   <ul class="lst">${DFX.map(d=>`<li><b>${d[0]}</b>${esc(d[1])}</li>`).join('')}</ul><p class="note">Каждая ступень включает правила всех предыдущих. Победа над Кольяччи открывает следующую сложность. Курьер Cosmic Chaos Baby Roshan — за победу каждым героем на «Короле кукол» и выше. Каждая ступень: врагам +9% здоровья и +6% урона (на «Безумии» — треть от этого за уровень). Шестерёнок за забег +10% за каждую ступень выше «Клоуна», максимум +100%.</p>
   <h2 id="b-boss">👹 Боссы</h2><ul class="lst">${BOSS.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ul>
-  <p class="note" style="margin-top:14px">Статистика: statsdota.com (396 тыс. забегов, 12 дек), тиры — dotacounterpick.com (12 дек). У 11 новых героев цифры пока ранние и занижены: их в основном берут новички режима. Билды и реликвии — battlepass.ru (5 дек); достижения — esports.ru, cyber.sports.ru. Механики — разборы по файлам игры (battlepass.ru, teamsmurf.com). Тихий патч — по игре и обзорам игроков. Обновлено 13 декабря.</p>
+  <p class="note" style="margin-top:14px">Статистика: statsdota.com (396 тыс. забегов, 12 дек), тиры — dotacounterpick.com (12 дек). У 11 новых героев цифры пока ранние и занижены: их в основном берут новички режима. Билды и реликвии — battlepass.ru (5 дек); достижения — esports.ru, cyber.sports.ru. Механики — разборы по файлам игры (battlepass.ru, teamsmurf.com). Тихий патч — по игре и обзорам игроков. Обновлено 15 декабря.</p>
   </div>`;
   bind(box);
 }
