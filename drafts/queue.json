@@ -1,23 +1,5 @@
 [
   {
-    "id": "20261206-dl30-yandex-navi-spirit-lgd",
-    "created": "2026-12-05T19:32:21+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Team Yandex остановила NAVI, а Spirit проиграла LGD на DreamLeague S30 😬</b>\nЧетвёртый раунд швейцарки получился жёстким для СНГ-грандов.\nYandex уверенно взяла NAVI 2:0 и вместе с Liquid идёт без поражений — 4:0 по сериям. У «жёлто-чёрных» теперь 3–1.\nTeam Spirit всухую уступила LGD Gaming, причём первая карта растянулась на 1 час 18 минут 🕰 Это второе поражение «драконов» — теперь у них 2–2.\nВ плей-офф проходят только 8 команд из 24, впереди ещё два раунда. Вытащат Spirit?",
-    "src": "https://www.cybersport.ru/tags/dota-2/team-yandex-obygrala-natus-vincere-na-dreamleague-season-30",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
-    "id": "20261206-pari-lose-1w-dl30",
-    "created": "2026-12-05T23:31:23+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>PARIVISION снова споткнулась на DreamLeague 😬</b>\nДействующие чемпионы уступили 1w Team со счётом 1:2 в четвёртом раунде группы.\nЭто второе поражение подряд после старта 2–0 — теперь у PARIVISION баланс 2–2.\nДальше их ждёт Aurora, а Team Yandex сыграет с Liquid 🔥\nВытащат защиту титула или турнир закончится раньше?",
-    "src": "https://www.cybersport.ru/tags/dota-2/parivision-poterpela-porazheniye-ot-1w-team-na-dreamleague-season-30",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
     "id": "20261206-yandex-5-0-navi-4-1-dl30",
     "created": "2026-12-06T15:32:49+00:00",
     "topic": "Киберспорт",
@@ -357,6 +339,24 @@
     "text": "<b>Yandex vs Liquid: после финала DreamLeague начался личный счёт 🔥</b>\n\nATF после поражения 2:3 заявил, что теперь противостояние с Liquid для него <i>официально личное</i> — и пошутил, что лучше быть далеко в таблице, лишь бы ниже не было «жидких».\n\nMalr1ne в ответ прошёлся по Аммару: мол, тот любит потрещать, а потом проигрывает — и от этого тильтует.\n\nLiquid взяла уже второй турнир подряд, обыграв Yandex в финале. Кто заберёт следующую встречу? 🍿",
     "src": "https://cyber.sports.ru/dota2/1117469734-atf-luchshe-stat-top-14-kogda-liquid-top-16-chem-byt-top-2-kogda-liqui.html",
     "srcname": "Cyber.Sports.ru",
+    "preview": false
+  },
+  {
+    "id": "20261215-dk-ult-scepter-bug",
+    "created": "2026-12-15T03:34:10+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Dragon Knight качает ульту раньше времени — спасибо старому багу 🐉</b>\nАналитик Team Spirit sikle показал схему: оставляешь свободное очко навыка, покупаешь Aghanim's Scepter, вкладываешь очко в ульт и продаёшь Аганим.\nИтог — ультимейт остаётся на уровень выше, чем положено, и это навсегда. По словам sikle, трюк работает хоть на 1-м уровне и всплывает уже не впервые.\nValve пока не реагировала. Успеете абузнуть в пабе или подождёте фикса? 😏",
+    "src": "https://dota2.net/news/152235-dragon-knight-s-pomoshhiu-baga-mozet-prokacat-ultu-ranse-vremeni",
+    "srcname": "Dota2.net",
+    "preview": false
+  },
+  {
+    "id": "20261215-ramzes-twitch-earnings",
+    "created": "2026-12-15T03:34:10+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>RAMZES666 раскрыл, сколько заработал на донатах 💸</b>\nРоман показал статистику своего Twitch: зрители задонатили ему больше 14,6 млн рублей, из них 1,6 млн ушло комиссией DonationAlerts.\nПочти половина суммы — 7,2 млн — пришлась на 2026 год. Активно стримить он начал после TI 2024.\nКак думаете, стрим сейчас выгоднее про-сцены? 🤔",
+    "src": "https://dota2.net/news/152228-ramzes666-pokazal-svoi-zarabotok-na-twitch",
+    "srcname": "Dota2.net",
     "preview": false
   }
 ]
