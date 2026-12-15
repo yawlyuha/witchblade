@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261206-yandex-5-0-navi-4-1-dl30",
-    "created": "2026-12-06T15:32:49+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Team Yandex — 5:0! Liquid тоже пала на DreamLeague S30 🔥</b>\nВ пятом раунде швейцарки Yandex обыграла Team Liquid 2:0 — обе карты затянулись больше чем на 50 минут, но нервы оказались крепче у наших.\nТеперь Yandex — единственная команда без поражений, а у Liquid первая осечка (4–1).\nNAVI тоже на месте: 2:0 против Xtreme Gaming и баланс 4–1.\nВечером Spirit (2–2) играет с LEGION — для «драконов» это почти матч на выживание 🐉\nКто из СНГ-команд дойдёт до финала?",
-    "src": "https://www.cybersport.ru/tags/dota-2/team-yandex-pobedila-team-liquid-v-gruppovoi-stadii-na-dreamleague-season-30",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
     "id": "20261206-ramzes666-no-return",
     "created": "2026-12-06T15:32:49+00:00",
     "topic": "Киберспорт",
@@ -357,6 +348,15 @@
     "text": "<b>RAMZES666 раскрыл, сколько заработал на донатах 💸</b>\nРоман показал статистику своего Twitch: зрители задонатили ему больше 14,6 млн рублей, из них 1,6 млн ушло комиссией DonationAlerts.\nПочти половина суммы — 7,2 млн — пришлась на 2026 год. Активно стримить он начал после TI 2024.\nКак думаете, стрим сейчас выгоднее про-сцены? 🤔",
     "src": "https://dota2.net/news/152228-ramzes666-pokazal-svoi-zarabotok-na-twitch",
     "srcname": "Dota2.net",
+    "preview": false
+  },
+  {
+    "id": "20261215-cis-battle5-day1",
+    "created": "2026-12-15T11:32:44+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>CIS Battle 5 стартовал: 4Pirates сразу в лидерах 🏴‍☠️</b>\nОнлайн-турнир от NarodCast на $20 000 открыл групповой этап: 10 команд, все серии bo3, плей-офф — 26–29 декабря.\n4Pirates за первый день взяли две серии: 2:1 у Team Synapse и 2:0 у Level UP.\nMODUS в дебютном матче всухую обыграли Team Spirit Academy, а 7Hope разобрались с Level UP тоже со счётом 2:0.\nУ Level UP пока 0–4 по картам — тяжёлый старт 😅\nЗа кого болеете на этом турнире?",
+    "src": "https://dota2.ru/esport/dota2/tournament/1237-cis-battle-5/",
+    "srcname": "dota2.ru",
     "preview": false
   }
 ]
