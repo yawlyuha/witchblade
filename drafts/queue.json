@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261207-dl30-round6-spirit-og",
-    "created": "2026-12-06T23:31:27+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Spirit отыгралась, впереди — OG 🐉</b>\n«Драконы» взяли третью победу на DreamLeague S30, одолев команду Xakoda и Zayac, и выровняли баланс до 3–2.\nВ шестом раунде швейцарки их соперником станет OG — для Spirit это прямой шанс закрепиться в гонке за плей-офф.\nTeam Yandex, пока единственная без поражений, сыграет с 1w Team, которая в пятом туре разобралась с OG.\nСтавите на Spirit или OG снова всех удивит? 🔥",
-    "src": "https://www.cybersport.ru/tags/dota-2/spirit-protiv-og-team-yandex-protiv-1w-opredelilis-pary-shestogo-tura-gruppovogo",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
     "id": "20261207-dl30-11-teams-out-aurora",
     "created": "2026-12-07T07:40:00+00:00",
     "topic": "Киберспорт",
@@ -357,6 +348,15 @@
     "text": "<b>CIS Battle 5, день второй: MODUS не отдаёт ни карты 💪</b>\nMODUS всухую разобрались с Level UP — теперь у них 2–0 по сериям и 5–0 по картам.\nLegends Gaming в дебюте вырвали серию у 7Hope со счётом 2:1.\nУ Level UP совсем грустно: 0–3 по сериям и ни одной выигранной карты 😬\nСледующий хит — очная встреча лидеров MODUS и 4Pirates. Плей-офф турнира на $20 000 стартует 26 декабря.\nКто, по-вашему, заберёт группу?",
     "src": "https://dota2.ru/esport/dota2/tournament/1237-cis-battle-5/",
     "srcname": "dota2.ru",
+    "preview": false
+  },
+  {
+    "id": "20261216-epl-masters-iv-start",
+    "created": "2026-12-16T03:33:09+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>EPL Masters IV стартует сегодня: Kalmychata с GH и «академики» Spirit в деле 🏆</b>\nОтборочный Play-In (8–15 декабря) закончен: 12 команд бились за 8 мест в основной сетке.\nKalmychata, где на позиции саппорта играет GH, прошли группу без единой проигранной серии — 5 побед и всего одна отданная карта.\nTeam Spirit Academy тоже пробились дальше, как и MODUS, Team Lynx, Zero Tenacity и Team Synapse.\nОсновной этап — с 16 декабря, призовой фонд $100 000 💰\nКто, по-вашему, заберёт турнир?",
+    "src": "https://www.dota2.ru/news/71077-kalmychata-s-gh-team-spirit-academy-i-ese-sest-komand-prosli-na-epl-masters-iv/",
+    "srcname": "Dota2.ru",
     "preview": false
   }
 ]
