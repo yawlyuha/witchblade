@@ -1,32 +1,5 @@
 [
   {
-    "id": "20261207-dl30-11-teams-out-aurora",
-    "created": "2026-12-07T07:40:00+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>DreamLeague S30: минус 11 команд, Aurora тоже за бортом 😔</b>\nПосле пятого раунда швейцарки турнир покинули сразу одиннадцать коллективов — у всех набралось по три поражения.\nСреди выбывших — Aurora Gaming: две победы (над HULIGANI и RISE) и три осечки против OG, PlayTime и PARIVISION.\nТакже домой едут Inner Circle, LEGION, Tidebound, Resilience и другие.\nСегодня шестой раунд: Spirit против OG, Team Yandex против 1w Team. За кого держите кулаки? 🔥",
-    "src": "https://dota2.ru/news/70740-resilience-lynx-tidebound-froglings-ic-rise-nemesis-ys-legion-huligani-i-aurora-vyleteli-s-dl-s30/",
-    "srcname": "Dota2.ru",
-    "preview": false
-  },
-  {
-    "id": "20261207-bex-abilities-found",
-    "created": "2026-12-07T11:31:13+00:00",
-    "topic": "Valve",
-    "text": "<b>Bex обрастает подробностями: в файлах Доты нашли её способности 🔮</b>\nС последним обновлением в игру подгрузили названия скиллов будущего героя Bex — по данным датамайнеров, их будет целых семь.\nСудя по найденному, героиня — ведьма, которая призывает щупальца и прочие «космические ужасы» 🐙\nАналитик sikle считает, что релиз может случиться ещё до конца 2026 года.\nЖдёте нового героя к Новому году или Valve опять растянет интригу?",
-    "src": "https://dota2.ru/updates/70747-v-dote-nasli-nazvania-sposobnostej-novogo-geroa-bex/",
-    "srcname": "dota2.ru",
-    "preview": false
-  },
-  {
-    "id": "20261207-yandex-6-0-dl30",
-    "created": "2026-12-07T15:31:20+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Team Yandex не знает поражений: 6 из 6 на DreamLeague S30 🚀</b>\nВ шестом раунде швейцарки «Яндекс» всухую разобрался с 1w Team — 2:0.\nЭто шестая победа подряд: команда остаётся единственной без единого проигрыша на турнире.\nМесто в плей-офф у неё было ещё раньше, так что теперь вопрос только в том, кто сможет её остановить 😏\nСтавите на Яндекс в чемпионы или ждёте, что сказка закончится?",
-    "src": "https://www.cybersport.ru/tags/dota-2/team-yandex-vyigrala-u-1w-team-na-gruppovom-yetape-dreamleague-season-30",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
     "id": "20261207-dl30-spirit-2-0-og",
     "created": "2026-12-07T19:31:27+00:00",
     "topic": "Киберспорт",
@@ -357,6 +330,33 @@
     "text": "<b>EPL Masters IV стартует сегодня: Kalmychata с GH и «академики» Spirit в деле 🏆</b>\nОтборочный Play-In (8–15 декабря) закончен: 12 команд бились за 8 мест в основной сетке.\nKalmychata, где на позиции саппорта играет GH, прошли группу без единой проигранной серии — 5 побед и всего одна отданная карта.\nTeam Spirit Academy тоже пробились дальше, как и MODUS, Team Lynx, Zero Tenacity и Team Synapse.\nОсновной этап — с 16 декабря, призовой фонд $100 000 💰\nКто, по-вашему, заберёт турнир?",
     "src": "https://www.dota2.ru/news/71077-kalmychata-s-gh-team-spirit-academy-i-ese-sest-komand-prosli-na-epl-masters-iv/",
     "srcname": "Dota2.ru",
+    "preview": false
+  },
+  {
+    "id": "20261229-navi-epl-masters-iv",
+    "created": "2026-12-29T04:55:00Z",
+    "topic": "Киберспорт",
+    "text": "<b>NAVI закрыли 2026-й чистым титулом на EPL Masters IV 🏆</b>\nВ гранд-финале команда Niku разобрала LEGION со счётом 3:0.\nИ это без единой проигранной карты за весь плей-офф: CyberHero, Kalmychata и LEGION в верхней сетке — всё по 2:0.\nЗа победу — $50 000, LEGION забирают $25 000, бронза у Yellow Submarine.\nПо словам владельца клуба, это уже четвёртый подряд кубок NAVI в серии EPL Masters 😎\nКто сможет остановить эту серию в новом году?",
+    "src": "https://www.cybersport.ru/tags/dota-2/natus-vincere-stali-chempionami-epl-masters-iv-obygrav-legion",
+    "srcname": "Cybersport.ru",
+    "preview": false
+  },
+  {
+    "id": "20261229-midway-level-100",
+    "created": "2026-12-29T04:55:00Z",
+    "topic": "Киберспорт",
+    "text": "<b>«Балаган безумия» покорён на 100-м уровне сложности 🎪</b>\nЧетвёрка игроков из Китая первой прошла сотый уровень ивентового режима.\nСостав: Legion Commander, Snapfire, Kez и Kunkka.\nLegion Commander настучала больше 12 млн урона, а Kez в одиночку снёс боссам 6,2 из 7,4 млн 💪\nПотолка, кстати, нет: последний уровень бесконечный и с каждой победой становится только злее.\nА вы до какого уровня дошли?",
+    "src": "https://dota2.ru/news/71432-kitajskie-igroki-prosli-balagan-bezumia-na-100-m-urovne-sloznosti/",
+    "srcname": "Dota2.ru",
+    "preview": false
+  },
+  {
+    "id": "20261229-nightfall-kda-2026",
+    "created": "2026-12-29T04:55:00Z",
+    "topic": "Киберспорт",
+    "text": "<b>Nightfall — самый «аккуратный» игрок 2026 года по KDA 📊</b>\nПо данным DatDota, у него средний KDA 6.89 за 259 карт (учитывались турниры всех тиров, минимум 100 карт).\nСледом идут watson из Team Yandex (6.30) и No[o]ne из PARIVISION (6.28), топ-5 замыкают Mikoto и Satanic.\nЦифры почти как в пабе у того самого друга, который никогда не умирает 😅\nА какой KDA у вас? Проверьте свою статистику на witchblade.space",
+    "src": "https://cybersport.metaratings.ru/news/nightfall-stal-luchshim-igrokom-dota-2-po-kda-v-2026-godu/",
+    "srcname": "Metaratings",
     "preview": false
   }
 ]
