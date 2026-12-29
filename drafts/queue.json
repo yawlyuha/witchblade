@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261207-dl30-spirit-2-0-og",
-    "created": "2026-12-07T19:31:27+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Team Spirit спокойно разобралась с OG 🐉</b>\nВ шестом туре группы DreamLeague Season 30 «драконы» выиграли 2:0 — обе карты закрыли примерно за 41 минуту.\nТеперь у Spirit 4 победы и 2 поражения (8:4 по картам) и пятое место в общей таблице, а OG откатилась на 3–3.\nПлей-офф стартует 8 декабря: double elimination, гранд-финал в формате BO5 пройдёт 13 декабря, на кону $750 000 💰\nКак думаете, Spirit доберутся до финала?",
-    "src": "https://www.cybersport.ru/tags/dota-2/team-spirit-razobralas-s-og-na-dreamleague-season-30",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
     "id": "20261208-dl30-playoff-pairs-navi-spirit",
     "created": "2026-12-08T03:31:37+00:00",
     "topic": "Киберспорт",
@@ -357,6 +348,15 @@
     "text": "<b>Nightfall — самый «аккуратный» игрок 2026 года по KDA 📊</b>\nПо данным DatDota, у него средний KDA 6.89 за 259 карт (учитывались турниры всех тиров, минимум 100 карт).\nСледом идут watson из Team Yandex (6.30) и No[o]ne из PARIVISION (6.28), топ-5 замыкают Mikoto и Satanic.\nЦифры почти как в пабе у того самого друга, который никогда не умирает 😅\nА какой KDA у вас? Проверьте свою статистику на witchblade.space",
     "src": "https://cybersport.metaratings.ru/news/nightfall-stal-luchshim-igrokom-dota-2-po-kda-v-2026-godu/",
     "srcname": "Metaratings",
+    "preview": false
+  },
+  {
+    "id": "20261229-spirit-2026-recap",
+    "created": "2026-12-29T11:32:42+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Team Spirit подвели итоги 2026-го — и там есть чем похвастаться 🐉</b>\nГлавное, конечно, — The International 2026 в Шанхае: третий Аегис в истории клуба.\nYatoro и Collapse теперь трёхкратные чемпионы TI, Larl — двукратный, а Miposhka поднял свой третий Аегис, на этот раз уже в роли тренера.\nСамый безумный день — 23 августа: в один вечер Spirit взяли TI по Доте и Esports World Cup по CS2 в Париже 🏆\nБонусом — Yatoro признан лучшим киберспортсменом года на The Game Awards 2026.\nКакой момент сезона Spirit запомнился вам больше всего?",
+    "src": "https://dota2.ru/news/71443-dajdzest-2026-kibersportivnogo-goda-ot-team-spirit/",
+    "srcname": "Dota2.ru",
     "preview": false
   }
 ]
