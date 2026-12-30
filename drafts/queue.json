@@ -1,23 +1,5 @@
 [
   {
-    "id": "20261208-update-midway-madness-fixes",
-    "created": "2026-12-08T03:31:37+00:00",
-    "topic": "Valve",
-    "text": "<b>Valve подкрутила «Балаган безумия» 🎪</b>\nВ обновлении от 7 декабря за игры в режиме теперь дают Seeing Stones, а за победу над Cogliacci — половину реролла.\nНаграда в шестерёнках растёт на 10% за каждый уровень сложности выше первого, а кулдауны сбрасываются после боссов.\nЗаодно починили ачивку на миллион урона — урон по Cogliacci теперь засчитывается 🛠\nУже прошли режим на высокой сложности?",
-    "src": "https://www.dota2.com/newsentry/689775938650507805",
-    "srcname": "Dota 2",
-    "preview": false
-  },
-  {
-    "id": "20261208-sber-cup-lan-moscow",
-    "created": "2026-12-08T15:32:34+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Кубок России по Доте переезжает на LAN 🏆</b>\nФинал Кубка России Сбера 2026 пройдёт 12–13 декабря в Москве, на VK Play Арене.\nЗа трофей поспорят девять команд, среди них Checkpoint, Prime Time, Aurum и Parasma.\nПервый день — без зрителей, а 13-го пустят всех по предварительной регистрации, финал по Доте стартует в 14:00.\nПризовой — 2,5 млн рублей, правда, на всех: его делят ещё CS2 и Tekken 8 😅\nПойдёте поболеть вживую?",
-    "src": "https://dota2.ru/news/70796-v-moskve-projdet-lan-final-kubka-rossii-sbera-2026-po-dota-2/",
-    "srcname": "dota2.ru",
-    "preview": false
-  },
-  {
     "id": "20261208-radiant-river-vision-blocker",
     "created": "2026-12-08T19:31:47+00:00",
     "topic": "Киберспорт",
@@ -357,6 +339,24 @@
     "text": "<b>Пожизненный бан за попытку слить матчи: ESIC наказала dream ⛔</b>\nКерри The Warriors Кыялбек «dream» Тайиров больше не сыграет на турнирах — ESIC отстранила его навсегда.\nПо данным расследования, в октябре он уговаривал напарника намеренно проиграть две серии: против salamit на EPL Masters III и против Shadow Dance в закрытой квалификации DreamLeague S30. Тиммейт отказался, но для бана хватило самой попытки.\nСаппорт icq получил пять лет отстранения. Всё началось с подозрительных ставок на матчи команды, которые заметил тренер.\nЭто уже второй пожизненный бан в Доте за 2026 год 🤦 Как думаете, наказание соразмерное?",
     "src": "https://cybersport.metaratings.ru/news/esic-pozhiznenno-zabanila-dream-za-popytku-sdat-matchi-po-dota-2-685440/",
     "srcname": "Metaratings",
+    "preview": false
+  },
+  {
+    "id": "20261231-empty-space-nightfall",
+    "created": "2026-12-30T19:32:59+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Слухи подтвердились: Nightfall и Lorenof теперь в Empty Space 🚀</b>\nPanto объявил в своём Telegram о новой СНГ-команде с лаконичным «новая глава скоро».\nСостав: Nightfall, Lorenof, Malik, Hellscream и Panto.\nПо сути, это свежая сборка из опытных ребят — посмотрим, во что она выльется в 2027-м.\nКак думаете, взлетит такой стак? 🤔",
+    "src": "https://dota2.ru/news/71499-anonsirovana-komanda-empty-space-s-nightfall-lorenof-i-panto/",
+    "srcname": "Dota2.ru",
+    "preview": false
+  },
+  {
+    "id": "20261231-yellow-submarine-cis-battle5",
+    "created": "2026-12-30T19:32:59+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Yellow Submarine всплыла на вершине CIS Battle 5 🟡🏆</b>\nПятый сезон турнира остался за «субмариной».\nВ плей-офф команда дважды прошла Zero Tenacity: сначала 2:0, а затем в серии до трёх побед — 3:2, на самом краю.\nОтличный способ закрыть 2026 год. А вы следили за CIS Battle?",
+    "src": "https://dota2.ru/news/71475-yellow-submarine-vyigrala-cis-battle-5/",
+    "srcname": "Dota2.ru",
     "preview": false
   }
 ]
