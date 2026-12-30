@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261208-dl30-playoff-pairs-navi-spirit",
-    "created": "2026-12-08T03:31:37+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Плей-офф DreamLeague S30: NAVI против Spirit, а PARIVISION — домой 😬</b>\nPARIVISION уступила LGD 1:2 в последнем туре швейцарки и с результатом 3–3 покинула турнир.\nВосемь команд плей-офф известны, и первые пары — огонь: Team Yandex (6–0) сыграет с DO KONCA, 1w — с Xtreme, Liquid — с LGD.\nА главный матч для СНГ — NAVI против Team Spirit, 9 декабря 🔥\nЗа кого болеете в этом дерби?",
-    "src": "https://cybersport.ru/tags/dota-2/team-yandex-srazit-sya-s-do-konca-a-navi-vstretit-sya-so-spirit-stali-izvestny",
-    "srcname": "Cybersport.ru",
-    "preview": false
-  },
-  {
     "id": "20261208-update-midway-madness-fixes",
     "created": "2026-12-08T03:31:37+00:00",
     "topic": "Valve",
@@ -357,6 +348,15 @@
     "text": "<b>Team Spirit подвели итоги 2026-го — и там есть чем похвастаться 🐉</b>\nГлавное, конечно, — The International 2026 в Шанхае: третий Аегис в истории клуба.\nYatoro и Collapse теперь трёхкратные чемпионы TI, Larl — двукратный, а Miposhka поднял свой третий Аегис, на этот раз уже в роли тренера.\nСамый безумный день — 23 августа: в один вечер Spirit взяли TI по Доте и Esports World Cup по CS2 в Париже 🏆\nБонусом — Yatoro признан лучшим киберспортсменом года на The Game Awards 2026.\nКакой момент сезона Spirit запомнился вам больше всего?",
     "src": "https://dota2.ru/news/71443-dajdzest-2026-kibersportivnogo-goda-ot-team-spirit/",
     "srcname": "Dota2.ru",
+    "preview": false
+  },
+  {
+    "id": "20261230-dream-esic-ban",
+    "created": "2026-12-30T03:33:15+00:00",
+    "topic": "Киберспорт",
+    "text": "<b>Пожизненный бан за попытку слить матчи: ESIC наказала dream ⛔</b>\nКерри The Warriors Кыялбек «dream» Тайиров больше не сыграет на турнирах — ESIC отстранила его навсегда.\nПо данным расследования, в октябре он уговаривал напарника намеренно проиграть две серии: против salamit на EPL Masters III и против Shadow Dance в закрытой квалификации DreamLeague S30. Тиммейт отказался, но для бана хватило самой попытки.\nСаппорт icq получил пять лет отстранения. Всё началось с подозрительных ставок на матчи команды, которые заметил тренер.\nЭто уже второй пожизненный бан в Доте за 2026 год 🤦 Как думаете, наказание соразмерное?",
+    "src": "https://cybersport.metaratings.ru/news/esic-pozhiznenno-zabanila-dream-za-popytku-sdat-matchi-po-dota-2-685440/",
+    "srcname": "Metaratings",
     "preview": false
   }
 ]
