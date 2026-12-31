@@ -1,23 +1,5 @@
 [
   {
-    "id": "20261208-radiant-river-vision-blocker",
-    "created": "2026-12-08T19:31:47+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Valve тихо перерисовала кусочек карты 🌲👀</b>\nВ лесу у нижней реки на стороне Radiant (между второй и третьей вышкой) добавили два дерева, а блокер обзора оттуда убрали — его просто унесли за край карты.\nПравку внесли ещё в ночь на 4 декабря, а в патчноутах она всплыла только 7-го — как фикс зоны, которая зря резала обзор летающим юнитам.\nЗаметил это аналитик Team Spirit sikle: по его словам, теперь есть несколько точек, где вард даёт больше обзора, особенно если срубить одно из новых деревьев.\nСаппорты, уже нашли себе новую любимую точку? 😏",
-    "src": "https://cybersport.metaratings.ru/news/v-dota-2-bez-anonsa-ubrali-bloker-obzora-i-dobavili-derevya-u-radiant-678702/",
-    "srcname": "Метарейтинг",
-    "preview": false
-  },
-  {
-    "id": "20261209-ramzes-nightfall-no-dm",
-    "created": "2026-12-09T07:32:03+00:00",
-    "topic": "Киберспорт",
-    "text": "<b>Nightfall и DM в одной команде больше не увидим 🙅‍♂️</b>\nRAMZES666 на стриме ответил на вопрос о будущем Nightfall: по его словам, после Нового года для Егора что-нибудь с составом наверняка сложится.\nА вот вместе с DM играть он уже не будет — Рома подчеркнул, что это «достоверная информация».\nНапомним, дуэт выступал за Astra Invicta на PARI Universe и занял там 7–8 место, а на BLAST SLAM IX стак вышел уже без них обоих.\nКак думаете, куда в итоге заберут Nightfall? 🤔",
-    "src": "https://www.dota2.ru/news/70811-ramzes666-o-nightfall-net-s-dm-ne-budet-u-nego-komandy-parni-eto-vam-dostovernaa-informacia/",
-    "srcname": "dota2.ru",
-    "preview": false
-  },
-  {
     "id": "20261209-carry-batrider-parasma",
     "created": "2026-12-09T11:32:27+00:00",
     "topic": "Киберспорт",
@@ -357,6 +339,24 @@
     "text": "<b>Yellow Submarine всплыла на вершине CIS Battle 5 🟡🏆</b>\nПятый сезон турнира остался за «субмариной».\nВ плей-офф команда дважды прошла Zero Tenacity: сначала 2:0, а затем в серии до трёх побед — 3:2, на самом краю.\nОтличный способ закрыть 2026 год. А вы следили за CIS Battle?",
     "src": "https://dota2.ru/news/71475-yellow-submarine-vyigrala-cis-battle-5/",
     "srcname": "Dota2.ru",
+    "preview": false
+  },
+  {
+    "id": "20261231-boolk-dk-team",
+    "created": "2026-12-31T16:45:00Z",
+    "topic": "Киберспорт",
+    "text": "<b>BetBoom закрывает главу: Boolk и Kiritych ушли, а бывший состав стал DK TEAM 🔄</b>\nАнатолий «Boolk» Иванов больше не тренер BETBOOM TEAM — клуб насчитал 1484 дня совместной работы. За это время команда взяла FISSURE Universe: Episode 4 и два PGL Wallachia (5-й и 8-й сезоны).\nKiritych тоже стал свободным агентом, но без дела не останется: микс DO KONCA переименовался в DK TEAM и сохранил пятёрку — Kiritych, kiyotaka, MieRo, Save- и Kataomi.\nСледующая цель — DreamLeague Season 31 (20–31 января).\nКак думаете, DK TEAM зацепится за призовые в 2027-м?",
+    "src": "https://www.cybersport.ru/tags/dota-2/boolk-pokinul-betboom-team",
+    "srcname": "Cybersport.ru",
+    "preview": false
+  },
+  {
+    "id": "20261231-midway-level-109",
+    "created": "2026-12-31T16:45:00Z",
+    "topic": "Киберспорт",
+    "text": "<b>«Балаган безумия»: уже 109-й уровень 🎪</b>\nКитайская четвёрка продолжает ломать потолок ивента: всё та же связка Kunkka, Kez, Snapfire и Legion Commander прошла сложность 109.\nKez снова главный — 20,3 млн урона, из них 17,3 млн по боссам. Kunkka умер меньше всех (9 раз), а Snapfire нафармил 38,8 тыс. золота.\nТемп впечатляет: 75-й уровень 24 декабря, 100-й — 28-го, и вот за три дня ещё +9.\nНаград за такие высоты нет, так что это чистый спорт 😅 А вы до какого уровня дошли?",
+    "src": "https://cyber.sports.ru/dota2/1117532596-kitajskie-igroki-proshli-109-j-uroven-slozhnosti-balagana-bezumiya-v-d.html",
+    "srcname": "Cyber.Sports.ru",
     "preview": false
   }
 ]
